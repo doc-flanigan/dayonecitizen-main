@@ -686,7 +686,8 @@
         "claim": "The Crusader Intrepid is a single-seat starship designed by Crusader Industries for short-range hauling and courier work.",
         "status": "verified",
         "sources": [
-          "https://robertsspaceindustries.com/pledge/Packages/Hauler-Starter-Pack"
+          "https://robertsspaceindustries.com/pledge/Packages/Hauler-Starter-Pack",
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/Intrepid-10-Year"
         ]
       },
       {
@@ -726,7 +727,8 @@
         "claim": "Intergalactic Aerospace Expo 2956 runs 13–27 November 2026 at New Babbage, microTech (Free Fly 13 Nov 16:00 UTC – 27 Nov 20:00 UTC); Star Citizen is free to play for the whole event, with 200+ ships and ground vehicles to try via show-floor kiosks on a manufacturer schedule (RSI Nov 13–14, Origin 14–15, Anvil 15–16, Crusader + Tumbril 16–17, Drake 17–18, Argo / Consolidated Outland / Greycat / Grey's Market 18–19, Kruger / Mirai / MISC 19–20, Aegis 20–21, Aopoa / Banu / Esperia / Gatac 21–22, Best in Show Nov 22, Finale Nov 23–27 with every IAE vehicle free).",
         "status": "verified",
         "sources": [
-          "https://robertsspaceindustries.com/en/comm-link/transmission/21389-Countdown-To-IAE-2956"
+          "https://robertsspaceindustries.com/en/comm-link/transmission/21389-Countdown-To-IAE-2956",
+          "https://support.robertsspaceindustries.com/hc/en-us/articles/360056530134-Welcome-to-the-Intergalactic-Aerospace-Expo-2956"
         ]
       },
       {
@@ -1097,6 +1099,62 @@
     ],
     "/fact-check": [
       {
+        "id": "100i-10-year-pledge-50-usd",
+        "claim": "The 100i 10-Year standalone pledge costs 50 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/100i-10-Year"
+        ]
+      },
+      {
+        "id": "350r-10-year-pledge-125-usd",
+        "claim": "The Origin 350R 10-Year standalone ship pledge costs $125 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/350r-10-Year"
+        ]
+      },
+      {
+        "id": "600i-explorer-10-year-pledge-475-usd",
+        "claim": "The 600i Explorer 10-Year standalone pledge costs 475 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/600i-Explorer-10-Year"
+        ]
+      },
+      {
+        "id": "600i-touring-10-year-pledge-435-usd",
+        "claim": "The 600i Touring 10-Year standalone pledge costs 435 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/600i-Touring-10-Year"
+        ]
+      },
+      {
+        "id": "600i-touring-prefitted-touring-module",
+        "claim": "The 600i Touring is sold pre-fitted with the Touring Module, a lounge area for the owner and guests.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/600i-Touring-10-Year"
+        ]
+      },
+      {
+        "id": "a1-spirit-10-year-pledge-200-usd",
+        "claim": "The A1 Spirit 10-Year standalone pledge costs 200 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/A1-Spirit-10-Year"
+        ]
+      },
+      {
+        "id": "a2-hercules-10-year-pledge-750-usd",
+        "claim": "The Crusader A2 Hercules 10-Year standalone ship pledge costs $750 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/A2-Hercules-10-Year"
+        ]
+      },
+      {
         "id": "anvil-odin-founders-club-sale-may-2026",
         "claim": "The Anvil Odin battlecruiser concept sold May 24-25, 2026 (DefenseCon 2956) in six timed waves restricted to 'Odin Founders Club' members only, one per account; the specific warbond/store-credit price figures circulating on fan sites and social media are not confirmed in any CIG comm-link or reachable via the JS-rendered RSI store page.",
         "status": "verified",
@@ -1105,11 +1163,60 @@
         ]
       },
       {
+        "id": "apollo-medivac-10-year-pledge-290-usd",
+        "claim": "The Apollo Medivac 10-Year standalone pledge costs 290 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/Apollo-Medivac-10-Year"
+        ]
+      },
+      {
+        "id": "apollo-triage-10-year-pledge-260-usd",
+        "claim": "The Apollo Triage 10-Year standalone pledge costs 260 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/Apollo-Triage-10-Year"
+        ]
+      },
+      {
+        "id": "ares-inferno-10-year-pledge-250-usd",
+        "claim": "The Ares Inferno 10-Year standalone pledge costs 250 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/Ares-Inferno-10-Year"
+        ]
+      },
+      {
+        "id": "ares-ion-10-year-pledge-250-usd",
+        "claim": "The Ares Ion 10-Year standalone pledge costs 250 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/Ares-Ion-10-Year"
+        ]
+      },
+      {
+        "id": "arrastra-10-year-pledge-575-usd",
+        "claim": "The Arrastra 10-Year standalone pledge costs $575 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/Arrastra-10-Year"
+        ]
+      },
+      {
+        "id": "arrow-10-year-pledge-75-usd",
+        "claim": "The Anvil Arrow 10-Year standalone ship pledge costs 75 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/Arrow-10-Year"
+        ]
+      },
+      {
         "id": "asgard-anvil-dropship-spec",
         "claim": "The Anvil Asgard is a heavily armored vehicle-dropship designed to carry a Nova tank or multiple small ground vehicles.",
         "status": "verified",
         "sources": [
-          "https://robertsspaceindustries.com/pledge/Standalone-Ships/Asgard"
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/Asgard",
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/Asgard-10-Year"
         ]
       },
       {
@@ -1117,7 +1224,8 @@
         "claim": "The Anvil Asgard standalone pledge costs 350 USD.",
         "status": "verified",
         "sources": [
-          "https://robertsspaceindustries.com/pledge/Standalone-Ships/Asgard"
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/Asgard",
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/Asgard-10-Year"
         ]
       },
       {
@@ -1127,6 +1235,62 @@
         "sources": [
           "https://robertsspaceindustries.com/comm-link/transmission/20449-RSI-Aurora-Mk-II",
           "https://robertsspaceindustries.com/en/comm-link/engineering/21063-Q-A-RSI-Aurora"
+        ]
+      },
+      {
+        "id": "ballista-10-year-pledge-140-usd",
+        "claim": "The Ballista 10-Year standalone pledge costs 140 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/Ballista-10-Year"
+        ]
+      },
+      {
+        "id": "buccaneer-10-year-pledge-110-usd",
+        "claim": "The Buccaneer 10-Year standalone pledge costs 110 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/Buccaneer-10-Year"
+        ]
+      },
+      {
+        "id": "c1-spirit-10-year-pledge-125-usd",
+        "claim": "The C1 Spirit 10-Year standalone pledge costs 125 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/C1-Spirit-10-Year"
+        ]
+      },
+      {
+        "id": "c2-hercules-10-year-pledge-400-usd",
+        "claim": "The Crusader C2 Hercules 10-Year standalone ship pledge costs $400 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/C2-Hercules-10-Year"
+        ]
+      },
+      {
+        "id": "c8r-pisces-10-year-pledge-65-usd",
+        "claim": "The C8R Pisces 10-Year standalone pledge costs 65 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/C8R-Pisces-10-Year"
+        ]
+      },
+      {
+        "id": "c8x-pisces-expedition-10-year-pledge-45-usd",
+        "claim": "The C8X Pisces Expedition 10-Year standalone pledge costs 45 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/C8X-Pisces-Expedition-10-Year"
+        ]
+      },
+      {
+        "id": "carrack-10-year-pledge-600-usd",
+        "claim": "The Anvil Carrack 10-Year standalone pledge costs $600 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/Carrack-10-Year"
         ]
       },
       {
@@ -1188,12 +1352,172 @@
         ]
       },
       {
+        "id": "corsair-10-year-pledge-250-usd",
+        "claim": "The Drake Corsair standalone pledge with 10-Year insurance costs $250 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/Corsair-10-Year"
+        ]
+      },
+      {
         "id": "crafting-t0-live-alpha-4-7",
         "claim": "Crafting T0 went live with Alpha 4.7 (March 2026): item fabricators produce FPS gear (armor and weapons) from blueprints earned via contracts and materials gathered in the 'verse, with resource quality affecting crafted-item stats; ship components are not yet part of the system.",
         "status": "verified",
         "sources": [
           "https://robertsspaceindustries.com/comm-link/transmission/21038-Alpha-47-Welcome-To-The-Rock",
           "https://robertsspaceindustries.com/comm-link/transmission/21089-This-Week-In-Star-Citizen"
+        ]
+      },
+      {
+        "id": "crucible-10-year-pledge-350-usd",
+        "claim": "The Crucible 10-Year standalone pledge costs 350 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/Crucible-10-Year"
+        ]
+      },
+      {
+        "id": "cutlass-black-10-year-pledge-110-usd",
+        "claim": "The Cutlass Black 10-Year standalone pledge costs 110 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/Cutlass-Black-10-Year"
+        ]
+      },
+      {
+        "id": "cutlass-blue-10-year-pledge-175-usd",
+        "claim": "The Cutlass Blue 10-Year standalone pledge costs 175 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/Cutlass-Blue-10-Year"
+        ]
+      },
+      {
+        "id": "cutlass-red-10-year-pledge-135-usd",
+        "claim": "The Cutlass Red 10-Year standalone pledge costs 135 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/Cutlass-Red-10-Year"
+        ]
+      },
+      {
+        "id": "cutlass-steel-10-year-pledge-235-usd",
+        "claim": "The Cutlass Steel 10-Year standalone pledge costs 235 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/Cutlass-Steel-10-Year"
+        ]
+      },
+      {
+        "id": "cutter-rambler-10-year-pledge-50-usd",
+        "claim": "The Cutter Rambler 10-Year standalone pledge is listed at 50 USD in the RSI Pledge Store.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/Cutter-Rambler-10-Year"
+        ]
+      },
+      {
+        "id": "cutter-rambler-factory-equipped-food-maker-armor-cargo",
+        "claim": "The Drake Cutter Rambler variant comes factory-equipped with a food maker, armor storage, and cargo space.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/Cutter-Rambler-10-Year"
+        ]
+      },
+      {
+        "id": "cutter-scout-10-year-pledge-50-usd",
+        "claim": "The Drake Cutter Scout 10-Year standalone pledge is listed at 50 USD in the RSI Pledge Store.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/Cutter-Scout-10-Year"
+        ]
+      },
+      {
+        "id": "cyclone-10-year-pledge-55-usd",
+        "claim": "The Cyclone 10-Year standalone pledge costs 55 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/Cyclone-10-Year"
+        ]
+      },
+      {
+        "id": "cyclone-aa-10-year-pledge-80-usd",
+        "claim": "The Cyclone AA 10-Year standalone pledge costs 80 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/Cyclone-AA-10-Year"
+        ]
+      },
+      {
+        "id": "cyclone-mt-10-year-pledge-75-usd",
+        "claim": "The Cyclone MT 10-Year standalone pledge costs 75 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/Cyclone-MT-10-Year"
+        ]
+      },
+      {
+        "id": "cyclone-rc-10-year-pledge-65-usd",
+        "claim": "The Cyclone RC 10-Year standalone pledge costs 65 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/Cyclone-RC-10-Year"
+        ]
+      },
+      {
+        "id": "cyclone-rn-10-year-pledge-65-usd",
+        "claim": "The Cyclone RN 10-Year standalone pledge costs 65 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/Cyclone-RN-10-Year"
+        ]
+      },
+      {
+        "id": "cyclone-tr-10-year-pledge-65-usd",
+        "claim": "The Cyclone TR 10-Year standalone pledge costs 65 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/Cyclone-TR-10-Year"
+        ]
+      },
+      {
+        "id": "cyclone-tr-human-operated-turret",
+        "claim": "The Cyclone TR has a single human-operated turret that can mount a Size 1 weapon and has a 360° field of fire.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/Cyclone-TR-10-Year"
+        ]
+      },
+      {
+        "id": "dragonfly-black-10-year-pledge-40-usd",
+        "claim": "The Dragonfly Black 10-Year standalone pledge costs 40 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/Dragonfly-Black-10-Year"
+        ]
+      },
+      {
+        "id": "drake-cutter-10-year-pledge-45-usd",
+        "claim": "The Drake Cutter 10-Year standalone pledge is listed at 45 USD in the RSI Pledge Store.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/Cutter-10-Year"
+        ]
+      },
+      {
+        "id": "drake-cutter-scout-factory-scanning-suite",
+        "claim": "The Drake Cutter Scout variant comes factory-equipped with a beefed-up scanning suite for pathfinding, surveying, and reconnaissance.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/Cutter-Scout-10-Year"
+        ]
+      },
+      {
+        "id": "e1-spirit-10-year-pledge-150-usd",
+        "claim": "The E1 Spirit 10-Year standalone pledge costs 150 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/E1-Spirit-10-Year"
         ]
       },
       {
@@ -1211,6 +1535,38 @@
         "sources": [
           "https://robertsspaceindustries.com/en/comm-link/transmission/19385-August-2023-Subscriber-Promotions",
           "https://robertsspaceindustries.com/en/comm-link/transmission/21133-Anvil-Odin"
+        ]
+      },
+      {
+        "id": "f7c-hornet-mk-ii-10-year-pledge-175-usd",
+        "claim": "The F7C Hornet Mk II 10-Year standalone pledge costs 175 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/F7C-Hornet-Mk-II-10-Year"
+        ]
+      },
+      {
+        "id": "f7c-m-super-hornet-mk-ii-10-year-pledge-240-usd",
+        "claim": "The F7C-M Super Hornet Mk II 10-Year standalone pledge costs 240 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/F7C-M-Super-Hornet-Mk-II-10-Year"
+        ]
+      },
+      {
+        "id": "f7c-r-hornet-mk-ii-tracker-10-year-pledge-185-usd",
+        "claim": "The F7C-R Hornet Mk II Tracker 10-Year standalone pledge costs 185 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/F7C-R-Hornet-Mk-II-Tracker-10-Year"
+        ]
+      },
+      {
+        "id": "f7c-s-hornet-mk-ii-ghost-10-year-pledge-185-usd",
+        "claim": "The F7C-S Hornet Mk II Ghost 10-Year standalone pledge costs 185 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/F7C-S-Hornet-Mk-II-Ghost-10-Year"
         ]
       },
       {
@@ -1241,6 +1597,150 @@
         ]
       },
       {
+        "id": "g12-10-year-pledge-60-usd",
+        "claim": "The G12 10-Year standalone pledge costs 60 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/G12-10-Year"
+        ]
+      },
+      {
+        "id": "g12a-10-year-pledge-65-usd",
+        "claim": "The G12a 10-Year standalone ship pledge costs 65 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/G12a-10-Year"
+        ]
+      },
+      {
+        "id": "g12r-10-year-pledge-60-usd",
+        "claim": "The G12r 10-Year standalone ship pledge costs 60 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/G12r-10-Year"
+        ]
+      },
+      {
+        "id": "galaxy-10-year-pledge-360-usd",
+        "claim": "The Galaxy 10-Year standalone warbond pledge costs $360 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/Galaxy-10-Year-Warbond"
+        ]
+      },
+      {
+        "id": "galaxy-10-year-pledge-400-usd",
+        "claim": "The Galaxy 10-Year standalone pledge (the standard listing, not the Warbond one) costs $400 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/Galaxy-10-Year"
+        ]
+      },
+      {
+        "id": "galaxy-cargo-module-10-year-pledge-70-usd",
+        "claim": "The Galaxy Cargo Module 10-Year add-on pledge costs $70 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Add-Ons/Galaxy-Cargo-Module-10-Year"
+        ]
+      },
+      {
+        "id": "galaxy-complete-10-year-pledge-550-usd",
+        "claim": "The Galaxy Complete 10-Year standalone pledge costs $550 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/Galaxy-Complete-10-Year-Warbond"
+        ]
+      },
+      {
+        "id": "galaxy-complete-10-year-pledge-includes-three-modules",
+        "claim": "The Galaxy Complete 10-Year standalone pledge includes three Galaxy modules: Freight, Medical, and Refinery.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/Galaxy-Complete-10-Year-Warbond"
+        ]
+      },
+      {
+        "id": "galaxy-freighter-10-year-pledge-425-usd",
+        "claim": "The Galaxy Freighter 10-Year standalone warbond pledge costs $425 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/Galaxy-Freighter-10-Year-Warbond"
+        ]
+      },
+      {
+        "id": "galaxy-hospital-10-year-pledge-445-usd",
+        "claim": "The Galaxy Hospital 10-Year standalone warbond pledge costs $445 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/Galaxy-Hospital-10-Year-Warbond"
+        ]
+      },
+      {
+        "id": "galaxy-med-bay-module-10-year-pledge-90-usd",
+        "claim": "The Galaxy Med Bay Module 10-Year add-on pledge costs $90 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Add-Ons/Galaxy-Med-Bay-Module-10-Year"
+        ]
+      },
+      {
+        "id": "galaxy-med-bay-module-adds-medical-suite",
+        "claim": "The Galaxy Med Bay Module adds a full medical suite to the RSI Galaxy, turning it into a field hospital for excursions into dangerous territory.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Add-Ons/Galaxy-Med-Bay-Module-10-Year"
+        ]
+      },
+      {
+        "id": "galaxy-refinery-10-year-pledge-435-usd",
+        "claim": "The Galaxy Refinery 10-Year standalone warbond pledge costs $435 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/Galaxy-Refinery-10-Year-Warbond"
+        ]
+      },
+      {
+        "id": "galaxy-refinery-module-10-year-pledge-80-usd",
+        "claim": "The Galaxy Refinery Module 10-Year add-on pledge costs $80 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Add-Ons/Galaxy-Refinery-Module-10-Year"
+        ]
+      },
+      {
+        "id": "genesis-starliner-10-year-pledge-400-usd",
+        "claim": "The Genesis Starliner 10-Year standalone pledge costs 400 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/Genesis-Starliner-10-Year"
+        ]
+      },
+      {
+        "id": "gladiator-10-year-pledge-165-usd",
+        "claim": "The Gladiator 10-Year standalone pledge costs 165 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/Gladiator-10-Year"
+        ]
+      },
+      {
+        "id": "golem-10-year-pledge-60-usd",
+        "claim": "The Golem 10-Year standalone pledge costs 60 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/Golem-10-Year"
+        ]
+      },
+      {
+        "id": "golem-ox-10-year-pledge-90-usd",
+        "claim": "The Golem OX 10-Year standalone pledge costs 90 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/Golem-OX-10-Year"
+        ]
+      },
+      {
         "id": "guide-system-category-limit",
         "claim": "Star Citizen guides should select 9 or fewer teaching categories; selecting more than 10 topics causes a system issue that prevents switching to available/active guide state.",
         "status": "verified",
@@ -1262,6 +1762,38 @@
         "status": "verified",
         "sources": [
           "https://support.robertsspaceindustries.com/hc/en-us/articles/42678242845591-Deprecation-of-Hardware-Promotional-Codes"
+        ]
+      },
+      {
+        "id": "hawk-10-year-pledge-100-usd",
+        "claim": "The Hawk 10-Year standalone pledge costs 100 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/Hawk-10-Year"
+        ]
+      },
+      {
+        "id": "herald-10-year-pledge-85-usd",
+        "claim": "The Herald 10-Year standalone pledge costs 85 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/Herald-10-Year"
+        ]
+      },
+      {
+        "id": "hermes-10-year-pledge-220-usd",
+        "claim": "The RSI Hermes standalone pledge with 10-Year insurance costs 220 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/Hermes-10-Year"
+        ]
+      },
+      {
+        "id": "hurricane-10-year-pledge-210-usd",
+        "claim": "The Hurricane 10-Year standalone ship pledge costs 210 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/Hurricane-10-Year"
         ]
       },
       {
@@ -1289,12 +1821,36 @@
         ]
       },
       {
+        "id": "intrepid-10-year-pledge-65-usd",
+        "claim": "The Intrepid 10-Year standalone pledge costs 65 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/Intrepid-10-Year"
+        ]
+      },
+      {
         "id": "invictus-2026-replaced-by-defensecon-2956",
         "claim": "Invictus Launch Week did not run as a standalone UEE capital-ship event in May 2026; in-lore the UEEN fleet was pulled back to Sol, and Drake Interplanetary stepped up to host Drake DefenseCon 2956 (14-27 May 2026) as the Free Fly event in its place.",
         "status": "verified",
         "sources": [
           "https://robertsspaceindustries.com/en/comm-link/transmission/21147-DefenseCon-2956-About",
           "https://robertsspaceindustries.com/en/comm-link/transmission/21173-This-Week-In-Star-Citizen"
+        ]
+      },
+      {
+        "id": "ironclad-10-year-pledge-600-usd",
+        "claim": "The Drake Ironclad 10-Year standalone pledge costs $600 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/Ironclad-10-Year"
+        ]
+      },
+      {
+        "id": "ironclad-assault-10-year-pledge-650-usd",
+        "claim": "The Drake Ironclad Assault 10-Year standalone pledge costs $650 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/Ironclad-Assault-10-Year"
         ]
       },
       {
@@ -1380,6 +1936,47 @@
         ]
       },
       {
+        "id": "legionnaire-10-year-pledge-120-usd",
+        "claim": "The Legionnaire 10-Year standalone pledge costs 120 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/Legionnaire-10-Year"
+        ]
+      },
+      {
+        "id": "liberator-10-year-standalone-pledge-600-usd",
+        "claim": "The Liberator 10 Year standalone ship pledge costs 600 USD in the RSI store.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/Liberator-10-Year"
+        ]
+      },
+      {
+        "id": "liberator-10-year-warbond-pledge-525-usd",
+        "claim": "The Liberator 10 Year Warbond standalone ship pledge is sold in the RSI store for 525 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/Liberator-10-Year-Warbond"
+        ]
+      },
+      {
+        "id": "liberator-carrier-supports-three-ships-two-vehicles",
+        "claim": "RSI lists the Liberator carrier as able to move and support up to three ships and two vehicles simultaneously.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/Liberator-10-Year-Warbond",
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/Liberator-10-Year"
+        ]
+      },
+      {
+        "id": "liberator-last-light-paint-14-usd",
+        "claim": "The Liberator Last Light paint is sold as a standalone pledge in the RSI store for 14 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Paint/Liberator-Last-Light-Paint"
+        ]
+      },
+      {
         "id": "limited-skins-permanently-lost",
         "claim": "Limited-time offer skins that are built into a pledge (such as special Origin Celebration colors or IAE Best in Show liveries) are permanently lost if the pledge is reclaimed; these limited skins cannot be re-acquired separately and should be reconsidered before melting.",
         "status": "verified",
@@ -1422,6 +2019,118 @@
         ]
       },
       {
+        "id": "lynx-10-year-pledge-60-usd",
+        "claim": "The Lynx 10-Year standalone pledge costs 60 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/Lynx-10-Year"
+        ]
+      },
+      {
+        "id": "m2-hercules-10-year-pledge-520-usd",
+        "claim": "The M2 Hercules 10-Year standalone ship pledge costs $520 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/M2-Hercules-10-Year"
+        ]
+      },
+      {
+        "id": "m50-10-year-pledge-100-usd",
+        "claim": "The M50 10-Year standalone pledge costs 100 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/M50-10-Year"
+        ]
+      },
+      {
+        "id": "m80-10-year-pledge-300-usd",
+        "claim": "The Origin M80 standalone pledge with 10-Year insurance costs $300 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/M80-10-Year"
+        ]
+      },
+      {
+        "id": "mantis-10-year-pledge-150-usd",
+        "claim": "The Mantis 10-Year standalone pledge costs 150 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/Mantis-10-Year"
+        ]
+      },
+      {
+        "id": "mantis-quantum-enforcement-snare-dampener",
+        "claim": "The Mantis is a Quantum Enforcement ship whose Quantum Enforcement Device can pull ships out of quantum travel with its Quantum Snare and block their escape with its Quantum Dampener.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/Mantis-10-Year"
+        ]
+      },
+      {
+        "id": "marauder-10-year-pledge-150-usd",
+        "claim": "The Drake Marauder 10-Year standalone pledge costs 150 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/Marauder-10-Year"
+        ]
+      },
+      {
+        "id": "marauder-bloodlet-paint-6-usd",
+        "claim": "The Drake Marauder Bloodlet paint is sold as a standalone pledge in the RSI store for 6 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Paint/Marauder-Bloodlet-Paint"
+        ]
+      },
+      {
+        "id": "marauder-hardstrike-paint-6-usd",
+        "claim": "The Drake Marauder Hardstrike paint is sold as a standalone pledge in the RSI store for 6 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Paint/Marauder-Hardstrike-Paint"
+        ]
+      },
+      {
+        "id": "marauder-splendor-paint-6-usd",
+        "claim": "The Drake Marauder Splendor paint is sold as a standalone pledge in the RSI store for 6 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Paint/Marauder-Splendor-Paint"
+        ]
+      },
+      {
+        "id": "marauder-warbond-135-usd",
+        "claim": "The Drake Marauder Warbond standalone ship pledge costs 135 USD in the RSI store.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/Marauder-Warbond"
+        ]
+      },
+      {
+        "id": "mercury-star-runner-10-year-pledge-260-usd",
+        "claim": "The Mercury Star Runner 10-Year standalone pledge costs 260 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/Mercury-Star-Runner-10-Year"
+        ]
+      },
+      {
+        "id": "mule-10-year-pledge-45-usd",
+        "claim": "The Drake Mule 10-Year standalone pledge costs 45 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/Mule-10-Year"
+        ]
+      },
+      {
+        "id": "nova-10-year-pledge-120-usd",
+        "claim": "The Tumbril Nova 10-Year standalone ship pledge costs 120 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/Nova-10-Year"
+        ]
+      },
+      {
         "id": "org-create-requires-not-member",
         "claim": "To create an organization, a player must not be a member of any organization",
         "status": "verified",
@@ -1446,6 +2155,79 @@
         ]
       },
       {
+        "id": "origin-125a-10-year-pledge-60-usd",
+        "claim": "The Origin 125a 10-Year standalone pledge costs 60 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/125a-10-Year"
+        ]
+      },
+      {
+        "id": "origin-300i-10-year-pledge-60-usd",
+        "claim": "The Origin 300i 10-Year standalone pledge costs 60 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/300i-10-Year"
+        ]
+      },
+      {
+        "id": "origin-315p-10-year-pledge-65-usd",
+        "claim": "The Origin 315p 10-Year standalone pledge costs 65 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/315p-10-Year"
+        ]
+      },
+      {
+        "id": "origin-325a-10-year-pledge-70-usd",
+        "claim": "The Origin 325a 10-Year standalone ship pledge costs 70 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/325a-10-Year"
+        ]
+      },
+      {
+        "id": "origin-400i-10-year-pledge-250-usd",
+        "claim": "The Origin 400i 10-Year standalone pledge costs 250 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/400i-10-Year"
+        ]
+      },
+      {
+        "id": "origin-85x-10-year-pledge-50-usd",
+        "claim": "The Origin 85x 10-Year standalone pledge costs 50 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/85x-10-Year"
+        ]
+      },
+      {
+        "id": "origin-890-jump-10-year-pledge-890-usd",
+        "claim": "The Origin 890 Jump 10-Year standalone ship pledge (890 Jump 10 Year Warbond) costs 890 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/890-Jump-10-Year-Warbond"
+        ]
+      },
+      {
+        "id": "origin-890-jump-10-year-standard-pledge-950-usd",
+        "claim": "The standard (non-Warbond) Origin 890 Jump 10-Year standalone ship pledge costs 950 USD, while the Warbond version costs 890 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/890-Jump-10-Year",
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/890-Jump-10-Year-Warbond"
+        ]
+      },
+      {
+        "id": "orion-10-year-pledge-650-usd",
+        "claim": "The Orion 10-Year standalone pledge costs 650 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/Orion-10-Year"
+        ]
+      },
+      {
         "id": "paint-stored-at-primary-residence",
         "claim": "In-game paint items are stored in local inventory at the player's primary residence (the location chosen when first logging in); to apply an in-game paint to a ship, the player must travel to that location with the target ship.",
         "status": "verified",
@@ -1460,6 +2242,14 @@
         "sources": [
           "https://robertsspaceindustries.com/comm-link//19126-Star-Citizen-Alpha-3180",
           "https://robertsspaceindustries.com/en/comm-link/transmission/19848-Letter-From-The-Chairman"
+        ]
+      },
+      {
+        "id": "pitbull-10-year-pledge-55-usd",
+        "claim": "The Drake Pitbull 10-Year standalone pledge is listed at 55 USD in the RSI Pledge Store.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/Pitbull-10-Year"
         ]
       },
       {
@@ -1506,6 +2296,30 @@
         "status": "verified",
         "sources": [
           "https://robertsspaceindustries.com/comm-link/SCW/20360-API"
+        ]
+      },
+      {
+        "id": "ranger-cv-10-year-pledge-35-usd",
+        "claim": "The Ranger CV 10-Year standalone ship pledge costs 35 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/Ranger-CV-10-Year"
+        ]
+      },
+      {
+        "id": "ranger-rc-10-year-pledge-35-usd",
+        "claim": "The Ranger RC 10-Year standalone ship pledge costs 35 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/Ranger-RC-10-Year"
+        ]
+      },
+      {
+        "id": "ranger-tr-10-year-pledge-40-usd",
+        "claim": "The Ranger TR 10-Year standalone ship pledge costs 40 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/Ranger-TR-10-Year"
         ]
       },
       {
@@ -1561,11 +2375,43 @@
         ]
       },
       {
+        "id": "salvation-10-year-pledge-60-usd",
+        "claim": "The Salvation 10-Year standalone pledge costs 60 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/Salvation-10-Year"
+        ]
+      },
+      {
         "id": "sc-1-0-not-100-star-systems",
         "claim": "CIG confirmed at CitizenCon 2954 (Oct 2024) that Star Citizen 1.0 will not launch with the original 2012 stretch-goal target of 100 star systems; no specific 1.0 system count has been officially given.",
         "status": "verified",
         "sources": [
           "https://www.youtube.com/watch?v=WkMD3ZfDZus"
+        ]
+      },
+      {
+        "id": "scorpius-10-year-pledge-240-usd",
+        "claim": "The Scorpius 10-Year standalone pledge costs 240 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/Scorpius-10-Year"
+        ]
+      },
+      {
+        "id": "scorpius-antares-10-year-pledge-230-usd",
+        "claim": "The Scorpius Antares 10-Year standalone pledge costs 230 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/Scorpius-Antares-10-Year"
+        ]
+      },
+      {
+        "id": "scorpius-heavy-fighter-bi-wing-remote-turret",
+        "claim": "The RSI Scorpius is a heavy combat, interception and defense ship with an adaptable bi-wing configuration and a rail-mounted remote turret.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/Scorpius-10-Year"
         ]
       },
       {
@@ -1686,6 +2532,38 @@
         ]
       },
       {
+        "id": "skylark-10-year-pledge-45-usd",
+        "claim": "The Skylark 10-Year standalone pledge costs 45 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/Skylark-10-Year"
+        ]
+      },
+      {
+        "id": "skylark-convergence-paint-3-usd",
+        "claim": "The Skylark Convergence paint is sold as a standalone pledge in the RSI store for 3 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Paint/Skylark-Convergence-Paint"
+        ]
+      },
+      {
+        "id": "skylark-warbond-40-usd",
+        "claim": "The Skylark standalone ship pledge (Skylark Warbond) costs 40 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/Skylark-Warbond"
+        ]
+      },
+      {
+        "id": "spartan-10-year-pledge-80-usd",
+        "claim": "The Spartan 10-Year standalone pledge costs 80 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/Spartan-10-Year"
+        ]
+      },
+      {
         "id": "sq42-download-requires-pledge-containing-game",
         "claim": "All RSI accounts that own a pledge containing Squadron 42 will be able to download Squadron 42 once development is complete and the game is released.",
         "status": "verified",
@@ -1711,6 +2589,46 @@
         ]
       },
       {
+        "id": "storm-10-year-pledge-90-usd",
+        "claim": "The Storm 10-Year standalone ship pledge costs 90 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/Storm-10-Year"
+        ]
+      },
+      {
+        "id": "storm-aa-10-year-pledge-100-usd",
+        "claim": "The Storm AA 10-Year standalone ship pledge costs 100 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/Storm-AA-10-Year"
+        ]
+      },
+      {
+        "id": "terrapin-10-year-pledge-220-usd",
+        "claim": "The Terrapin 10-Year standalone pledge costs 220 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/Terrapin-10-Year"
+        ]
+      },
+      {
+        "id": "terrapin-medic-10-year-includes-tier-2-medbed",
+        "claim": "The Terrapin Medic 10-Year standalone pledge includes a Tier 2 MedBed.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/Terrapin-Medic-10-Year"
+        ]
+      },
+      {
+        "id": "terrapin-medic-10-year-pledge-220-usd",
+        "claim": "The Terrapin Medic 10-Year standalone pledge costs 220 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/Terrapin-Medic-10-Year"
+        ]
+      },
+      {
         "id": "three-systems-live-stanton-pyro-nyx",
         "claim": "Three star systems are live in the current Star Citizen alpha: Stanton (original), Pyro (added Alpha 4.0), and Nyx (added Alpha 4.4).",
         "status": "verified",
@@ -1720,11 +2638,131 @@
         ]
       },
       {
+        "id": "tumbril-complete-pack-785-usd",
+        "claim": "The Tumbril Complete Pack costs 785 USD on the RSI store and is described by RSI as the complete lineup of Tumbril all-terrain vehicles, including the Tumbril Storm and the Cyclone series.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Packs/Tumbril-Complete-Pack"
+        ]
+      },
+      {
+        "id": "tumbril-complete-pack-warbond-700-usd",
+        "claim": "The Tumbril Complete Pack Warbond costs 700 USD on the RSI store and is described by RSI as the complete lineup of Tumbril all-terrain vehicles, including the Tumbril Storm and the Cyclone series.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Packs/Tumbril-Complete-Pack-Warbond"
+        ]
+      },
+      {
         "id": "turbulent-joins-cig-2023",
         "claim": "Turbulent, the Montreal studio that built the RSI web platform, officially joined/merged with Cloud Imperium Games in July 2023 (CIG's own announcement uses 'merge'/'join,' not 'acquired').",
         "status": "verified",
         "sources": [
           "https://robertsspaceindustries.com/en/comm-link/transmission/19378-Turbulent-Joins-Cloud-Imperium-Games"
+        ]
+      },
+      {
+        "id": "ursa-medivac-10-year-pledge-60-usd",
+        "claim": "The Ursa Medivac 10-Year standalone pledge costs 60 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/Ursa-Medivac-10-Year"
+        ]
+      },
+      {
+        "id": "ursa-rover-10-year-pledge-50-usd",
+        "claim": "The Ursa Rover 10-Year standalone pledge costs 50 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/Ursa-Rover-10-Year"
+        ]
+      },
+      {
+        "id": "valkyrie-10-year-pledge-375-usd",
+        "claim": "The Valkyrie 10-Year standalone pledge costs 375 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/Valkyrie-10-Year"
+        ]
+      },
+      {
+        "id": "vulture-10-year-pledge-175-usd",
+        "claim": "The Drake Vulture 10-Year standalone ship pledge costs $175 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/Vulture-10-Year"
+        ]
+      },
+      {
+        "id": "x1-10-year-pledge-45-usd",
+        "claim": "The X1 10-Year standalone pledge costs 45 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/X1-10-Year"
+        ]
+      },
+      {
+        "id": "x1-force-10-year-pledge-55-usd",
+        "claim": "The X1 Force 10-Year standalone pledge costs 55 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/X1-Force-10-Year"
+        ]
+      },
+      {
+        "id": "x1-force-modified-x1-defensive-variant",
+        "claim": "The X1 Force is a modified version of the base X1 with additional defensive elements, intended for exploration and security infiltration roles.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/X1-Force-10-Year"
+        ]
+      },
+      {
+        "id": "x1-velocity-10-year-pledge-50-usd",
+        "claim": "The X1 Velocity 10-Year standalone pledge costs 50 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/X1-Velocity-10-Year"
+        ]
+      },
+      {
+        "id": "x1-velocity-unarmed-lighter-variant",
+        "claim": "The X1 Velocity is a stripped-down variant of the base X1 with no weapon mount and a lighter Syntek composite chassis, built for speed.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/X1-Velocity-10-Year"
+        ]
+      },
+      {
+        "id": "zeus-mk-ii-cl-10-year-pledge-175-usd",
+        "claim": "The Zeus Mk II CL 10-Year standalone pledge costs 175 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/Zeus-Mk-II-CL-10-Year"
+        ]
+      },
+      {
+        "id": "zeus-mk-ii-es-10-year-pledge-175-usd",
+        "claim": "The Zeus Mk II ES 10-Year standalone pledge costs 175 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/Zeus-Mk-II-ES-10-Year"
+        ]
+      },
+      {
+        "id": "zeus-mk-ii-mr-10-year-pledge-190-usd",
+        "claim": "The Zeus Mk II MR 10-Year standalone pledge costs 190 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/Zeus-Mk-II-MR-10-Year"
+        ]
+      },
+      {
+        "id": "zeus-mk-ii-mr-emp-and-quantum-dampener",
+        "claim": "The Zeus Mk II MR edition comes with an EMP device and a quantum dampener.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/Zeus-Mk-II-MR-10-Year"
         ]
       }
     ],
@@ -1753,7 +2791,8 @@
         "claim": "Intergalactic Aerospace Expo 2956 runs 13–27 November 2026 at New Babbage, microTech (Free Fly 13 Nov 16:00 UTC – 27 Nov 20:00 UTC); Star Citizen is free to play for the whole event, with 200+ ships and ground vehicles to try via show-floor kiosks on a manufacturer schedule (RSI Nov 13–14, Origin 14–15, Anvil 15–16, Crusader + Tumbril 16–17, Drake 17–18, Argo / Consolidated Outland / Greycat / Grey's Market 18–19, Kruger / Mirai / MISC 19–20, Aegis 20–21, Aopoa / Banu / Esperia / Gatac 21–22, Best in Show Nov 22, Finale Nov 23–27 with every IAE vehicle free).",
         "status": "verified",
         "sources": [
-          "https://robertsspaceindustries.com/en/comm-link/transmission/21389-Countdown-To-IAE-2956"
+          "https://robertsspaceindustries.com/en/comm-link/transmission/21389-Countdown-To-IAE-2956",
+          "https://support.robertsspaceindustries.com/hc/en-us/articles/360056530134-Welcome-to-the-Intergalactic-Aerospace-Expo-2956"
         ]
       },
       {
