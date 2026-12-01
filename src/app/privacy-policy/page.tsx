@@ -85,6 +85,32 @@ export default function PrivacyPolicyPage() {
               </div>
               <div className="card-surface p-6">
                 <h3 className="text-lg font-semibold text-starwhite">
+                  Google Ads measurement
+                </h3>
+                <p className="mt-2">
+                  We advertise this site with Google Ads. A Google tag loads on
+                  every page so we can count how many ad visitors go on to open
+                  the RSI signup page. Outside the EU, EEA, UK and Switzerland,
+                  Google may set advertising cookies to measure this.
+                </p>
+                <p className="mt-2">
+                  Inside those regions, Google&rsquo;s advertising and analytics
+                  storage is switched off by default (Google Consent Mode), so no
+                  Google ad or analytics cookies are set. Google may still
+                  receive basic signals without cookies.{' '}
+                  <a
+                    href="https://policies.google.com/privacy"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-gold hover:underline"
+                  >
+                    Google&rsquo;s privacy policy
+                  </a>{' '}
+                  applies to that data.
+                </p>
+              </div>
+              <div className="card-surface p-6">
+                <h3 className="text-lg font-semibold text-starwhite">
                   Fact-check submissions
                 </h3>
                 <p className="mt-2">
@@ -122,10 +148,19 @@ export default function PrivacyPolicyPage() {
             <p className="mt-4">
               Depending on your location, you may have rights to access,
               correct, restrict, or request erasure of personal data we hold
-              about you. Because we collect so little — no accounts, no
-              newsletter, no cookies — there is rarely anything tied to you to
-              act on, but reach out using the contact method below and we will
-              help.
+              about you. Because we collect so little — no accounts and no
+              newsletter — there is rarely anything tied to you to act on, but
+              reach out using the contact method below and we will help. For
+              data Google holds from our ads, you can also use{' '}
+              <a
+                href="https://myadcenter.google.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-gold hover:underline"
+              >
+                Google&rsquo;s My Ad Center
+              </a>
+              .
             </p>
           </section>
 
@@ -148,9 +183,10 @@ export default function PrivacyPolicyPage() {
           <section className="border-t border-white/5 pt-10">
             <h2 className="heading-display text-2xl">Cookies</h2>
             <p className="mt-4">
-              {SITE.name} does not set analytics, advertising, or tracking
-              cookies, which is why you will not see a cookie consent banner
-              here. See our{' '}
+              {SITE.name} does not set cookies of its own. The Google tag for
+              our Google Ads can set advertising cookies for visitors outside
+              the EU, EEA, UK and Switzerland. Inside those regions it is off
+              by default, so we do not show a consent banner. See our{' '}
               <Link href="/cookie-policy" className="text-gold hover:underline">
                 Cookie Policy
               </Link>{' '}

@@ -9,7 +9,6 @@ import CTAButton from '@/components/CTAButton'
 import CopyCode from '@/components/CopyCode'
 import Term from '@/components/Term'
 import SourceLink from '@/components/SourceLink'
-import ShotPlaceholder from '@/components/ShotPlaceholder'
 import BreadcrumbsJsonLd from '@/components/BreadcrumbsJsonLd'
 import PageSources from '@/components/PageSources'
 import TrackedExternalLink from '@/components/TrackedExternalLink'
@@ -32,8 +31,9 @@ const REFERRAL_FAQ =
   'https://support.robertsspaceindustries.com/hc/en-us/articles/115013102847-Referral-Program-FAQ'
 const REFERRAL_PROGRAM = 'https://robertsspaceindustries.com/en/referral-program'
 
-// The month comes from src/data/verification.ts (VERIFIED_MONTH), which the
-// daily verify check advances after a real check on the live RSI page.
+// The "(Month Year)" comes from src/data/verification.ts — VERIFIED_MONTH is
+// derived from VERIFIED_ON, which the daily check advances after a real check
+// on the live RSI page. Nothing here is hard-coded.
 // The root layout template appends " | dayonecitizen.com".
 const TITLE = `Star Citizen Referral Code (${VERIFIED_MONTH}): STAR-GCQJ-N6NC`
 
@@ -55,6 +55,13 @@ export const metadata: Metadata = {
       'The Star Citizen referral code is STAR-GCQJ-N6NC. Enter it when you create your RSI account to tie a 50,000 UEC bonus to it — step-by-step, with screenshots.',
     url: '/referral-code',
     type: 'article',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: TITLE,
+    description:
+      'The Star Citizen referral code is STAR-GCQJ-N6NC, checked daily on the live RSI signup page. Step-by-step guide with real screenshots for the 50,000 UEC bonus.',
+    images: ['/images/brand/twitter-card.png'],
   },
 }
 
@@ -196,6 +203,38 @@ const faqJsonLd = {
         text: 'The referral code is applied to your RSI account, and the 50,000 UEC bonus is spent inside Star Citizen. Squadron 42 is a separate single-player game on the same account, so the bonus does not change the campaign itself.',
       },
     },
+    {
+      '@type': 'Question',
+      name: 'What are the Star Citizen referral rewards?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: "A new account that signs up with a referral code gets 50,000 UEC. The player whose code you used earns a Recruitment Point once you buy a game package and spend at least $40 USD on the Pledge Store. Recruitment Points unlock the referrer's rewards automatically. They never reduce your 50,000 UEC.",
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Is there a Star Citizen referral code generator?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: "No. Every referral code is a real player's personal code from their RSI account. Any valid code gives the same 50,000 UEC bonus; the only difference is who is credited as the referrer.",
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'How do I find my own Star Citizen referral code?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: "Sign in on the RSI website and open the official Referral Program page, which shows your code and your recruitment rewards. You can also see it by clicking your account icon at the top right of the RSI website.",
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'What is the difference between a referral code and a redeem code?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'A referral code is entered once, at account signup, and ties a 50,000 UEC bonus to your account. Redeem codes are for gifts and event promotions instead, and they are entered after you have an account.',
+      },
+    },
   ],
 }
 
@@ -256,6 +295,10 @@ export default function ReferralCodePage() {
                 Sign up with the code applied
               </CTAButton>
             </div>
+            <p className="mt-3 max-w-2xl text-sm text-starwhite/85">
+              A free account gets you the 50,000 UEC bonus; to play, you&rsquo;ll
+              need a game package (from $60 list).
+            </p>
             <p className="mt-4 max-w-2xl text-sm font-semibold text-gold">
               Code last verified: {VERIFIED_DISPLAY} on the live RSI signup
               page. Checked daily; the dated log is below.
@@ -309,7 +352,7 @@ export default function ReferralCodePage() {
                     alt="The RSI referral panel reading 'You've been referred by Doc Flanigan' with code STAR-GCQJ-N6NC successfully applied"
                     width={1204}
                     height={568}
-                    priority
+                    sizes="(min-width: 1024px) 960px, 100vw"
                     className="h-auto w-full"
                   />
                   <figcaption className="bg-navyLight px-4 py-3 text-xs text-muted">
@@ -339,6 +382,7 @@ export default function ReferralCodePage() {
                     alt="The RSI sign-up form with a red arrow pointing to the referral panel showing code STAR-GCQJ-N6NC applied"
                     width={1200}
                     height={1069}
+                    sizes="(min-width: 1024px) 960px, 100vw"
                     className="h-auto w-full"
                   />
                   <figcaption className="bg-navyLight px-4 py-3 text-xs text-muted">
@@ -353,10 +397,6 @@ export default function ReferralCodePage() {
                   RSI sends a confirmation message. Your account is not active
                   until you verify it.
                 </p>
-                <ShotPlaceholder
-                  file="03-confirm-email.jpg"
-                  caption="The RSI email-verification step after signup"
-                />
               </div>
 
               <div>
@@ -366,9 +406,8 @@ export default function ReferralCodePage() {
                   </strong>{' '}
                   A free account holds the bonus, but you need a game package
                   to actually play Star Citizen. RSI now sells one
-                  game package, the First Flight Pack. It lists at $60. RSI often
-                  discounts its packs during big sales, and IAE 2956 runs
-                  November 13 to 27, 2026, so check the live store price before
+                  game package, the First Flight Pack. RSI often discounts its
+                  packs during big sales, so check the live store price before
                   you buy. Press{' '}
                   <strong className="text-starwhite">Checkout</strong>. Not ready
                   to buy? Wait for a{' '}
@@ -400,22 +439,28 @@ export default function ReferralCodePage() {
                     </>
                   ) : (
                     <>
-                      The next one is expected around{' '}
-                      <Term name="IAE">IAE</Term> in late November, following
-                      CIG&rsquo;s usual pattern. It has not been announced yet.
+                      None is announced right now. The{' '}
+                      <Link
+                        href="/free-fly-events"
+                        className="text-gold underline-offset-4 hover:underline"
+                      >
+                        Free Fly page
+                      </Link>{' '}
+                      lists the next one when it is.
                     </>
                   )}
                 </p>
                 <figure className="mt-4 overflow-hidden rounded-2xl border border-white/10">
                   <Image
                     src="/images/guides/getting-started-add-to-cart-citizen-starter-pack.jpg"
-                    alt="RSI store pop-up confirming an earlier starter pack added to the cart at $45, down from $60, with Checkout outlined"
+                    alt="RSI store pop-up confirming a starter pack added to the cart, with Checkout outlined"
                     width={952}
                     height={468}
+                    sizes="(min-width: 1024px) 952px, 100vw"
                     className="h-auto w-full"
                   />
                   <figcaption className="bg-navyLight px-4 py-3 text-xs text-muted">
-                    The cart pop-up. This screenshot shows an earlier starter pack; the First Flight Pack uses the same checkout steps.
+                    The cart pop-up. This screenshot shows an earlier starter pack and an old price; the First Flight Pack uses the same checkout steps.
                   </figcaption>
                 </figure>
               </div>
@@ -433,6 +478,7 @@ export default function ReferralCodePage() {
                     alt="RSI checkout address step with red arrows from Add a new address to the saved billing card and the Proceed to Pay button"
                     width={1200}
                     height={819}
+                    sizes="(min-width: 1024px) 960px, 100vw"
                     className="h-auto w-full"
                   />
                   <figcaption className="bg-navyLight px-4 py-3 text-xs text-muted">
@@ -456,6 +502,7 @@ export default function ReferralCodePage() {
                     alt="The RSI Launcher home screen with Star Citizen installed and ready to launch"
                     width={1051}
                     height={768}
+                    sizes="(min-width: 1024px) 960px, 100vw"
                     className="h-auto w-full"
                   />
                   <figcaption className="bg-navyLight px-4 py-3 text-xs text-muted">
@@ -471,7 +518,7 @@ export default function ReferralCodePage() {
                 >
                   Code not working or forgot to add it?
                 </Link>{' '}
-                Start there. Also, the same code and the paint gift are on{' '}
+                Start there. The same code is also on{' '}
                 <TrackedExternalLink
                   href="https://starcitizenhelp.com/enlist"
                   trackingLabel="ReferralCode-sch-enlist"
@@ -575,29 +622,6 @@ export default function ReferralCodePage() {
                   full Day One Citizen guide
                 </Link>
                 .
-              </p>
-            </div>
-          </section>
-
-          {/* The paint welcome gift (Nov 6–28, 2026) is closed. The section
-              promised "If it ends, I will say so here", so a short notice stays
-              under the same anchor for old links. */}
-          <section id="welcome-gift">
-            <h2 className="heading-display text-2xl sm:text-3xl">
-              The welcome gift has ended
-            </h2>
-            <div className="mt-5 space-y-4 text-base leading-relaxed text-starwhite/85">
-              <p>
-                My personal welcome gift, an Aurora Mk II paint for new recruits,
-                ran during IAE 2956 and ended on November 28, 2026.
-              </p>
-              <p>
-                Bought the First Flight Pack with this code while it was open?
-                Your paint is still on its way.
-              </p>
-              <p>
-                The 50,000 UEC referral bonus is unchanged. It still comes with
-                every new account that uses the code.
               </p>
             </div>
           </section>
@@ -777,6 +801,64 @@ export default function ReferralCodePage() {
                   <Term name="Squadron 42">Squadron 42</Term> is a separate
                   single-player game on the same account, so the bonus does not
                   change the campaign.
+                </p>
+              </div>
+              <div className="card-surface rounded-lg border border-white/5 p-5">
+                <h3 className="mb-2 font-semibold text-starwhite">
+                  What are the referral rewards?
+                </h3>
+                <p className="text-sm leading-relaxed text-starwhite/70">
+                  You get 50,000 UEC on your new account. The player whose code
+                  you used earns a Recruitment Point once you buy a game package
+                  and spend at least $40 on the Pledge Store. Those points unlock
+                  the referrer&rsquo;s rewards automatically. They never reduce
+                  your bonus.{' '}
+                  <SourceLink href={REFERRAL_FAQ}>
+                    Official RSI Referral Program FAQ
+                  </SourceLink>
+                </p>
+              </div>
+              <div className="card-surface rounded-lg border border-white/5 p-5">
+                <h3 className="mb-2 font-semibold text-starwhite">
+                  Is there a referral code generator?
+                </h3>
+                <p className="text-sm leading-relaxed text-starwhite/70">
+                  No. Every referral code is a real player&rsquo;s personal code
+                  from their RSI account. Any valid code gives the same 50,000 UEC
+                  bonus; the only difference is who is credited as the referrer.
+                </p>
+              </div>
+              <div className="card-surface rounded-lg border border-white/5 p-5">
+                <h3 className="mb-2 font-semibold text-starwhite">
+                  How do I find my own referral code?
+                </h3>
+                <p className="text-sm leading-relaxed text-starwhite/70">
+                  Sign in on the RSI website and open the official{' '}
+                  <SourceLink href={REFERRAL_PROGRAM}>Referral Program page</SourceLink>.
+                  It shows your code and your recruitment rewards. You can also
+                  see it by clicking your account icon at the top right of the
+                  RSI website.{' '}
+                  <SourceLink href={REFERRAL_FAQ}>
+                    Official RSI Referral Program FAQ
+                  </SourceLink>
+                </p>
+              </div>
+              <div className="card-surface rounded-lg border border-white/5 p-5">
+                <h3 className="mb-2 font-semibold text-starwhite">
+                  Referral code or redeem code — what is the difference?
+                </h3>
+                <p className="text-sm leading-relaxed text-starwhite/70">
+                  A referral code is entered once, at account signup, and ties
+                  the 50,000 UEC bonus to your account. Redeem codes are for
+                  gifts and event promotions instead, and you enter them once you
+                  have an account. See{' '}
+                  <Link
+                    href="/beyond-the-basics/redeem-codes"
+                    className="text-gold underline-offset-4 hover:underline"
+                  >
+                    redeem codes and gift codes
+                  </Link>
+                  .
                 </p>
               </div>
             </div>

@@ -8,14 +8,14 @@ import { SITE } from '@/lib/site'
 export const metadata: Metadata = {
   title: 'Cookie Policy',
   description:
-    'Cookie policy for dayonecitizen.com — why we do not set analytics or tracking cookies and do not show a cookie consent banner.',
+    'Cookie policy for dayonecitizen.com — the Google Ads cookies used to measure ad visits, why they are off by default in the EU, EEA, UK and Switzerland, and how to control them.',
   alternates: { canonical: '/cookie-policy' },
   openGraph: {
     type: 'website',
     images: ['/images/brand/og-image.png'],
     title: 'Cookie Policy | dayonecitizen.com',
     description:
-      'Why dayonecitizen.com does not set tracking cookies and does not show a cookie consent banner.',
+      'Which cookies can be set on dayonecitizen.com, why they are off by default in the EU, EEA, UK and Switzerland, and how to control them.',
     url: '/cookie-policy',
   },
   robots: { index: true, follow: true },
@@ -40,8 +40,8 @@ export default function CookiePolicyPage() {
             </p>
             <h1 className="heading-display text-4xl sm:text-5xl">Cookie Policy</h1>
             <p className="mt-5 max-w-2xl text-lg text-starwhite/85">
-              Why {SITE.name} does not set tracking cookies — and does not need
-              a consent banner.
+              Which cookies can be set on {SITE.name}, and how to control
+              them.
             </p>
           </div>
         </header>
@@ -59,18 +59,47 @@ export default function CookiePolicyPage() {
           <section className="border-t border-white/5 pt-10">
             <h2 className="heading-display text-2xl">How we use cookies</h2>
             <p className="mt-4">
-              We keep it simple: {SITE.name} does not set analytics,
-              advertising, or tracking cookies. Because there is nothing that
-              requires your consent, we do not show a cookie consent banner.
+              {SITE.name} does not set cookies of its own. One third-party
+              tag can: the Google tag for Google Ads. We use it to count how
+              many ad visitors go on to open the RSI signup page.
             </p>
           </section>
 
           <section className="border-t border-white/5 pt-10">
+            <h2 className="heading-display text-2xl">Google Ads cookies</h2>
+            <div className="mt-6 space-y-4">
+              <div className="card-surface p-6">
+                <h3 className="text-lg font-semibold text-starwhite">
+                  Outside the EU, EEA, UK and Switzerland
+                </h3>
+                <p className="mt-2">
+                  Google may set advertising cookies, such as{' '}
+                  <code className="font-mono text-gold">_gcl_au</code>, which
+                  stores ad-click information for up to ninety days. They let
+                  Google Ads count a visit from an ad that leads to the RSI
+                  signup page.
+                </p>
+              </div>
+              <div className="card-surface p-6">
+                <h3 className="text-lg font-semibold text-starwhite">
+                  Inside the EU, EEA, UK and Switzerland
+                </h3>
+                <p className="mt-2">
+                  Advertising and analytics storage is denied by default using
+                  Google Consent Mode, so Google sets no ad or analytics cookies.
+                  Google may still receive basic signals without cookies. That
+                  is why we do not show a consent banner.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <section className="border-t border-white/5 pt-10">
             <h2 className="heading-display text-2xl">
-              How we measure traffic without cookies
+              Our own measurement, without cookies
             </h2>
             <p className="mt-4">
-              We still want to understand how the site is used, so we rely on
+              Apart from Google Ads, we understand how the site is used with
               two privacy-friendly, cookieless methods:
             </p>
             <div className="mt-6 space-y-4">
@@ -100,11 +129,20 @@ export default function CookiePolicyPage() {
           <section className="border-t border-white/5 pt-10">
             <h2 className="heading-display text-2xl">Managing cookies</h2>
             <p className="mt-4">
-              Even though we do not set cookies, third-party sites you reach
-              through links on this site (such as Roberts Space Industries or
-              Discord) may set their own. Most browsers let you control or
-              clear cookies through their settings — search your browser&rsquo;s
-              help pages for &ldquo;cookie settings&rdquo; for the current steps.
+              You can turn off personalized Google ads in{' '}
+              <a
+                href="https://myadcenter.google.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-gold hover:underline"
+              >
+                Google&rsquo;s My Ad Center
+              </a>
+              . Third-party sites you reach through links on this site (such as
+              Roberts Space Industries or Discord) may set their own cookies.
+              Most browsers let you control or clear cookies in their settings
+              — search your browser&rsquo;s help pages for &ldquo;cookie
+              settings&rdquo; for the current steps.
             </p>
           </section>
 

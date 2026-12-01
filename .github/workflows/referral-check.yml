@@ -5,14 +5,15 @@ name: referral check
 # does the check and this workflow handles the bookkeeping:
 #
 #   schedule (daily 14:17 UTC) — reads VERIFIED_ON from
-#     src/data/verification.ts. Over 3 days old -> opens a
+#     src/data/verification.ts. Over 2 days old -> opens a
 #     "Referral code check due" issue (once; no duplicates). Fresh again ->
 #     closes that issue.
 #
 #   workflow_dispatch — Doc checks STAR-GCQJ-N6NC on the live RSI enlist
 #     page, then runs this with the check date (blank = today, UTC). It runs
-#     scripts/record-referral-check.mjs and opens an auto-PR that bumps the
-#     date and adds a verification-log entry. Merge it and the page updates.
+#     scripts/record-referral-check.mjs, opens a PR that bumps the date and
+#     adds a verification-log entry, runs the required `build` check on it and
+#     queues auto-merge. One step: when `build` passes it merges and deploys.
 
 on:
   schedule:
@@ -34,7 +35,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  MAX_AGE_DAYS: "3"
+  MAX_AGE_DAYS: "2"
   ISSUE_TITLE: "Referral code check due"
 
 jobs:
@@ -75,8 +76,8 @@ jobs:
 
           **To clear this:**
           1. Open https://www.robertsspaceindustries.com/enlist?referral=STAR-GCQJ-N6NC in a real browser and confirm the panel shows the code as applied.
-          2. Actions → **referral check** → Run workflow → enter the date you checked (or leave blank for today).
-          3. Merge the auto-PR it opens. This issue closes itself on the next daily run.
+          2. Actions → **referral check** → Run workflow → enter the date you checked (or leave blank for today). It merges and deploys by itself once the build check passes.
+          3. This issue closes itself on the next daily run.
 
           If the code no longer applies, do not run the workflow — fix the page copy first.
           BODY
@@ -85,6 +86,10 @@ jobs:
   record:
     if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write
     steps:
       - uses: actions/checkout@v4
 
@@ -97,12 +102,16 @@ jobs:
           CHECKED_ON: ${{ github.event.inputs.checked_on }}
         run: node scripts/record-referral-check.mjs "$CHECKED_ON"
 
-      - name: Open pull request
+      # One step for Doc: open the PR, run the required `build` check on it,
+      # and queue auto-merge. A PR opened with GITHUB_TOKEN does not trigger
+      # ci.yml by itself, so CI is dispatched on the branch explicitly; when
+      # `build` passes, GitHub merges and Vercel deploys.
+      - name: Open PR, run CI, auto-merge
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          VERIFIED=$(sed -n "s/^export const VERIFIED_DISPLAY = '\(.*\)'$/\1/p" src/data/verification.ts)
+          VERIFIED=$(sed -n "s/^export const VERIFIED_ON = '\(.*\)'$/\1/p" src/data/verification.ts)
           BRANCH="referral-check/auto-$(date -u +%Y%m%d-%H%M)"
           git config user.name "referral-check-bot"
           git config user.email "referral-check-bot@users.noreply.github.com"
@@ -114,4 +123,6 @@ jobs:
             --title "Referral code verified — $VERIFIED" \
             --base main \
             --head "$BRANCH" \
-            --body "Bumps the /referral-code \"Verified working\" date to **$VERIFIED** and adds a verification-log entry (manual check in a real browser, recorded via the referral check workflow)."
+            --body "Records Doc's daily check of STAR-GCQJ-N6NC: bumps VERIFIED_ON to **$VERIFIED** and adds a verification-log entry (manual check in a real browser, recorded via the referral check workflow). Auto-merges when \`build\` passes."
+          gh workflow run ci.yml --ref "$BRANCH"
+          gh pr merge "$BRANCH" --squash --auto --delete-branch

@@ -52,7 +52,6 @@ export default function CopyCode({
     <button
       type="button"
       onClick={onCopy}
-      aria-label={`Copy referral code ${code}`}
       className={`group inline-flex items-center rounded-xl border border-gold/40 bg-navyLight font-mono text-gold transition-all hover:border-gold hover:bg-navyLight/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-navy ${
         compact ? 'gap-2 rounded-lg px-2.5 py-1 text-xs tracking-normal' : 'gap-3 px-5 py-3 text-lg tracking-wider'
       }`}
