@@ -9,7 +9,7 @@
 // values, and starcitizenhelp / freeflyevent / iheldtheline / bestspacesim
 // read them hourly for their "Code last verified" line. Update only here.
 
-export const VERIFIED_ON = '2026-11-17'
+export const VERIFIED_ON = '2026-12-01'
 
 // Derived from VERIFIED_ON so the verified date is set in exactly one place
 // (the page title's "(Month Year)", the visible line, JSON-LD and the API).
@@ -40,6 +40,10 @@ export type VerificationEntry = {
 
 export const VERIFICATION_LOG: VerificationEntry[] = [
   // __VERIFY_LOG_INSERT__ (newest first — the verify script prepends here)
+  {
+    display: 'December 1, 2026',
+    text: 'STAR-GCQJ-N6NC entered on the live RSI enlist page. RSI accepted it and showed the code as applied. (manual check in a real browser)',
+  },
   {
     display: 'November 17, 2026',
     text: 'STAR-GCQJ-N6NC entered on the live RSI enlist page. The panel showed “You’ve been referred by: Doc Flanigan” and “Referral code successfully applied!” (manual check in a real browser)',
