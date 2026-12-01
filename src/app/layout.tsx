@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from 'next'
 import { Bricolage_Grotesque, Instrument_Sans, Space_Mono } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import { SpeedInsights } from '@vercel/speed-insights/next'
-import { SITE } from '@/lib/site'
+import { SITE, PERSON_ID, ORG_ID, WEBSITE_ID } from '@/lib/site'
 import FreeFlyStatusProvider from '@/components/FreeFlyStatusProvider'
 import OutboundLinkTracker from '@/components/OutboundLinkTracker'
 import Script from 'next/script'
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
   title: {
     default:
       'Star Citizen New Player Guide — Plain English, No Jargon',
-    template: '%s | dayonecitizen.com',
+    template: '%s | Day One Citizen',
   },
   description: SITE.description,
   applicationName: SITE.name,
@@ -130,19 +130,29 @@ export default function RootLayout({
   const orgJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
+    '@id': ORG_ID,
     name: SITE.name,
+    alternateName: 'dayonecitizen.com',
     url: SITE.url,
     logo: `${SITE.url}/images/brand/logo-mark.png`,
-    sameAs: [SITE.rsiOrgUrl],
-    founder: { '@type': 'Person', name: SITE.author },
+    sameAs: [SITE.rsiOrgUrl, SITE.discordInvite],
+    founder: {
+      '@type': 'Person',
+      '@id': PERSON_ID,
+      name: SITE.author,
+      url: `${SITE.url}/about`,
+    },
     description: SITE.description,
   }
 
   const websiteJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
+    '@id': WEBSITE_ID,
     name: SITE.name,
+    alternateName: 'dayonecitizen.com',
     url: SITE.url,
+    publisher: { '@id': ORG_ID },
     potentialAction: {
       '@type': 'SearchAction',
       target: `${SITE.url}/glossary?q={search_term_string}`,

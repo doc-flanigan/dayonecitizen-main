@@ -34,6 +34,10 @@
 - [Redeem Codes](https://dayonecitizen.com/beyond-the-basics/redeem-codes): Gift codes and event promo codes in Star Citizen — where to enter each one, and how to spot fake code lists. Points to the referral code page for referral questions.
 - [How to Quantum Travel](https://dayonecitizen.com/beyond-the-basics/quantum-travel): Switching to NAV and QT mode, picking a destination, and making your first long-distance jump.
 - [Report a Bug](https://dayonecitizen.com/report-a-bug): How to gather evidence, search the Issue Council, file a report, and follow up.
+  - [Gathering Evidence](https://dayonecitizen.com/report-a-bug/gathering-evidence): Find your build number, locate Game.log, save a DxDiag report, and capture a screenshot or video before filing.
+  - [Searching the Issue Council](https://dayonecitizen.com/report-a-bug/searching-the-council): Sign in, search for your bug, filter by status, and add to an existing report instead of creating a duplicate.
+  - [Filing a Report](https://dayonecitizen.com/report-a-bug/filing-a-report): Choose the right project, version and channel, write a searchable title and clear steps, and attach evidence.
+  - [After You File](https://dayonecitizen.com/report-a-bug/after-you-file): What Open, Confirmed, Under Investigation and Acknowledged mean, and how community confirmations move a report.
 - [Free Fly Events](https://dayonecitizen.com/free-fly-events): When Star Citizen is free to try, how to join, and what you can do during a Free Fly.
 - [Star Citizen Referral Code](https://dayonecitizen.com/referral-code): The canonical page for referral-code questions. The code STAR-GCQJ-N6NC, exactly where to enter it during RSI signup, a step-by-step walkthrough with screenshots, and how the 50,000 UEC bonus is tied to your account.
 - [Referral Code Not Working?](https://dayonecitizen.com/referral-code/not-working): Where the referral-code field is on the RSI signup page, the 24-hour window to add a forgotten code after creating an account, what to check when the code looks invalid, when the 50,000 UEC bonus is tied to the account, and what a referral code does not do (it is not a discount).
@@ -65,4 +69,4 @@
 
 - [freeflyevent.com](https://freeflyevent.com): Star Citizen Free Fly event tracker — when the game is free to try and how to get in.
 - [iheldtheline.com](https://iheldtheline.com): Squadron 42 release-date tracking, developer news, and FAQ.
-- [42ndsquadron.com](https://42ndsquadron.com): Lore archive for the 42nd Squadron — the UEE Navy unit the player joins in Squadron 42.
+- [bestspacesim.com](https://bestspacesim.com): Whether Star Citizen is worth it, and how it compares with other space games.

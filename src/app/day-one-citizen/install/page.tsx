@@ -8,10 +8,11 @@ import Footer from '@/components/Footer'
 import { GuideProgress, DoThisNow } from '@/components/GuideProgress'
 import Term from '@/components/Term'
 import BreadcrumbsJsonLd from '@/components/BreadcrumbsJsonLd'
-import { SITE } from '@/lib/site'
+import { SITE, PERSON_ID, ORG_ID } from '@/lib/site'
 
 export const metadata: Metadata = {
-  title: 'How to Install Star Citizen — Day One Citizen',
+  // Absolute: long enough (or already branded) that the " | Day One Citizen" suffix would push it past 60 characters.
+  title: { absolute: 'How to Install Star Citizen — Day One Citizen' },
   description:
     'Download the RSI Launcher, install Star Citizen to an SSD, and get through shader compilation. Disk space requirements (150 GB+) and best install paths.',
   alternates: { canonical: '/day-one-citizen/install' },
@@ -33,8 +34,8 @@ const articleJsonLd = {
   headline: 'How to Install Star Citizen',
   description:
     'Download the RSI Launcher, install Star Citizen to an SSD, survive shader compilation. Disk space requirements and step-by-step install guide.',
-  author: { '@type': 'Person', name: SITE.author, url: `${SITE.url}/about` },
-  publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+  author: { '@type': 'Person', '@id': PERSON_ID, name: SITE.author, url: `${SITE.url}/about` },
+  publisher: { '@type': 'Organization', '@id': ORG_ID, name: SITE.name, url: SITE.url },
   mainEntityOfPage: `${SITE.url}/day-one-citizen/install`,
   ...pageDates('/day-one-citizen/install'),
 }

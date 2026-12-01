@@ -8,7 +8,7 @@ import { GuideProgress, DoThisNow } from '@/components/GuideProgress'
 import PageSources from '@/components/PageSources'
 import Term from '@/components/Term'
 import BreadcrumbsJsonLd from '@/components/BreadcrumbsJsonLd'
-import { SITE } from '@/lib/site'
+import { SITE, PERSON_ID, ORG_ID } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: 'Star Citizen System Requirements 2026',
@@ -33,8 +33,8 @@ const articleJsonLd = {
   headline: 'Star Citizen System Requirements 2026 — Full PC Specs',
   description:
     'Minimum and recommended PC specs for Star Citizen in 2026, what they mean in practice, and the hardware traps that kill performance for new players.',
-  author: { '@type': 'Person', name: SITE.author, url: `${SITE.url}/about` },
-  publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+  author: { '@type': 'Person', '@id': PERSON_ID, name: SITE.author, url: `${SITE.url}/about` },
+  publisher: { '@type': 'Organization', '@id': ORG_ID, name: SITE.name, url: SITE.url },
   mainEntityOfPage: `${SITE.url}/day-one-citizen/system-specs`,
   ...pageDates('/day-one-citizen/system-specs'),
 }

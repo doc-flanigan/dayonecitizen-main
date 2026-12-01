@@ -14,10 +14,11 @@ import Term from '@/components/Term'
 import BreadcrumbsJsonLd from '@/components/BreadcrumbsJsonLd'
 import PageSources from '@/components/PageSources'
 import SourceLink from '@/components/SourceLink'
-import { SITE } from '@/lib/site'
+import { SITE, PERSON_ID, ORG_ID } from '@/lib/site'
 
 export const metadata: Metadata = {
-  title: 'How to Buy Star Citizen — Day One Citizen',
+  // Absolute: long enough (or already branded) that the " | Day One Citizen" suffix would push it past 60 characters.
+  title: { absolute: 'How to Buy Star Citizen — Day One Citizen' },
   description:
     'Create your RSI account, apply a referral code for 50,000 free UEC, buy the First Flight Pack, and download the launcher. Every step of buying Star Citizen.',
   alternates: {
@@ -46,8 +47,8 @@ const articleJsonLd = {
   headline: 'How to Buy Star Citizen — Step by Step',
   description:
     'Create an RSI account, enter a referral code for 50,000 free UEC, buy the First Flight Pack, and download the launcher. Complete walkthrough.',
-  author: { '@type': 'Person', name: SITE.author, url: `${SITE.url}/about` },
-  publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+  author: { '@type': 'Person', '@id': PERSON_ID, name: SITE.author, url: `${SITE.url}/about` },
+  publisher: { '@type': 'Organization', '@id': ORG_ID, name: SITE.name, url: SITE.url },
   mainEntityOfPage: `${SITE.url}/day-one-citizen/buying-the-game`,
   ...pageDates('/day-one-citizen/buying-the-game'),
 }

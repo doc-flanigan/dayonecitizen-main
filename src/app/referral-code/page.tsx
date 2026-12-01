@@ -13,7 +13,7 @@ import BreadcrumbsJsonLd from '@/components/BreadcrumbsJsonLd'
 import PageSources from '@/components/PageSources'
 import TrackedExternalLink from '@/components/TrackedExternalLink'
 import ReferralStickyBar from '@/components/ReferralStickyBar'
-import { SITE } from '@/lib/site'
+import { SITE, PERSON_ID, ORG_ID } from '@/lib/site'
 import { REFERRAL_BONUS, isReferralBonusActive } from '@/data/referral-bonus'
 import { NEXT_FREE_FLY, getFreeFlyStatus } from '@/data/next-free-fly'
 import {
@@ -38,7 +38,8 @@ const REFERRAL_PROGRAM = 'https://robertsspaceindustries.com/en/referral-program
 const TITLE = `Star Citizen Referral Code (${VERIFIED_MONTH}): STAR-GCQJ-N6NC`
 
 export const metadata: Metadata = {
-  title: TITLE,
+  // Absolute: long enough (or already branded) that the " | Day One Citizen" suffix would push it past 60 characters.
+  title: { absolute: TITLE },
   description: `The Star Citizen referral code is STAR-GCQJ-N6NC, checked daily on the live RSI signup page (last verified ${VERIFIED_DISPLAY}). Step-by-step guide with real screenshots for the 50,000 UEC bonus.`,
   alternates: {
     canonical: '/referral-code',
@@ -73,8 +74,8 @@ const articleJsonLd = {
   headline: TITLE,
   description:
     'The Star Citizen referral code is STAR-GCQJ-N6NC. Enter it when you create your RSI account to tie a 50,000 UEC bonus to it — step-by-step, with screenshots.',
-  author: { '@type': 'Person', name: SITE.author, url: `${SITE.url}/about` },
-  publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+  author: { '@type': 'Person', '@id': PERSON_ID, name: SITE.author, url: `${SITE.url}/about` },
+  publisher: { '@type': 'Organization', '@id': ORG_ID, name: SITE.name, url: SITE.url },
   mainEntityOfPage: `${SITE.url}/referral-code`,
   ...withVerifiedDate(pageDates('/referral-code')),
 }

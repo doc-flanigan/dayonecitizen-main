@@ -11,7 +11,7 @@ import Term from '@/components/Term'
 import BreadcrumbsJsonLd from '@/components/BreadcrumbsJsonLd'
 import PageSources from '@/components/PageSources'
 import SourceLink from '@/components/SourceLink'
-import { SITE } from '@/lib/site'
+import { SITE, PERSON_ID, ORG_ID } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: 'Star Citizen First Ship: The Aurora Mk II',
@@ -83,8 +83,8 @@ const articleJsonLd = {
   headline: 'Star Citizen First Ship: What the First Flight Pack Gives You',
   description:
     'The Aurora Mk II from the First Flight Pack ($60, often $45 on sale) is your starter ship. Three 30-day loaners let you try mining, salvage and cargo.',
-  author: { '@type': 'Person', name: SITE.author, url: `${SITE.url}/about` },
-  publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+  author: { '@type': 'Person', '@id': PERSON_ID, name: SITE.author, url: `${SITE.url}/about` },
+  publisher: { '@type': 'Organization', '@id': ORG_ID, name: SITE.name, url: SITE.url },
   mainEntityOfPage: `${SITE.url}/day-one-citizen/first-ship`,
   ...pageDates('/day-one-citizen/first-ship'),
 }

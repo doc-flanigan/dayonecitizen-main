@@ -10,7 +10,7 @@ import HelpNightCard from '@/components/HelpNightCard'
 import Term from '@/components/Term'
 import SourceLink from '@/components/SourceLink'
 import BreadcrumbsJsonLd from '@/components/BreadcrumbsJsonLd'
-import { SITE } from '@/lib/site'
+import { SITE, PERSON_ID, ORG_ID } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: 'Star Citizen First Launch — What to Expect',
@@ -35,8 +35,8 @@ const articleJsonLd = {
   headline: 'Star Citizen First Launch: Character Creation & What Happens Next',
   description:
     'Character creation, your hab room, mobiGlas basics, and the first five actions every new Star Citizen player should take.',
-  author: { '@type': 'Person', name: SITE.author, url: `${SITE.url}/about` },
-  publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+  author: { '@type': 'Person', '@id': PERSON_ID, name: SITE.author, url: `${SITE.url}/about` },
+  publisher: { '@type': 'Organization', '@id': ORG_ID, name: SITE.name, url: SITE.url },
   mainEntityOfPage: `${SITE.url}/day-one-citizen/first-launch`,
   ...pageDates('/day-one-citizen/first-launch'),
 }

@@ -9,7 +9,7 @@ import CTAButton from '@/components/CTAButton'
 import Term from '@/components/Term'
 import BreadcrumbsJsonLd from '@/components/BreadcrumbsJsonLd'
 import { NEXT_FREE_FLY, getFreeFlyStatus } from '@/data/next-free-fly'
-import { SITE } from '@/lib/site'
+import { SITE, PERSON_ID, ORG_ID } from '@/lib/site'
 
 // Status is time-dependent, so this page must not be frozen at build time.
 export const revalidate = 3600
@@ -36,8 +36,8 @@ const articleJsonLd = {
   headline: 'Star Citizen Free Fly Events — Play Free, No Purchase Needed',
   description:
     'What a Star Citizen Free Fly is, how to join for free, and how to get 50,000 free UEC with a referral code.',
-  author: { '@type': 'Person', name: SITE.author, url: `${SITE.url}/about` },
-  publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+  author: { '@type': 'Person', '@id': PERSON_ID, name: SITE.author, url: `${SITE.url}/about` },
+  publisher: { '@type': 'Organization', '@id': ORG_ID, name: SITE.name, url: SITE.url },
   mainEntityOfPage: `${SITE.url}/free-fly-events`,
   ...pageDates('/free-fly-events'),
 }

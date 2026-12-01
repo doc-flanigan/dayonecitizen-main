@@ -10,12 +10,12 @@ import TrackedExternalLink from '@/components/TrackedExternalLink'
 import Term from '@/components/Term'
 import BreadcrumbsJsonLd from '@/components/BreadcrumbsJsonLd'
 import RelatedGuides from '@/components/RelatedGuides'
-import { SITE } from '@/lib/site'
+import { SITE, PERSON_ID, ORG_ID } from '@/lib/site'
 
 // 2026-12-01: retitled around redeem codes and gift codes so it stops
 // competing with /referral-code for referral-code searches; referral mentions
 // link there instead. `absolute` skips the " | dayonecitizen.com" template.
-const TITLE = 'Star Citizen Redeem Codes and Gift Codes (2026): Where to Enter Them'
+const TITLE = 'Star Citizen Redeem & Gift Codes (2026): Where to Enter Them'
 const DESCRIPTION =
   'How Star Citizen redeem codes work: gift codes for packages someone bought you, rare event promo codes, where to enter each one, and why free code lists are fake.'
 
@@ -40,8 +40,8 @@ const articleJsonLd = {
   '@type': 'Article',
   headline: TITLE,
   description: DESCRIPTION,
-  author: { '@type': 'Person', name: SITE.author, url: `${SITE.url}/about` },
-  publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+  author: { '@type': 'Person', '@id': PERSON_ID, name: SITE.author, url: `${SITE.url}/about` },
+  publisher: { '@type': 'Organization', '@id': ORG_ID, name: SITE.name, url: SITE.url },
   mainEntityOfPage: `${SITE.url}/beyond-the-basics/redeem-codes`,
   ...pageDates('/beyond-the-basics/redeem-codes'),
 }

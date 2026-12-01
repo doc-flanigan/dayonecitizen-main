@@ -9,10 +9,11 @@ import SourceLink from '@/components/SourceLink'
 import ShotPlaceholder from '@/components/ShotPlaceholder'
 import BreadcrumbsJsonLd from '@/components/BreadcrumbsJsonLd'
 import { OFFICIAL_SOURCES } from '@/data/report-a-bug-sources'
-import { SITE } from '@/lib/site'
+import { SITE, PERSON_ID, ORG_ID } from '@/lib/site'
 
 export const metadata: Metadata = {
-  title: 'File a Star Citizen Bug Report, Step by Step',
+  // Absolute: long enough (or already branded) that the " | Day One Citizen" suffix would push it past 60 characters.
+  title: { absolute: 'File a Star Citizen Bug Report, Step by Step' },
   description:
     'Choose the right project, version, and channel, write a searchable title and clear reproduction steps, and attach evidence.',
   alternates: { canonical: '/report-a-bug/filing-a-report' },
@@ -33,8 +34,8 @@ const articleJsonLd = {
   headline: 'Filing a Star Citizen Bug Report',
   description:
     'Project, version, channel, title, reproduction steps, evidence — the complete walkthrough of filing a report the developers can reproduce.',
-  author: { '@type': 'Person', name: SITE.author, url: `${SITE.url}/about` },
-  publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+  author: { '@type': 'Person', '@id': PERSON_ID, name: SITE.author, url: `${SITE.url}/about` },
+  publisher: { '@type': 'Organization', '@id': ORG_ID, name: SITE.name, url: SITE.url },
   mainEntityOfPage: `${SITE.url}/report-a-bug/filing-a-report`,
   ...pageDates('/report-a-bug/filing-a-report'),
 }

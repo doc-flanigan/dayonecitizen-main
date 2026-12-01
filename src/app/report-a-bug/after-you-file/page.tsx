@@ -10,7 +10,7 @@ import SourceLink from '@/components/SourceLink'
 import ShotPlaceholder from '@/components/ShotPlaceholder'
 import BreadcrumbsJsonLd from '@/components/BreadcrumbsJsonLd'
 import { OFFICIAL_SOURCES } from '@/data/report-a-bug-sources'
-import { SITE } from '@/lib/site'
+import { SITE, PERSON_ID, ORG_ID } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: 'Issue Council Statuses & Voting Explained',
@@ -34,8 +34,8 @@ const articleJsonLd = {
   headline: 'After You File a Star Citizen Bug Report',
   description:
     'The Issue Council status lifecycle explained — Open, Confirmed, Under Investigation, Acknowledged — and how your confirmations push reports toward a fix.',
-  author: { '@type': 'Person', name: SITE.author, url: `${SITE.url}/about` },
-  publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+  author: { '@type': 'Person', '@id': PERSON_ID, name: SITE.author, url: `${SITE.url}/about` },
+  publisher: { '@type': 'Organization', '@id': ORG_ID, name: SITE.name, url: SITE.url },
   mainEntityOfPage: `${SITE.url}/report-a-bug/after-you-file`,
   ...pageDates('/report-a-bug/after-you-file'),
 }

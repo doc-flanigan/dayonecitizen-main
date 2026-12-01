@@ -12,7 +12,7 @@ import Term from '@/components/Term'
 import BreadcrumbsJsonLd from '@/components/BreadcrumbsJsonLd'
 import VideoEmbed from '@/components/VideoEmbed'
 import { AREA18_TUTORIAL, videoJsonLd } from '@/data/videos'
-import { SITE } from '@/lib/site'
+import { SITE, PERSON_ID, ORG_ID } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: 'Star Citizen First Day — What to Do First',
@@ -37,8 +37,8 @@ const articleJsonLd = {
   headline: 'Star Citizen First Day Guide: What to Do First',
   description:
     'Ten things to do on day one in Star Citizen, in order. From retrieving your ship at the ASOP terminal to your first mission and safe logout.',
-  author: { '@type': 'Person', name: SITE.author, url: `${SITE.url}/about` },
-  publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+  author: { '@type': 'Person', '@id': PERSON_ID, name: SITE.author, url: `${SITE.url}/about` },
+  publisher: { '@type': 'Organization', '@id': ORG_ID, name: SITE.name, url: SITE.url },
   mainEntityOfPage: `${SITE.url}/day-one-citizen/first-day`,
   ...pageDates('/day-one-citizen/first-day'),
 }

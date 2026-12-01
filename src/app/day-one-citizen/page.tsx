@@ -10,7 +10,8 @@ import BreadcrumbsJsonLd from '@/components/BreadcrumbsJsonLd'
 import { SITE } from '@/lib/site'
 
 export const metadata: Metadata = {
-  title: 'Star Citizen New Player Guide, Step by Step',
+  // Absolute: long enough (or already branded) that the " | Day One Citizen" suffix would push it past 60 characters.
+  title: { absolute: 'Star Citizen New Player Guide, Step by Step' },
   description:
     '12 Star Citizen guides for brand-new players: worth buying, system specs, buying, installing, keybinds, cities, first flight. Plain English, no jargon.',
   alternates: { canonical: '/day-one-citizen' },

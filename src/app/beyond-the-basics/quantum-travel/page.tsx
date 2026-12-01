@@ -11,10 +11,11 @@ import BreadcrumbsJsonLd from '@/components/BreadcrumbsJsonLd'
 import RelatedGuides from '@/components/RelatedGuides'
 import WatchAt from '@/components/WatchAt'
 import { AREA18_TUTORIAL } from '@/data/videos'
-import { SITE } from '@/lib/site'
+import { SITE, PERSON_ID, ORG_ID } from '@/lib/site'
 
 export const metadata: Metadata = {
-  title: 'How to Quantum Travel in Star Citizen (2026 Guide)',
+  // Absolute: long enough (or already branded) that the " | Day One Citizen" suffix would push it past 60 characters.
+  title: { absolute: 'How to Quantum Travel in Star Citizen (2026 Guide)' },
   description:
     'Hold B for NAV mode, middle-click into QT mode, set a Starmap route, and let the drive calibrate before you jump. A step-by-step guide for new pilots.',
   alternates: { canonical: '/beyond-the-basics/quantum-travel' },
@@ -37,8 +38,8 @@ const articleJsonLd = {
   headline: 'How to Quantum Travel in Star Citizen (2026 Guide)',
   description:
     'Hold B for NAV mode, middle-click into QT mode, set a Starmap route, and let the drive calibrate before you jump. A step-by-step guide for new pilots.',
-  author: { '@type': 'Person', name: SITE.author, url: `${SITE.url}/about` },
-  publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+  author: { '@type': 'Person', '@id': PERSON_ID, name: SITE.author, url: `${SITE.url}/about` },
+  publisher: { '@type': 'Organization', '@id': ORG_ID, name: SITE.name, url: SITE.url },
   mainEntityOfPage: `${SITE.url}/beyond-the-basics/quantum-travel`,
   ...pageDates('/beyond-the-basics/quantum-travel'),
 }

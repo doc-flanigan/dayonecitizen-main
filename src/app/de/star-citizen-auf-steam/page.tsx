@@ -8,7 +8,7 @@ import CTAButton from '@/components/CTAButton'
 import SourceLink from '@/components/SourceLink'
 import BreadcrumbsJsonLd from '@/components/BreadcrumbsJsonLd'
 import MehrAufDeutsch from '@/components/de/MehrAufDeutsch'
-import { SITE } from '@/lib/site'
+import { SITE, PERSON_ID, ORG_ID } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: 'Ist Star Citizen auf Steam? (PS5, Xbox?)',
@@ -97,8 +97,8 @@ const articleJsonLd = {
   description:
     'Nein — Star Citizen gibt es nicht auf Steam, Konsolen oder im Game Pass. Es läuft nur auf Windows-PC, verkauft über robertsspaceindustries.com.',
   inLanguage: 'de',
-  author: { '@type': 'Person', name: SITE.author, url: `${SITE.url}/about` },
-  publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+  author: { '@type': 'Person', '@id': PERSON_ID, name: SITE.author, url: `${SITE.url}/about` },
+  publisher: { '@type': 'Organization', '@id': ORG_ID, name: SITE.name, url: SITE.url },
   mainEntityOfPage: `${SITE.url}/de/star-citizen-auf-steam`,
   ...pageDates('/de/star-citizen-auf-steam'),
 }

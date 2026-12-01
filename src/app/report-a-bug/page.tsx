@@ -9,7 +9,7 @@ import CTAButton from '@/components/CTAButton'
 import Term from '@/components/Term'
 import SourceLink from '@/components/SourceLink'
 import BreadcrumbsJsonLd from '@/components/BreadcrumbsJsonLd'
-import { SITE } from '@/lib/site'
+import { SITE, PERSON_ID, ORG_ID } from '@/lib/site'
 import { OFFICIAL_SOURCES, COMMUNITY_SOURCES } from '@/data/report-a-bug-sources'
 
 export const metadata: Metadata = {
@@ -66,8 +66,8 @@ const articleJsonLd = {
   headline: 'How to Report a Star Citizen Bug — The Issue Council Guide',
   description:
     'What the Issue Council is, who can use it, and how to file a Star Citizen bug report developers can actually reproduce and fix. Step by step, in plain English.',
-  author: { '@type': 'Person', name: SITE.author, url: `${SITE.url}/about` },
-  publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+  author: { '@type': 'Person', '@id': PERSON_ID, name: SITE.author, url: `${SITE.url}/about` },
+  publisher: { '@type': 'Organization', '@id': ORG_ID, name: SITE.name, url: SITE.url },
   mainEntityOfPage: `${SITE.url}/report-a-bug`,
   ...pageDates('/report-a-bug'),
 }

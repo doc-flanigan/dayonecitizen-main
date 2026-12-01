@@ -13,10 +13,11 @@ import SourceLink from '@/components/SourceLink'
 import BreadcrumbsJsonLd from '@/components/BreadcrumbsJsonLd'
 import WatchAt from '@/components/WatchAt'
 import { AREA18_TUTORIAL } from '@/data/videos'
-import { SITE } from '@/lib/site'
+import { SITE, PERSON_ID, ORG_ID } from '@/lib/site'
 
 export const metadata: Metadata = {
-  title: 'Star Citizen First Flight — Take Off & Land',
+  // Absolute: long enough (or already branded) that the " | Day One Citizen" suffix would push it past 60 characters.
+  title: { absolute: 'Star Citizen First Flight — Take Off & Land' },
   description:
     'Power on your ship, clear the hangar, master Star Citizen flight controls, make your first quantum jump, and land. Step-by-step with exact keybinds.',
   alternates: { canonical: '/day-one-citizen/first-flight' },
@@ -38,8 +39,8 @@ const articleJsonLd = {
   headline: 'Star Citizen First Flight Guide: Take Off, Fly & Land',
   description:
     'From powering on to quantum travel and landing — the complete first-flight walkthrough for new Star Citizen players.',
-  author: { '@type': 'Person', name: SITE.author, url: `${SITE.url}/about` },
-  publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+  author: { '@type': 'Person', '@id': PERSON_ID, name: SITE.author, url: `${SITE.url}/about` },
+  publisher: { '@type': 'Organization', '@id': ORG_ID, name: SITE.name, url: SITE.url },
   mainEntityOfPage: `${SITE.url}/day-one-citizen/first-flight`,
   ...pageDates('/day-one-citizen/first-flight'),
 }

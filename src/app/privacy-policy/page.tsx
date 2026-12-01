@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     images: ['/images/brand/og-image.png'],
-    title: 'Privacy Policy | dayonecitizen.com',
+    title: 'Privacy Policy | Day One Citizen',
     description:
       'What data dayonecitizen.com collects, how it is used, and your rights as a visitor.',
     url: '/privacy-policy',

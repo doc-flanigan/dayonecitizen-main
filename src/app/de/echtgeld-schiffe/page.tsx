@@ -8,7 +8,7 @@ import CTAButton from '@/components/CTAButton'
 import SourceLink from '@/components/SourceLink'
 import BreadcrumbsJsonLd from '@/components/BreadcrumbsJsonLd'
 import MehrAufDeutsch from '@/components/de/MehrAufDeutsch'
-import { SITE } from '@/lib/site'
+import { SITE, PERSON_ID, ORG_ID } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: 'Star Citizen Schiffe für Echtgeld? Nein.',
@@ -89,8 +89,8 @@ const articleJsonLd = {
   description:
     'Das First Flight Pack für 60 US-Dollar (im Oktober 2026 reduziert auf 45) ist der einzige nötige Kauf — alle anderen Schiffe können im Spiel mit aUEC erspielt werden.',
   inLanguage: 'de',
-  author: { '@type': 'Person', name: SITE.author, url: `${SITE.url}/about` },
-  publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+  author: { '@type': 'Person', '@id': PERSON_ID, name: SITE.author, url: `${SITE.url}/about` },
+  publisher: { '@type': 'Organization', '@id': ORG_ID, name: SITE.name, url: SITE.url },
   mainEntityOfPage: `${SITE.url}/de/echtgeld-schiffe`,
   ...pageDates('/de/echtgeld-schiffe'),
 }

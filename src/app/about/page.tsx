@@ -6,7 +6,7 @@ import NavBar from '@/components/NavBar'
 import Footer from '@/components/Footer'
 import CTAButton from '@/components/CTAButton'
 import Term from '@/components/Term'
-import { SITE } from '@/lib/site'
+import { SITE, PERSON_ID, ORG_ID } from '@/lib/site'
 import BreadcrumbsJsonLd from '@/components/BreadcrumbsJsonLd'
 
 const FAQ = [
@@ -33,21 +33,22 @@ const FAQ = [
 ]
 
 export const metadata: Metadata = {
-  title: 'What Does o7 Mean? The Star Citizen Salute',
+  // Absolute: the brand is already in the title, so skip the " | Day One Citizen" suffix.
+  title: { absolute: 'About Day One Citizen — Who Writes This Site' },
   description:
-    'Unofficial Star Citizen fan site for new players by Doc_Flanigan. Plain English, no jargon. Use referral code STAR-GCQJ-N6NC to start with 50,000 UEC free.',
+    'Who writes Day One Citizen, why it exists, and what o7 means. An unofficial Star Citizen guide for brand-new players by Doc_Flanigan, in plain English.',
   alternates: { canonical: '/about' },
   openGraph: {
     images: ['/images/brand/og-image.png'],
-    title: 'What Does o7 Mean? The Star Citizen Salute Explained',
+    title: 'About Day One Citizen — Who Writes This Site',
     description:
-      "o7 is an emoticon salute. The 'o' is a head, the '7' is a raised arm. Originated in EVE Online, now used across all of sci-fi gaming.",
+      'Who writes Day One Citizen, why it exists, and what o7 means. An unofficial Star Citizen guide for brand-new players by Doc_Flanigan.',
     url: '/about',
     type: 'article',
   },
   twitter: {
-    title: 'What Does o7 Mean? The Star Citizen Salute Explained',
-    description: "o7 is an emoticon salute. 'o' is a head, '7' is a raised arm.",
+    title: 'About Day One Citizen — Who Writes This Site',
+    description: 'Who writes Day One Citizen, and why. An unofficial Star Citizen guide for new players.',
     card: 'summary_large_image',
   },
 }
@@ -66,11 +67,11 @@ export default function AboutPage() {
   const articleJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Article',
-    headline: 'What Does o7 Mean? The Star Citizen Salute Explained',
+    headline: 'About Day One Citizen — Who Writes This Site',
     description:
-      "o7 is an emoticon salute used across Star Citizen and gaming communities. The 'o' is a head, the '7' is a raised arm.",
-    author: { '@type': 'Person', name: SITE.author },
-    publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+      'Who writes Day One Citizen, why it exists, and what o7 means. An unofficial Star Citizen guide for brand-new players by Doc_Flanigan.',
+    author: { '@id': PERSON_ID },
+    publisher: { '@id': ORG_ID },
     mainEntityOfPage: `${SITE.url}/about`,
     ...pageDates('/about'),
     image: `${SITE.url}/images/hero/hero-01.jpg`,
@@ -92,7 +93,7 @@ export default function AboutPage() {
               About this site
             </p>
             <h1 className="heading-display text-4xl sm:text-5xl">
-              DayOneCitizen.
+              Day One Citizen
             </h1>
             <p className="mt-5 max-w-2xl text-lg text-starwhite/85">
               Star Citizen for complete beginners. Plain English. No assumptions.
@@ -109,7 +110,7 @@ export default function AboutPage() {
               Why I built it
             </p>
             <h2 className="heading-display text-3xl">
-              Why I built DayOneCitizen.
+              Why I built Day One Citizen.
             </h2>
             <div className="mt-5 space-y-4 text-base leading-relaxed text-starwhite/85">
               <p>

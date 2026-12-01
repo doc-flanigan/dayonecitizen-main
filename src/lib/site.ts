@@ -1,5 +1,6 @@
 export const SITE = {
-  name: 'dayonecitizen.com',
+  /** Brand name (Organization / WebSite JSON-LD, siteName, footer). The domain is SITE.url. */
+  name: 'Day One Citizen',
   shortName: 'dayonecitizen',
   url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://dayonecitizen.com',
   hubUrl: process.env.NEXT_PUBLIC_HUB_URL ?? 'https://dayonecitizen.com',
@@ -17,7 +18,15 @@ export const SITE = {
   description:
     "Star Citizen for brand-new players — buying the game, installing it, your first flight. Plain English, no jargon. An unofficial fan site by Doc_Flanigan.",
   twitterHandle: '@dayonecitizen',
+  /** Permanent Discord invite (dayonecitizen.com/discord redirects here; Doc 2026-11-12). */
+  discordInvite: 'https://discord.gg/MpAUJs9xet',
 }
+
+// Stable JSON-LD entity IDs, so every page's publisher / author points at the
+// same Organization and Person nodes defined in the root layout.
+export const ORG_ID = 'https://dayonecitizen.com/#organization'
+export const WEBSITE_ID = 'https://dayonecitizen.com/#website'
+export const PERSON_ID = 'https://dayonecitizen.com/#doc-flanigan'
 
 export const NAV_LINKS = [
   { href: '/day-one-citizen', label: 'Day One' },

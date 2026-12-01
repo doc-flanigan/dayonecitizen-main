@@ -9,10 +9,11 @@ import SourceLink from '@/components/SourceLink'
 import ShotPlaceholder from '@/components/ShotPlaceholder'
 import BreadcrumbsJsonLd from '@/components/BreadcrumbsJsonLd'
 import { OFFICIAL_SOURCES } from '@/data/report-a-bug-sources'
-import { SITE } from '@/lib/site'
+import { SITE, PERSON_ID, ORG_ID } from '@/lib/site'
 
 export const metadata: Metadata = {
-  title: 'Star Citizen Bug Evidence: Game.log & DxDiag',
+  // Absolute: long enough (or already branded) that the " | Day One Citizen" suffix would push it past 60 characters.
+  title: { absolute: 'Star Citizen Bug Evidence: Game.log & DxDiag' },
   description:
     'Find your Star Citizen build number, locate Game.log, save a DxDiag report, and capture a screenshot or video before filing a bug.',
   alternates: { canonical: '/report-a-bug/gathering-evidence' },
@@ -33,8 +34,8 @@ const articleJsonLd = {
   headline: 'Gathering Evidence for a Star Citizen Bug Report',
   description:
     'Find your build number, Game.log, and DxDiag report, and capture a screenshot or video — the five-minute prep that makes a bug report developers can act on.',
-  author: { '@type': 'Person', name: SITE.author, url: `${SITE.url}/about` },
-  publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+  author: { '@type': 'Person', '@id': PERSON_ID, name: SITE.author, url: `${SITE.url}/about` },
+  publisher: { '@type': 'Organization', '@id': ORG_ID, name: SITE.name, url: SITE.url },
   mainEntityOfPage: `${SITE.url}/report-a-bug/gathering-evidence`,
   ...pageDates('/report-a-bug/gathering-evidence'),
 }

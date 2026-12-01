@@ -8,7 +8,7 @@ import CTAButton from '@/components/CTAButton'
 import SourceLink from '@/components/SourceLink'
 import BreadcrumbsJsonLd from '@/components/BreadcrumbsJsonLd'
 import MehrAufDeutsch from '@/components/de/MehrAufDeutsch'
-import { SITE } from '@/lib/site'
+import { SITE, PERSON_ID, ORG_ID } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: 'Gibt es Star Citizen auf Deutsch? (2026)',
@@ -88,8 +88,8 @@ const articleJsonLd = {
   description:
     'Star Citizen unterstützt offiziell nur Englisch — deutsche Texte gibt es nur über inoffizielle Community-Sprachdateien. Der ehrliche Stand 2026.',
   inLanguage: 'de',
-  author: { '@type': 'Person', name: SITE.author, url: `${SITE.url}/about` },
-  publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+  author: { '@type': 'Person', '@id': PERSON_ID, name: SITE.author, url: `${SITE.url}/about` },
+  publisher: { '@type': 'Organization', '@id': ORG_ID, name: SITE.name, url: SITE.url },
   mainEntityOfPage: `${SITE.url}/de/auf-deutsch`,
   ...pageDates('/de/auf-deutsch'),
 }
