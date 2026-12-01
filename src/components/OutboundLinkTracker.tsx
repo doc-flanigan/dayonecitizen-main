@@ -2,6 +2,13 @@
 
 import { useEffect } from "react";
 import { track } from "@vercel/analytics";
+import { ENLIST_CONVERSION_LABEL, GOOGLE_ADS_ID } from "@/lib/google-ads";
+
+declare global {
+  interface Window {
+    gtag?: (...args: unknown[]) => void;
+  }
+}
 
 /**
  * Counts clicks on links that leave the site, as a Vercel Web Analytics
@@ -13,6 +20,10 @@ import { track } from "@vercel/analytics";
  * Query strings and fragments are dropped before sending, so referral codes,
  * UTM tags and other parameters are never stored. Nothing is sent about the
  * visitor beyond what Web Analytics already records (cookieless).
+ *
+ * Clicks that go to robertsspaceindustries.com/enlist also fire the Google Ads
+ * "RSI enlist click" conversion (label in src/lib/google-ads.ts; Google's
+ * Consent Mode decides what Google may store).
  *
  * Query: Vercel MCP aggregate_events, filter eventName eq 'Outbound',
  * by eventData/domain (or eventData/url, requestPath).
@@ -37,6 +48,16 @@ export default function OutboundLinkTracker() {
       if (domain === self) return;
       const path = u.pathname === "/" ? "" : u.pathname.replace(/\/$/, "");
       track("Outbound", { domain, url: (domain + path).slice(0, 255) });
+      if (
+        ENLIST_CONVERSION_LABEL &&
+        domain === "robertsspaceindustries.com" &&
+        /^\/(?:[a-z]{2}\/)?enlist(?:\/|$)/i.test(u.pathname)
+      ) {
+        window.gtag?.("event", "conversion", {
+          send_to: `${GOOGLE_ADS_ID}/${ENLIST_CONVERSION_LABEL}`,
+          transport_type: "beacon",
+        });
+      }
     };
     // capture phase: runs even if a link's own handler stops propagation
     document.addEventListener("click", onClick, true);

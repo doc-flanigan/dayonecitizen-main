@@ -6,20 +6,18 @@ import NavBar from '@/components/NavBar'
 import Footer from '@/components/Footer'
 import PageSources from '@/components/PageSources'
 import CTAButton from '@/components/CTAButton'
-import CopyCode from '@/components/CopyCode'
-import CodeLastVerified from '@/components/CodeLastVerified'
 import TrackedExternalLink from '@/components/TrackedExternalLink'
 import Term from '@/components/Term'
 import BreadcrumbsJsonLd from '@/components/BreadcrumbsJsonLd'
 import RelatedGuides from '@/components/RelatedGuides'
 import { SITE } from '@/lib/site'
 
-// Title test (2026-10): leads with the one code that works for every NEW
-// account (signup only — never say it "always works"). `absolute` skips the
-// " | dayonecitizen.com" template so the full title fits in ~65 chars.
-const TITLE = 'Star Citizen Codes (2026): One Code Works for Every New Account'
+// 2026-12-01: retitled around redeem codes and gift codes so it stops
+// competing with /referral-code for referral-code searches; referral mentions
+// link there instead. `absolute` skips the " | dayonecitizen.com" template.
+const TITLE = 'Star Citizen Redeem Codes and Gift Codes (2026): Where to Enter Them'
 const DESCRIPTION =
-  'The one Star Citizen code that works for every new account: referral code STAR-GCQJ-N6NC, worth 50,000 UEC at signup. Plus gift codes, promos and fake lists.'
+  'How Star Citizen redeem codes work: gift codes for packages someone bought you, rare event promo codes, where to enter each one, and why free code lists are fake.'
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -118,21 +116,21 @@ export default function RedeemCodesPage() {
               <ArrowLeft size={12} aria-hidden /> Beyond the Basics
             </Link>
             <h1 className="heading-display mt-2 text-3xl sm:text-5xl">
-              Star Citizen Redeem Codes (2026): The One Code That Works
+              Star Citizen Redeem Codes and Gift Codes (2026)
             </h1>
             <p className="mt-4 max-w-2xl text-base text-muted">
-              The one code that works for every new account is a referral
-              code:{' '}
-              <strong className="text-starwhite">STAR-GCQJ-N6NC</strong>. Enter
-              it when you create your{' '}
-              <Term name="RSI">RSI</Term> account and 50,000{' '}
-              <Term name="UEC">UEC</Term> is added to it, with no purchase
-              needed.
+              A Star Citizen redeem code is either a gift from someone who
+              bought you a game package, or a rare promo code from an event.
+              Both are applied in your <Term name="RSI">RSI</Term> account
+              settings. Lists of free ship and money codes are fake.
             </p>
             <p className="mt-3 max-w-2xl text-base text-muted">
-              Every other code is either a gift from someone who bought you a
-              game package, or a rare promo code from an event. Lists of free
-              ship and money codes are fake.
+              Looking for the referral code you enter at signup? That is a
+              different code, covered on the{' '}
+              <Link href="/referral-code" className="text-gold underline-offset-4 hover:underline">
+                Star Citizen referral code page
+              </Link>
+              .
             </p>
           </div>
         </header>
@@ -154,19 +152,17 @@ export default function RedeemCodesPage() {
             {/* Referral code callout */}
             <div className="card-surface rounded-xl border border-gold/30 p-6 mb-8">
               <p className="text-starwhite/90 mb-1">
-                <strong className="text-gold">How to use the referral code</strong>
+                <strong className="text-gold">Not a redeem code: the referral code</strong>
               </p>
               <p className="text-starwhite/80 mb-4 leading-relaxed">
-                It is entered once, when you sign up for a new account.{' '}
-                <strong className="text-starwhite">
-                  Star Citizen referral code: STAR-GCQJ-N6NC
-                </strong>{' '}
-                — get the full step-by-step walkthrough with screenshots.
+                A referral code is entered once, when you sign up for a new
+                account, and ties 50,000 <Term name="UEC">UEC</Term> to it. The
+                code and a step-by-step walkthrough with screenshots are on the{' '}
+                <Link href="/referral-code" className="text-gold underline-offset-4 hover:underline">
+                  Star Citizen referral code page
+                </Link>
+                .
               </p>
-              <div className="mb-4">
-                <CopyCode code={SITE.referralCode} trackingLabel="redeem-codes-copy" />
-                <CodeLastVerified className="mt-2 text-xs text-muted" />
-              </div>
               <Link
                 href="/referral-code"
                 className="inline-flex items-center gap-1.5 text-gold underline-offset-4 hover:underline font-semibold"
@@ -178,7 +174,7 @@ export default function RedeemCodesPage() {
                 <Link href="/referral-code/not-working" className="text-gold hover:underline">
                   Here is where to enter it and what to do if you forgot
                 </Link>
-                . The same code and the paint gift are also on{' '}
+                . The same code is also on{' '}
                 <TrackedExternalLink
                   href="https://starcitizenhelp.com/enlist"
                   trackingLabel="redeem-codes-sch-enlist"

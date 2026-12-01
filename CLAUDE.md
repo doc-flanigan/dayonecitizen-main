@@ -577,7 +577,7 @@ scope):
 | `src/data/updates.ts` | sc-news agent (paused) | dormant — last touched before the digest pipeline was paused |
 | ~~`src/app/weekly-update/page.tsx`~~ | sc-news agent | retired — file no longer exists; revival would recreate it |
 | `src/data/referral-bonus.ts` | sc-news agent | only when a CIG promo is detected |
-| `src/data/verification.ts` | referral-check workflow (Doc confirms) | daily referral-code check (`npm run verify-referral -- --attest` in the portfolio root); network-wide source for the "Code last verified" line, served at `/api/referral-verified`; daily cron opens a reminder issue at 3+ days |
+| `src/data/verification.ts` | referral-check workflow (Doc confirms) | daily referral-code check (`npm run verify-referral -- --attest` in the portfolio root); network-wide source for the "Code last verified" line, served at `/api/referral-verified`; daily cron opens a reminder issue at 2+ days; VERIFIED_DISPLAY / VERIFIED_MONTH are derived from VERIFIED_ON |
 | `.github/sc-news-state.json` | watch workflow | every successful watch run |
 | `src/data/glossary.ts` | human (Doc) for new terms; glossary-audit agent for `lastVerified` | new terms = ad hoc; audit timestamps = weekly cron + on-demand |
 | `src/lib/site.ts` | human (Doc) | rarely — referral URL, palette, author |
@@ -607,10 +607,11 @@ scope):
   `digests/`) or set to a specific path.
 - **Record a referral-code check**: confirm STAR-GCQJ-N6NC applies
   on the live RSI enlist page in a real browser, then Actions →
-  "referral check" → Run workflow (date blank = today) → merge the
-  auto-PR. Updates the "Verified working" date on `/referral-code`
-  and `/de/referral-code`. A daily run opens a "Referral code check
-  due" issue once the date passes 3 days, and closes it when fresh.
+  "referral check" → Run workflow (date blank = today). That one step
+  opens the PR, runs the `build` check on it and auto-merges, so Vercel
+  deploys the new date. Updates the "Code last verified" date network-wide.
+  A daily run opens a "Referral code check due" issue once the date passes
+  2 days, and closes it when fresh.
   The faster route for the daily check is `npm run verify-referral -- --attest`
   in the portfolio root (commits straight to main, no PR). Every network site
   reads the date from `/api/referral-verified`, so this file is the only one

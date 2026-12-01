@@ -5,6 +5,9 @@ on:
     branches: [main]
   push:
     branches: [main]
+  # Lets referral-check.yml run the required `build` check on its own PR
+  # (PRs opened with GITHUB_TOKEN don't trigger pull_request workflows).
+  workflow_dispatch:
 
 permissions:
   contents: read

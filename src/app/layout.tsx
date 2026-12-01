@@ -5,6 +5,8 @@ import { SpeedInsights } from '@vercel/speed-insights/next'
 import { SITE } from '@/lib/site'
 import FreeFlyStatusProvider from '@/components/FreeFlyStatusProvider'
 import OutboundLinkTracker from '@/components/OutboundLinkTracker'
+import Script from 'next/script'
+import { CONSENT_DEFAULTS_SCRIPT, GOOGLE_ADS_ID } from '@/lib/google-ads'
 import { getFreeFlyStatus } from '@/data/next-free-fly'
 import './globals.css'
 
@@ -167,6 +169,19 @@ export default function RootLayout({
         <Analytics />
         <SpeedInsights />
         <OutboundLinkTracker />
+        {/* Google tag (Google Ads), loaded once. Consent Mode v2 defaults run
+            first: denied in the EU/EEA/UK/CH, granted elsewhere. */}
+        <Script id="google-consent-defaults" strategy="beforeInteractive">
+          {CONSENT_DEFAULTS_SCRIPT}
+        </Script>
+        <Script
+          id="google-tag"
+          src={`https://www.googletagmanager.com/gtag/js?id=${GOOGLE_ADS_ID}`}
+          strategy="afterInteractive"
+        />
+        <Script id="google-tag-config" strategy="afterInteractive">
+          {`gtag('js', new Date()); gtag('config', '${GOOGLE_ADS_ID}', { allow_ad_personalization_signals: false });`}
+        </Script>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}

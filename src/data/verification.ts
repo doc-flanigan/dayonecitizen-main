@@ -10,8 +10,16 @@
 // read them hourly for their "Code last verified" line. Update only here.
 
 export const VERIFIED_ON = '2026-11-17'
-export const VERIFIED_DISPLAY = 'November 17, 2026'
-export const VERIFIED_MONTH = 'November 2026'
+
+// Derived from VERIFIED_ON so the verified date is set in exactly one place
+// (the page title's "(Month Year)", the visible line, JSON-LD and the API).
+const MONTHS = [
+  'January', 'February', 'March', 'April', 'May', 'June',
+  'July', 'August', 'September', 'October', 'November', 'December',
+] as const
+const [VERIFIED_Y, VERIFIED_M, VERIFIED_D] = VERIFIED_ON.split('-').map(Number)
+export const VERIFIED_DISPLAY = `${MONTHS[VERIFIED_M - 1]} ${VERIFIED_D}, ${VERIFIED_Y}`
+export const VERIFIED_MONTH = `${MONTHS[VERIFIED_M - 1]} ${VERIFIED_Y}`
 
 /**
  * Article JSON-LD dateModified for pages about the code: the later of the
