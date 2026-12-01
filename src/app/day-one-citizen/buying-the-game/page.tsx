@@ -4,6 +4,7 @@ import Link from '@/components/Link'
 import Image from 'next/image'
 import { ArrowLeft, ArrowRight, AlertCircle } from 'lucide-react'
 import NavBar from '@/components/NavBar'
+import CodeLastVerified from '@/components/CodeLastVerified'
 import Footer from '@/components/Footer'
 import { GuideProgress, DoThisNow } from '@/components/GuideProgress'
 import CTAButton from '@/components/CTAButton'
@@ -165,6 +166,7 @@ export default function BuyingTheGamePage() {
                   STAR-GCQJ-N6NC
                 </code>{' '}
                 — it gives you 50,000 free <Term name="UEC">UEC</Term>.
+                <CodeLastVerified className="mt-2 text-xs text-muted" />
               </div>
             </div>
           </div>

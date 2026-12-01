@@ -224,8 +224,8 @@ export default function IsStarCitizenOnSteamPage() {
                 <Link href="/about" className="text-gold underline-offset-4 hover:underline">
                   {SITE.author}
                 </Link>{' '}
-                — not an anonymous referral farm. The code is re-checked against the
-                live RSI signup page every month, with dated receipts published on the
+                — not an anonymous referral farm. The code is checked daily against the
+                live RSI signup page, with dated receipts published on the
                 referral code page.
               </p>
             </div>

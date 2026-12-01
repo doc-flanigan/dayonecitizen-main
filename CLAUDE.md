@@ -577,7 +577,7 @@ scope):
 | `src/data/updates.ts` | sc-news agent (paused) | dormant — last touched before the digest pipeline was paused |
 | ~~`src/app/weekly-update/page.tsx`~~ | sc-news agent | retired — file no longer exists; revival would recreate it |
 | `src/data/referral-bonus.ts` | sc-news agent | only when a CIG promo is detected |
-| `src/data/verification.ts` | referral-check workflow (Doc confirms) | monthly referral-code re-check; daily cron opens a reminder issue at 30+ days |
+| `src/data/verification.ts` | referral-check workflow (Doc confirms) | daily referral-code check (`npm run verify-referral -- --attest` in the portfolio root); network-wide source for the "Code last verified" line, served at `/api/referral-verified`; daily cron opens a reminder issue at 3+ days |
 | `.github/sc-news-state.json` | watch workflow | every successful watch run |
 | `src/data/glossary.ts` | human (Doc) for new terms; glossary-audit agent for `lastVerified` | new terms = ad hoc; audit timestamps = weekly cron + on-demand |
 | `src/lib/site.ts` | human (Doc) | rarely — referral URL, palette, author |
@@ -610,7 +610,11 @@ scope):
   "referral check" → Run workflow (date blank = today) → merge the
   auto-PR. Updates the "Verified working" date on `/referral-code`
   and `/de/referral-code`. A daily run opens a "Referral code check
-  due" issue once the date passes 30 days, and closes it when fresh.
+  due" issue once the date passes 3 days, and closes it when fresh.
+  The faster route for the daily check is `npm run verify-referral -- --attest`
+  in the portfolio root (commits straight to main, no PR). Every network site
+  reads the date from `/api/referral-verified`, so this file is the only one
+  to update.
 - **Light up a referral bonus manually**: edit
   `src/data/referral-bonus.ts` directly with `active: true` and
   real dates, push, merge. The chip lights up next render.

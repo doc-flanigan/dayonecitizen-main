@@ -5,7 +5,7 @@ name: referral check
 # does the check and this workflow handles the bookkeeping:
 #
 #   schedule (daily 14:17 UTC) — reads VERIFIED_ON from
-#     src/data/verification.ts. Over 30 days old -> opens a
+#     src/data/verification.ts. Over 3 days old -> opens a
 #     "Referral code check due" issue (once; no duplicates). Fresh again ->
 #     closes that issue.
 #
@@ -34,7 +34,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  MAX_AGE_DAYS: "30"
+  MAX_AGE_DAYS: "3"
   ISSUE_TITLE: "Referral code check due"
 
 jobs:
@@ -71,7 +71,7 @@ jobs:
           fi
 
           gh issue create --title "$ISSUE_TITLE" --body "$(cat <<BODY
-          The "Verified working" date on https://dayonecitizen.com/referral-code is **$AGE days old**. The page promises a monthly re-check.
+          The "Verified working" date on https://dayonecitizen.com/referral-code is **$AGE days old**. The site says the code is checked daily.
 
           **To clear this:**
           1. Open https://www.robertsspaceindustries.com/enlist?referral=STAR-GCQJ-N6NC in a real browser and confirm the panel shows the code as applied.

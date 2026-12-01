@@ -14,7 +14,7 @@ import { SITE } from '@/lib/site'
 import { VERIFIED_ON } from '@/data/verification'
 
 // Deutsche Anzeige des Prüfdatums — abgeleitet aus VERIFIED_ON, damit der
-// monatliche verify-referral-Lauf diese Seite automatisch mit aktualisiert.
+// tägliche verify-referral-Lauf diese Seite automatisch mit aktualisiert.
 const DE_MONTHS = [
   'Januar', 'Februar', 'März', 'April', 'Mai', 'Juni',
   'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember',
@@ -96,7 +96,7 @@ const faqJsonLd = {
       name: 'Funktioniert der Code STAR-GCQJ-N6NC noch?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: `Ja. Der Code wurde zuletzt am ${VERIFIED_DE} direkt auf der offiziellen RSI-Anmeldeseite geprüft — mit der Bestätigung „Referral code successfully applied!“. Er wird monatlich neu geprüft.`,
+        text: `Ja. Der Code wurde zuletzt am ${VERIFIED_DE} direkt auf der offiziellen RSI-Anmeldeseite geprüft — mit der Bestätigung „Referral code successfully applied!“. Er wird täglich geprüft.`,
       },
     },
   ],
@@ -170,8 +170,8 @@ export default function ReferralCodeDePage() {
               </CTAButton>
             </div>
             <p className="mt-4 max-w-2xl text-sm font-semibold text-gold">
-              Zuletzt geprüft am {VERIFIED_DE} — direkt auf der offiziellen
-              RSI-Anmeldeseite. Der Code wird monatlich neu geprüft.
+              Code zuletzt geprüft: {VERIFIED_DE} — direkt auf der offiziellen
+              RSI-Anmeldeseite. Der Code wird täglich geprüft.
             </p>
             <p className="mt-3 max-w-2xl text-xs leading-relaxed text-muted">
               Der goldene Button öffnet die RSI-Anmeldung mit bereits
@@ -358,7 +358,7 @@ export default function ReferralCodeDePage() {
                 </SourceLink>
               </p>
               <p>
-                Der Code wird jeden Monat auf der echten RSI-Anmeldeseite
+                Der Code wird täglich auf der echten RSI-Anmeldeseite
                 geprüft — zuletzt am {VERIFIED_DE}. Das vollständige, datierte
                 Prüfprotokoll findest du auf{' '}
                 <Link href="/referral-code" className="text-gold underline-offset-4 hover:underline">
@@ -420,8 +420,8 @@ export default function ReferralCodeDePage() {
                 </h3>
                 <p className="text-sm leading-relaxed text-starwhite/70">
                   Ja — zuletzt am {VERIFIED_DE} direkt auf der RSI-Anmeldeseite
-                  geprüft, mit angezeigter Bestätigung. Der Code wird monatlich
-                  neu geprüft.
+                  geprüft, mit angezeigter Bestätigung. Der Code wird täglich
+                  geprüft.
                 </p>
               </div>
             </div>

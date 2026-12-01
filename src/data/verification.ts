@@ -1,12 +1,28 @@
 // Single source of truth for the /referral-code "Verified working" stamp
 // and the dated verification log. Updated by scripts/verify-referral.mjs in
-// the portfolio root (monthly ritual), or by scripts/record-referral-check.mjs
-// via the "referral check" GitHub workflow — avoid hand-editing dates. That
-// workflow also opens a reminder issue when VERIFIED_ON is over 30 days old.
+// the portfolio root (`npm run verify-referral -- --attest` after Doc's daily
+// check), or by scripts/record-referral-check.mjs via the "referral check"
+// GitHub workflow — avoid hand-editing dates. That workflow also opens a
+// reminder issue when VERIFIED_ON goes stale.
+//
+// NETWORK-WIDE SOURCE: dayonecitizen.com/api/referral-verified serves these
+// values, and starcitizenhelp / freeflyevent / iheldtheline / bestspacesim
+// read them hourly for their "Code last verified" line. Update only here.
 
 export const VERIFIED_ON = '2026-11-17'
 export const VERIFIED_DISPLAY = 'November 17, 2026'
 export const VERIFIED_MONTH = 'November 2026'
+
+/**
+ * Article JSON-LD dateModified for pages about the code: the later of the
+ * page's git-history date and the last verified date, so the schema date
+ * moves with the "Code last verified" line.
+ */
+export function withVerifiedDate<T extends { dateModified: string }>(dates: T): T {
+  return dates.dateModified.slice(0, 10) >= VERIFIED_ON
+    ? dates
+    : { ...dates, dateModified: VERIFIED_ON }
+}
 
 export type VerificationEntry = {
   display: string
