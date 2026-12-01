@@ -11,9 +11,17 @@ name: referral check
 #
 #   workflow_dispatch — Doc checks STAR-GCQJ-N6NC on the live RSI enlist
 #     page, then runs this with the check date (blank = today, UTC). It runs
-#     scripts/record-referral-check.mjs, opens a PR that bumps the date and
-#     adds a verification-log entry, runs the required `build` check on it and
-#     queues auto-merge. One step: when `build` passes it merges and deploys.
+#     scripts/record-referral-check.mjs and commits the bump straight to main
+#     as Doc (same as `npm run verify-referral -- --attest`), so Vercel
+#     deploys with no PR to approve. If branch protection refuses the direct
+#     push, it falls back to a PR opened as Doc, which runs CI normally and
+#     auto-merges when `build` passes.
+#
+#     Needs the Actions secret REFERRAL_CHECK_TOKEN: a fine-grained personal
+#     access token from Doc's account, for dayonecitizen-main only, with
+#     Contents + Pull requests read/write. GITHUB_TOKEN can't do this job:
+#     PRs it opens get their CI held at "Approve and run", so they never
+#     merge (PR #249, 2026-12-01).
 
 on:
   schedule:
@@ -21,7 +29,7 @@ on:
   workflow_dispatch:
     inputs:
       checked_on:
-        description: "Date you confirmed the code works on the RSI enlist page (YYYY-MM-DD, blank = today UTC)"
+        description: "Date you confirmed the code works on the RSI enlist page (YYYY-MM-DD, blank = today, US Central)"
         required: false
         default: ""
 
@@ -76,7 +84,7 @@ jobs:
 
           **To clear this:**
           1. Open https://www.robertsspaceindustries.com/enlist?referral=STAR-GCQJ-N6NC in a real browser and confirm the panel shows the code as applied.
-          2. Actions → **referral check** → Run workflow → enter the date you checked (or leave blank for today). It merges and deploys by itself once the build check passes.
+          2. Actions → **referral check** → Run workflow → enter the date you checked (or leave blank for today). It commits to main and Vercel deploys; there is no PR to approve.
           3. This issue closes itself on the next daily run.
 
           If the code no longer applies, do not run the workflow — fix the page copy first.
@@ -87,11 +95,21 @@ jobs:
     if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     permissions:
-      contents: write
-      pull-requests: write
-      actions: write
+      contents: read
     steps:
+      - name: Require the token secret
+        env:
+          TOKEN: ${{ secrets.REFERRAL_CHECK_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then
+            echo "::error::Actions secret REFERRAL_CHECK_TOKEN is not set. See the comment at the top of referral-check.yml."
+            exit 1
+          fi
+
       - uses: actions/checkout@v4
+        with:
+          ref: main
+          token: ${{ secrets.REFERRAL_CHECK_TOKEN }}
 
       - uses: actions/setup-node@v4
         with:
@@ -102,27 +120,33 @@ jobs:
           CHECKED_ON: ${{ github.event.inputs.checked_on }}
         run: node scripts/record-referral-check.mjs "$CHECKED_ON"
 
-      # One step for Doc: open the PR, run the required `build` check on it,
-      # and queue auto-merge. A PR opened with GITHUB_TOKEN does not trigger
-      # ci.yml by itself, so CI is dispatched on the branch explicitly; when
-      # `build` passes, GitHub merges and Vercel deploys.
-      - name: Open PR, run CI, auto-merge
+      # Commits as Doc (the token's owner), so the push runs ci.yml and the
+      # Vercel production deploy like any normal push to main.
+      - name: Commit to main (PR fallback)
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.REFERRAL_CHECK_TOKEN }}
         run: |
           set -euo pipefail
           VERIFIED=$(sed -n "s/^export const VERIFIED_ON = '\(.*\)'$/\1/p" src/data/verification.ts)
-          BRANCH="referral-check/auto-$(date -u +%Y%m%d-%H%M)"
-          git config user.name "referral-check-bot"
-          git config user.email "referral-check-bot@users.noreply.github.com"
-          git checkout -b "$BRANCH"
+          if git diff --quiet -- src/data/verification.ts; then
+            echo "Already recorded for $VERIFIED. Nothing to commit."
+            exit 0
+          fi
+          git config user.name "Doc Flanigan"
+          git config user.email "doc-flanigan@users.noreply.github.com"
           git add src/data/verification.ts
-          git commit -m "chore(referral-code): record code check — $VERIFIED"
-          git push -u origin "$BRANCH"
+          git commit -m "chore(verify): referral-code check $VERIFIED"
+          git pull --rebase origin main
+          if git push origin HEAD:main; then
+            echo "Pushed to main: verified $VERIFIED. Vercel is deploying."
+            exit 0
+          fi
+          echo "::warning::Direct push to main was refused; opening a PR as Doc instead."
+          BRANCH="referral-check/$VERIFIED-$(date -u +%H%M)"
+          git push origin "HEAD:refs/heads/$BRANCH"
           gh pr create \
             --title "Referral code verified — $VERIFIED" \
             --base main \
             --head "$BRANCH" \
-            --body "Records Doc's daily check of STAR-GCQJ-N6NC: bumps VERIFIED_ON to **$VERIFIED** and adds a verification-log entry (manual check in a real browser, recorded via the referral check workflow). Auto-merges when \`build\` passes."
-          gh workflow run ci.yml --ref "$BRANCH"
+            --body "Records Doc's check of STAR-GCQJ-N6NC on the live RSI enlist page: bumps VERIFIED_ON to **$VERIFIED** and adds a verification-log entry. Opened by the referral check workflow as Doc; auto-merges when \`build\` passes."
           gh pr merge "$BRANCH" --squash --auto --delete-branch

@@ -5,8 +5,7 @@ on:
     branches: [main]
   push:
     branches: [main]
-  # Lets referral-check.yml run the required `build` check on its own PR
-  # (PRs opened with GITHUB_TOKEN don't trigger pull_request workflows).
+  # Manual re-run of the build check on any branch (Actions -> ci -> Run).
   workflow_dispatch:
 
 permissions:

@@ -540,6 +540,7 @@ still link direct to enlist.
 | Secret | Purpose |
 |---|---|
 | `ANTHROPIC_API_KEY` | sc-news-watch agent runs |
+| `REFERRAL_CHECK_TOKEN` | referral check workflow: fine-grained PAT from Doc's account, this repo only, Contents + Pull requests read/write. Lets the recorded check commit to main as Doc (GITHUB_TOKEN PRs stall at "Approve and run"). |
 | `RESEND_API_KEY` | sc-news-broadcast (full-access scope, not "sending only") |
 | `RESEND_AUDIENCE_ID` | broadcast target audience |
 
@@ -607,9 +608,11 @@ scope):
   `digests/`) or set to a specific path.
 - **Record a referral-code check**: confirm STAR-GCQJ-N6NC applies
   on the live RSI enlist page in a real browser, then Actions →
-  "referral check" → Run workflow (date blank = today). That one step
-  opens the PR, runs the `build` check on it and auto-merges, so Vercel
-  deploys the new date. Updates the "Code last verified" date network-wide.
+  "referral check" → Run workflow (date blank = today, US Central). It
+  commits the new date straight to main as Doc (secret
+  `REFERRAL_CHECK_TOKEN`), so Vercel deploys it; if the push is refused it
+  opens a PR as Doc that auto-merges when `build` passes. A second run the
+  same day is a no-op. Updates the "Code last verified" date network-wide.
   A daily run opens a "Referral code check due" issue once the date passes
   2 days, and closes it when fresh.
   The faster route for the daily check is `npm run verify-referral -- --attest`
