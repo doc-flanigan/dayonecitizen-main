@@ -18,7 +18,7 @@ export const GOOGLE_ADS_ID = 'AW-18562621974'
 // "Use Google tag": copy the part after the slash in send_to,
 // e.g. send_to: 'AW-18562621974/AbCdEfGhIjk' -> 'AbCdEfGhIjk'.
 // While this is empty, no conversion is sent (click logging still runs).
-export const ENLIST_CONVERSION_LABEL = ''
+export const ENLIST_CONVERSION_LABEL = '226TCMf8lMMdEJbErJNF'
 
 // EU 27 + EEA (Iceland, Liechtenstein, Norway) + UK + Switzerland.
 export const CONSENT_DENIED_REGIONS = [
