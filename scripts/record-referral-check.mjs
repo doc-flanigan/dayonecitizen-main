@@ -4,7 +4,7 @@
 // to VERIFICATION_LOG. Run by the "referral check" workflow after Doc confirms
 // the code on the live RSI enlist page.
 //
-//   node scripts/record-referral-check.mjs [YYYY-MM-DD]   (defaults to today, UTC)
+//   node scripts/record-referral-check.mjs [YYYY-MM-DD]   (defaults to today, US Central)
 //
 // Also: `node scripts/record-referral-check.mjs --age` prints how many days
 // old VERIFIED_ON is (used by the workflow's staleness check).
@@ -21,7 +21,11 @@ const MONTHS = [
   'July', 'August', 'September', 'October', 'November', 'December',
 ]
 
-const src = fs.readFileSync(FILE, 'utf8')
+// Work on LF text and write back with the file's own line endings, so the
+// script behaves the same in CI (LF) and on a Windows checkout (CRLF).
+const raw = fs.readFileSync(FILE, 'utf8')
+const CRLF = raw.includes('\r\n')
+const src = raw.replace(/\r\n/g, '\n')
 const current = src.match(/export const VERIFIED_ON = '(\d{4}-\d{2}-\d{2})'/)
 if (!current) {
   console.error(`VERIFIED_ON not found in ${FILE}`)
@@ -34,7 +38,15 @@ function parseIso(iso) {
   return Number.isNaN(d.getTime()) || d.toISOString().slice(0, 10) !== iso ? null : d
 }
 
-const today = new Date().toISOString().slice(0, 10)
+// "Today" is Doc's calendar day (US Central), not UTC: a check recorded after
+// 6 pm Central must not be stamped with tomorrow's date.
+const TIME_ZONE = 'America/Chicago'
+const today = new Intl.DateTimeFormat('en-CA', {
+  timeZone: TIME_ZONE,
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+}).format(new Date())
 
 if (process.argv[2] === '--age') {
   const age = Math.floor((parseIso(today) - parseIso(current[1])) / 86_400_000)
@@ -52,9 +64,11 @@ if (iso > today) {
   console.error(`Check date ${iso} is in the future.`)
   process.exit(1)
 }
+// Already recorded (e.g. a second check the same day): not an error. Exit 0
+// without touching the file; the workflow sees no diff and stops there.
 if (iso <= current[1]) {
-  console.error(`Check date ${iso} is not newer than VERIFIED_ON (${current[1]}); nothing to do.`)
-  process.exit(1)
+  console.log(`Already recorded: VERIFIED_ON is ${current[1]}, check date ${iso}. Nothing to do.`)
+  process.exit(0)
 }
 if (!src.includes(MARKER)) {
   console.error(`Log insert marker ${MARKER} not found in ${FILE}`)
@@ -76,5 +90,5 @@ const out = src
   .replace(/export const VERIFIED_MONTH = '[^']*'/, `export const VERIFIED_MONTH = '${month} ${date.getUTCFullYear()}'`)
   .replace(/^(.*__VERIFY_LOG_INSERT__.*\n)/m, `$1${entry}`)
 
-fs.writeFileSync(FILE, out)
+fs.writeFileSync(FILE, CRLF ? out.replace(/\n/g, '\r\n') : out)
 console.log(`Recorded check on ${display}.`)
