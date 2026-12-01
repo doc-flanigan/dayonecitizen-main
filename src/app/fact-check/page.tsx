@@ -3,7 +3,7 @@ import type { Metadata } from 'next'
 import NavBar from '@/components/NavBar'
 import Footer from '@/components/Footer'
 import BreadcrumbsJsonLd from '@/components/BreadcrumbsJsonLd'
-import { SITE } from '@/lib/site'
+import { SITE, PERSON_ID, ORG_ID } from '@/lib/site'
 import claimsData from '@/data/claims.json'
 import FactCheckClient from './FactCheckClient'
 
@@ -71,8 +71,8 @@ const articleJsonLd = {
   headline: 'Star Citizen Fact Check — Verified Claims With Official Sources',
   description:
     'A public ledger of fact-checked Star Citizen claims, each verified against official Cloud Imperium sources. Free for creators to search and cite.',
-  author: { '@type': 'Person', name: SITE.author, url: `${SITE.url}/about` },
-  publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+  author: { '@type': 'Person', '@id': PERSON_ID, name: SITE.author, url: `${SITE.url}/about` },
+  publisher: { '@type': 'Organization', '@id': ORG_ID, name: SITE.name, url: SITE.url },
   mainEntityOfPage: `${SITE.url}/fact-check`,
   ...pageDates('/fact-check'),
 }
@@ -83,7 +83,7 @@ const claimReviewJsonLd = claimsData.claims.map((c) => ({
   url: `${SITE.url}/fact-check#${c.id}`,
   claimReviewed: c.claim,
   datePublished: c.lastVerified || claimsData.generated,
-  author: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+  author: { '@type': 'Organization', '@id': ORG_ID, name: SITE.name, url: SITE.url },
   reviewRating: {
     '@type': 'Rating',
     alternateName: RATING[c.status] ?? 'Unproven',

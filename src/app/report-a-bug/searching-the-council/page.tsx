@@ -10,7 +10,7 @@ import SourceLink from '@/components/SourceLink'
 import ShotPlaceholder from '@/components/ShotPlaceholder'
 import BreadcrumbsJsonLd from '@/components/BreadcrumbsJsonLd'
 import { OFFICIAL_SOURCES } from '@/data/report-a-bug-sources'
-import { SITE } from '@/lib/site'
+import { SITE, PERSON_ID, ORG_ID } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: 'Search the Issue Council Before Reporting',
@@ -34,8 +34,8 @@ const articleJsonLd = {
   headline: 'Searching the Star Citizen Issue Council',
   description:
     'Sign in, search for your bug, filter by status, and contribute to an existing report instead of making a duplicate — the step most people skip.',
-  author: { '@type': 'Person', name: SITE.author, url: `${SITE.url}/about` },
-  publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+  author: { '@type': 'Person', '@id': PERSON_ID, name: SITE.author, url: `${SITE.url}/about` },
+  publisher: { '@type': 'Organization', '@id': ORG_ID, name: SITE.name, url: SITE.url },
   mainEntityOfPage: `${SITE.url}/report-a-bug/searching-the-council`,
   ...pageDates('/report-a-bug/searching-the-council'),
 }

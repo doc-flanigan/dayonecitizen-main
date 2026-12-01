@@ -8,10 +8,11 @@ import CTAButton from '@/components/CTAButton'
 import SourceLink from '@/components/SourceLink'
 import BreadcrumbsJsonLd from '@/components/BreadcrumbsJsonLd'
 import MehrAufDeutsch from '@/components/de/MehrAufDeutsch'
-import { SITE } from '@/lib/site'
+import { SITE, PERSON_ID, ORG_ID } from '@/lib/site'
 
 export const metadata: Metadata = {
-  title: 'Lohnt sich Star Citizen 2026? Die ehrliche Antwort',
+  // Absolute: long enough (or already branded) that the " | Day One Citizen" suffix would push it past 60 characters.
+  title: { absolute: 'Lohnt sich Star Citizen 2026? Die ehrliche Antwort' },
   description:
     'Lohnt sich Star Citizen 2026? Ja — wenn du Weltraum-Sandboxes liebst und mit einer Alpha leben kannst. Die ehrliche Antwort zu Bugs, Wipes, Preis und Stand.',
   alternates: {
@@ -89,8 +90,8 @@ const articleJsonLd = {
   description:
     'Ja, wenn du offene Weltraumspiele liebst und eine Alpha verkraftest. Nein, wenn du ein fertiges Spiel erwartest.',
   inLanguage: 'de',
-  author: { '@type': 'Person', name: SITE.author, url: `${SITE.url}/about` },
-  publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+  author: { '@type': 'Person', '@id': PERSON_ID, name: SITE.author, url: `${SITE.url}/about` },
+  publisher: { '@type': 'Organization', '@id': ORG_ID, name: SITE.name, url: SITE.url },
   mainEntityOfPage: `${SITE.url}/de/lohnt-sich-star-citizen`,
   ...pageDates('/de/lohnt-sich-star-citizen'),
 }

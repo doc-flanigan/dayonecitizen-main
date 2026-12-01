@@ -11,7 +11,7 @@ import BreadcrumbsJsonLd from '@/components/BreadcrumbsJsonLd'
 import PageSources from '@/components/PageSources'
 import Term from '@/components/Term'
 import { pageDates } from '@/lib/page-dates'
-import { SITE } from '@/lib/site'
+import { SITE, PERSON_ID, ORG_ID } from '@/lib/site'
 import { VERIFIED_DISPLAY } from '@/data/verification'
 
 const ROUTE = '/referral-code/not-working'
@@ -26,7 +26,8 @@ const DESCRIPTION =
   'Referral code not working? See where the field is on the RSI signup page, how to add STAR-GCQJ-N6NC within 24 hours of signing up, and what the code does and does not do.'
 
 export const metadata: Metadata = {
-  title: TITLE,
+  // Absolute: long enough (or already branded) that the " | Day One Citizen" suffix would push it past 60 characters.
+  title: { absolute: TITLE },
   description: DESCRIPTION,
   alternates: { canonical: ROUTE },
   openGraph: {
@@ -66,8 +67,8 @@ const articleJsonLd = {
   '@type': 'Article',
   headline: TITLE,
   description: DESCRIPTION,
-  author: { '@type': 'Person', name: SITE.author, url: `${SITE.url}/about` },
-  publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+  author: { '@type': 'Person', '@id': PERSON_ID, name: SITE.author, url: `${SITE.url}/about` },
+  publisher: { '@type': 'Organization', '@id': ORG_ID, name: SITE.name, url: SITE.url },
   mainEntityOfPage: `${SITE.url}${ROUTE}`,
   ...pageDates(ROUTE),
 }

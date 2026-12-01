@@ -9,7 +9,7 @@ import CTAButton from '@/components/CTAButton'
 import Term from '@/components/Term'
 import BreadcrumbsJsonLd from '@/components/BreadcrumbsJsonLd'
 import RelatedGuides from '@/components/RelatedGuides'
-import { SITE } from '@/lib/site'
+import { SITE, PERSON_ID, ORG_ID } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: 'Star Citizen Ship Equipment Guide (2026)',
@@ -35,8 +35,8 @@ const articleJsonLd = {
   headline: 'Star Citizen Ship Equipment Guide (2026)',
   description:
     'Ship components in Star Citizen explained: power plants, coolers, quantum drives, shields, and weapons. How grades affect performance and radar signature.',
-  author: { '@type': 'Person', name: SITE.author, url: `${SITE.url}/about` },
-  publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+  author: { '@type': 'Person', '@id': PERSON_ID, name: SITE.author, url: `${SITE.url}/about` },
+  publisher: { '@type': 'Organization', '@id': ORG_ID, name: SITE.name, url: SITE.url },
   mainEntityOfPage: `${SITE.url}/beyond-the-basics/ship-equipment`,
   ...pageDates('/beyond-the-basics/ship-equipment'),
 }

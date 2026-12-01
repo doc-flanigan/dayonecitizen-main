@@ -10,7 +10,7 @@ import CopyCode from '@/components/CopyCode'
 import SourceLink from '@/components/SourceLink'
 import BreadcrumbsJsonLd from '@/components/BreadcrumbsJsonLd'
 import MehrAufDeutsch from '@/components/de/MehrAufDeutsch'
-import { SITE } from '@/lib/site'
+import { SITE, PERSON_ID, ORG_ID } from '@/lib/site'
 import { VERIFIED_ON } from '@/data/verification'
 
 // Deutsche Anzeige des Prüfdatums — abgeleitet aus VERIFIED_ON, damit der
@@ -109,8 +109,8 @@ const articleJsonLd = {
   description:
     'Der Empfehlungscode STAR-GCQJ-N6NC bringt neuen RSI-Konten 50.000 UEC Startguthaben — ohne Kauf. Deutsche Anleitung durch die englische Anmeldung.',
   inLanguage: 'de',
-  author: { '@type': 'Person', name: SITE.author, url: `${SITE.url}/about` },
-  publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+  author: { '@type': 'Person', '@id': PERSON_ID, name: SITE.author, url: `${SITE.url}/about` },
+  publisher: { '@type': 'Organization', '@id': ORG_ID, name: SITE.name, url: SITE.url },
   mainEntityOfPage: `${SITE.url}/de/referral-code`,
   ...pageDates('/de/referral-code'),
 }

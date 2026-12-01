@@ -9,3 +9,8 @@ export function pageDates(route: string): { datePublished: string; dateModified:
   if (!entry) throw new Error(`page-dates: no entry for ${route}; run scripts/gen-page-dates.mjs`)
   return entry
 }
+
+/** Last git-modified date for a route, or undefined if the route has no entry (sitemap use). */
+export function pageModified(route: string): string | undefined {
+  return DATES[route]?.dateModified
+}

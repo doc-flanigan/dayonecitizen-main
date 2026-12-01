@@ -10,7 +10,7 @@ import Term from '@/components/Term'
 import BreadcrumbsJsonLd from '@/components/BreadcrumbsJsonLd'
 import PageSources from '@/components/PageSources'
 import SourceLink from '@/components/SourceLink'
-import { SITE } from '@/lib/site'
+import { SITE, PERSON_ID, ORG_ID } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: 'When Is the Next Star Citizen Wipe?',
@@ -39,6 +39,14 @@ const faqJsonLd = {
       acceptedAnswer: {
         '@type': 'Answer',
         text: 'No wipe is currently announced. The latest update, Alpha 4.10.3 (November 12, 2026), did not wipe — its release notes list Long Term Persistence as preserved. Alpha 4.10.2 (October 9, 2026) did not wipe either. CIG states whether progress carries over in the patch notes of each update, and says it generally tries to avoid wipes.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Will Alpha 5.0 wipe Star Citizen progress?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Not announced. As of December 1, 2026, Alpha 5.0 is on the PTU test servers for all backers, and the live game is still Alpha 4.10.3. CIG confirms wipe status in each update’s release notes.',
       },
     },
     {
@@ -114,8 +122,8 @@ const articleJsonLd = {
   headline: 'When Is the Next Star Citizen Wipe? What Survives, What Resets',
   description:
     'No wipe is currently announced. Real-money purchases and account UEC always survive; aUEC and in-game items are temporary alpha progress.',
-  author: { '@type': 'Person', name: SITE.author, url: `${SITE.url}/about` },
-  publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+  author: { '@type': 'Person', '@id': PERSON_ID, name: SITE.author, url: `${SITE.url}/about` },
+  publisher: { '@type': 'Organization', '@id': ORG_ID, name: SITE.name, url: SITE.url },
   mainEntityOfPage: `${SITE.url}/day-one-citizen/next-wipe`,
   ...pageDates('/day-one-citizen/next-wipe'),
 }
@@ -300,6 +308,21 @@ export default function NextWipePage() {
                 <Term name="PTU">PTU</Term> — the opt-in public test servers —
                 treat any wipe talk as unconfirmed until release day.
               </p>
+              <div className="card-surface rounded-lg border border-gold/20 p-5">
+                <p className="font-semibold text-starwhite">
+                  Alpha 5.0 status (December 1, 2026)
+                </p>
+                <p className="mt-2 text-sm leading-relaxed text-starwhite/80">
+                  The next update is Alpha 5.0. It is on the{' '}
+                  <Term name="PTU">PTU</Term> test servers for all backers,
+                  meaning anyone who owns a game package. The live game is still
+                  Alpha 4.10.3. CIG has not announced whether 5.0 will wipe
+                  progress.{' '}
+                  <SourceLink href="https://support.robertsspaceindustries.com/hc/en-us/articles/360000668488-Install-the-Star-Citizen-PTU">
+                    Official RSI support article
+                  </SourceLink>
+                </p>
+              </div>
               <p>
                 Practical advice: play as if your aUEC is temporary, because it is.
                 Spend it on ships, gear, and good stories rather than hoarding it.
@@ -335,6 +358,17 @@ export default function NextWipePage() {
                     Star Citizen fact-check ledger
                   </Link>{' '}
                   — every claim there is sourced to CIG.
+                </p>
+              </div>
+              <div className="card-surface rounded-lg p-5 border border-white/5">
+                <h3 className="font-semibold text-starwhite mb-2">
+                  Will Alpha 5.0 wipe progress?
+                </h3>
+                <p className="text-starwhite/70 text-sm leading-relaxed">
+                  Not announced. As of December 1, 2026, Alpha 5.0 is on the PTU
+                  test servers for all backers, and the live game is still Alpha
+                  4.10.3. CIG confirms wipe status in each update&rsquo;s release
+                  notes.
                 </p>
               </div>
               <div className="card-surface rounded-lg p-5 border border-white/5">

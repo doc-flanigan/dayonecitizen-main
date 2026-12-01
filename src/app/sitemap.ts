@@ -2,14 +2,27 @@ import type { MetadataRoute } from 'next'
 import { SITE } from '@/lib/site'
 import { DAY_ONE_STEPS } from '@/data/day-one-steps'
 import { GUIDE_VERIFICATION } from '@/data/guide-verification'
+import { pageModified } from '@/lib/page-dates'
 
-// Only pages with a real, known last-checked date carry <lastmod>. Stamping
-// every URL with the build time told Google all pages changed on every
-// deploy, which teaches it to ignore lastmod for the whole site.
+// Only pages with a real, known date carry <lastmod>. Stamping every URL with
+// the build time told Google all pages changed on every deploy, which teaches
+// it to ignore lastmod for the whole site. Sources, in order:
+//   1. page-dates.generated.json — the page file's last git commit
+//      (scripts/gen-page-dates.mjs; only pages that emit Article JSON-LD).
+//   2. GUIDE_VERIFICATION.checkedOn for the Day One guide pages, when that
+//      review date is later than the git date.
+// A route with neither gets no <lastmod> at all.
 const VERIFIED_ROUTES = new Set([
   '/day-one-citizen',
   ...DAY_ONE_STEPS.map((s) => `/day-one-citizen/${s.slug}`),
 ])
+
+function lastModifiedFor(route: string): { lastModified?: string } {
+  const git = pageModified(route)?.slice(0, 10)
+  const checked = VERIFIED_ROUTES.has(route) ? GUIDE_VERIFICATION.checkedOn.slice(0, 10) : undefined
+  const latest = [git, checked].filter((d): d is string => Boolean(d)).sort().pop()
+  return latest ? { lastModified: latest } : {}
+}
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const routes = [
@@ -64,7 +77,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return routes.map((r) => ({
     url: `${SITE.url}${r.url}`,
-    ...(VERIFIED_ROUTES.has(r.url) ? { lastModified: GUIDE_VERIFICATION.checkedOn } : {}),
+    ...lastModifiedFor(r.url),
     changeFrequency: r.changeFrequency,
     priority: r.priority,
   }))

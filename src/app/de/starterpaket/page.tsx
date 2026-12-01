@@ -7,7 +7,7 @@ import Footer from '@/components/Footer'
 import CTAButton from '@/components/CTAButton'
 import BreadcrumbsJsonLd from '@/components/BreadcrumbsJsonLd'
 import MehrAufDeutsch from '@/components/de/MehrAufDeutsch'
-import { SITE } from '@/lib/site'
+import { SITE, PERSON_ID, ORG_ID } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: 'Star Citizen Starterpaket (2026)',
@@ -88,8 +88,8 @@ const articleJsonLd = {
   description:
     'RSI verkauft nur noch ein Starterpaket, das First Flight Pack: 60 US-Dollar Listenpreis, zeitweise 45 im Angebot. Das ist drin, plus drei Leihschiffe und der CCU-Upgrade-Pfad.',
   inLanguage: 'de',
-  author: { '@type': 'Person', name: SITE.author, url: `${SITE.url}/about` },
-  publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+  author: { '@type': 'Person', '@id': PERSON_ID, name: SITE.author, url: `${SITE.url}/about` },
+  publisher: { '@type': 'Organization', '@id': ORG_ID, name: SITE.name, url: SITE.url },
   mainEntityOfPage: `${SITE.url}/de/starterpaket`,
   ...pageDates('/de/starterpaket'),
 }

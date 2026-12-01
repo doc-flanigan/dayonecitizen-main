@@ -8,7 +8,7 @@ import Footer from '@/components/Footer'
 import { GuideProgress, DoThisNow } from '@/components/GuideProgress'
 import Term from '@/components/Term'
 import BreadcrumbsJsonLd from '@/components/BreadcrumbsJsonLd'
-import { SITE } from '@/lib/site'
+import { SITE, PERSON_ID, ORG_ID } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: 'RSI Launcher Guide — Live, PTU & EPTU',
@@ -33,8 +33,8 @@ const articleJsonLd = {
   headline: 'RSI Launcher Guide: Live, PTU & EPTU Explained',
   description:
     'How to use the RSI Launcher — Live vs PTU vs EPTU, switching channels, verifying files, and fixing common issues.',
-  author: { '@type': 'Person', name: SITE.author, url: `${SITE.url}/about` },
-  publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+  author: { '@type': 'Person', '@id': PERSON_ID, name: SITE.author, url: `${SITE.url}/about` },
+  publisher: { '@type': 'Organization', '@id': ORG_ID, name: SITE.name, url: SITE.url },
   mainEntityOfPage: `${SITE.url}/day-one-citizen/rsi-launcher`,
   ...pageDates('/day-one-citizen/rsi-launcher'),
 }

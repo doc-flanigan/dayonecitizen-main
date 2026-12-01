@@ -9,7 +9,7 @@ import CTAButton from '@/components/CTAButton'
 import SourceLink from '@/components/SourceLink'
 import BreadcrumbsJsonLd from '@/components/BreadcrumbsJsonLd'
 import MehrAufDeutsch from '@/components/de/MehrAufDeutsch'
-import { SITE } from '@/lib/site'
+import { SITE, PERSON_ID, ORG_ID } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: 'Star Citizen kaufen 2026 — Preis & Tipps',
@@ -90,8 +90,8 @@ const articleJsonLd = {
   description:
     'Star Citizen gibt es nur direkt bei robertsspaceindustries.com — Starterpaket ab 45 US-Dollar im Angebot (60 US-Dollar Listenpreis). Keine Keys, kein Steam für Star Citizen.',
   inLanguage: 'de',
-  author: { '@type': 'Person', name: SITE.author, url: `${SITE.url}/about` },
-  publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+  author: { '@type': 'Person', '@id': PERSON_ID, name: SITE.author, url: `${SITE.url}/about` },
+  publisher: { '@type': 'Organization', '@id': ORG_ID, name: SITE.name, url: SITE.url },
   mainEntityOfPage: `${SITE.url}/de/star-citizen-kaufen`,
   ...pageDates('/de/star-citizen-kaufen'),
 }

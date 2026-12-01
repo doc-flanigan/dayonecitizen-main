@@ -7,7 +7,7 @@ import Footer from '@/components/Footer'
 import { GuideProgress, DoThisNow } from '@/components/GuideProgress'
 import Term from '@/components/Term'
 import BreadcrumbsJsonLd from '@/components/BreadcrumbsJsonLd'
-import { SITE } from '@/lib/site'
+import { SITE, PERSON_ID, ORG_ID } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: 'Star Citizen Pledge vs Purchase Explained',
@@ -32,8 +32,8 @@ const articleJsonLd = {
   headline: 'Star Citizen Pledge vs Purchase Explained',
   description:
     'What "pledge" means in Star Citizen, what you actually own, how LTI insurance works, and what melting a ship does.',
-  author: { '@type': 'Person', name: SITE.author, url: `${SITE.url}/about` },
-  publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+  author: { '@type': 'Person', '@id': PERSON_ID, name: SITE.author, url: `${SITE.url}/about` },
+  publisher: { '@type': 'Organization', '@id': ORG_ID, name: SITE.name, url: SITE.url },
   mainEntityOfPage: `${SITE.url}/day-one-citizen/pledge-vs-purchase`,
   ...pageDates('/day-one-citizen/pledge-vs-purchase'),
 }

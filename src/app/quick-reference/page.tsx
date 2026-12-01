@@ -8,7 +8,7 @@ import Term from '@/components/Term'
 import BreadcrumbsJsonLd from '@/components/BreadcrumbsJsonLd'
 import PageSources from '@/components/PageSources'
 import CTAButton from '@/components/CTAButton'
-import { SITE } from '@/lib/site'
+import { SITE, PERSON_ID, ORG_ID } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: 'Star Citizen Quick Reference Card',
@@ -37,8 +37,8 @@ const articleJsonLd = {
   headline: 'Star Citizen Quick Reference — Keybinds & Shops Cheat Sheet',
   description:
     'The keybinds you need and the shop that sells what you want, on one fast mobile page. From dayonecitizen.com.',
-  author: { '@type': 'Person', name: SITE.author, url: `${SITE.url}/about` },
-  publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+  author: { '@type': 'Person', '@id': PERSON_ID, name: SITE.author, url: `${SITE.url}/about` },
+  publisher: { '@type': 'Organization', '@id': ORG_ID, name: SITE.name, url: SITE.url },
   mainEntityOfPage: `${SITE.url}/quick-reference`,
   ...pageDates('/quick-reference'),
 }

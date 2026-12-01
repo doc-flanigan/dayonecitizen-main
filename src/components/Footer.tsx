@@ -131,9 +131,12 @@ export default function Footer() {
         <div className="container-wide grid gap-6 py-8 text-xs leading-relaxed text-muted md:grid-cols-3">
           <p>
             <strong className="text-starwhite/90">Fan site disclaimer.</strong>{' '}
-            This is an unofficial fan site and is not affiliated with, endorsed
-            by, or connected to Cloud Imperium Games, Roberts Space Industries,
-            or the Star Citizen franchise in any way.
+            This is an unofficial Star Citizen fan site, not affiliated with the
+            Cloud Imperium group of companies. All content on this site not
+            authored by its host or users are property of their respective
+            owners.{' '}
+            It is not endorsed by, or connected to, Cloud Imperium Games,
+            Roberts Space Industries, or the Star Citizen franchise in any way.
           </p>
           <p>
             <strong className="text-starwhite/90">Affiliate disclosure.</strong>{' '}

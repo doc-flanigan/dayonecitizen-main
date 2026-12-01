@@ -9,7 +9,7 @@ import CTAButton from '@/components/CTAButton'
 import Term from '@/components/Term'
 import BreadcrumbsJsonLd from '@/components/BreadcrumbsJsonLd'
 import RelatedGuides from '@/components/RelatedGuides'
-import { SITE } from '@/lib/site'
+import { SITE, PERSON_ID, ORG_ID } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: 'How to Form a Party in Star Citizen (2026)',
@@ -35,8 +35,8 @@ const articleJsonLd = {
   headline: 'How to Form a Party in Star Citizen — Invites & Joining (2026)',
   description:
     'Press F11, open Friends tab, right-click, Invite to Party. How to send, accept, and join a party in Star Citizen so everyone lands on the same server.',
-  author: { '@type': 'Person', name: SITE.author, url: `${SITE.url}/about` },
-  publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+  author: { '@type': 'Person', '@id': PERSON_ID, name: SITE.author, url: `${SITE.url}/about` },
+  publisher: { '@type': 'Organization', '@id': ORG_ID, name: SITE.name, url: SITE.url },
   mainEntityOfPage: `${SITE.url}/beyond-the-basics/party-management`,
   ...pageDates('/beyond-the-basics/party-management'),
 }

@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     images: ['/images/brand/og-image.png'],
-    title: 'Cookie Policy | dayonecitizen.com',
+    title: 'Cookie Policy | Day One Citizen',
     description:
       'Which cookies can be set on dayonecitizen.com, why they are off by default in the EU, EEA, UK and Switzerland, and how to control them.',
     url: '/cookie-policy',

@@ -535,6 +535,15 @@
     ],
     "/day-one-citizen/next-wipe": [
       {
+        "id": "alpha-5-0-ptu-status",
+        "claim": "As of December 1, 2026, Alpha 5.0 is on the PTU test servers for all backers, the live game is still Alpha 4.10.3, and CIG has not announced whether 5.0 will wipe progress.",
+        "status": "verified",
+        "sources": [
+          "https://support.robertsspaceindustries.com/hc/en-us/articles/360000668488-Install-the-Star-Citizen-PTU",
+          "https://robertsspaceindustries.com/spectrum/community/SC/forum/190048/thread/star-citizen-alpha-5-0-ptu-patch-notes-1/9237938"
+        ]
+      },
+      {
         "id": "auec-temporary-wipes-possible",
         "claim": "aUEC (Alpha UEC) is a temporary testing currency that can be changed or reset during alpha; losing aUEC never affects the UEC or pledge-store purchases on an RSI account. Patch notes state per-patch whether aUEC carries over (Long Term Persistence), and CIG says it generally tries to avoid wipes.",
         "status": "verified",
@@ -846,10 +855,14 @@
       },
       {
         "id": "freefly-event-based-not-always-on",
-        "claim": "Free Fly access is event-based, not always-on — CIG runs scheduled windows a few times per year (typically Invictus/DefenseCon in May and IAE in November); outside an event, playing requires a Game Package.",
+        "claim": "Free Fly access is event-based, not always-on — CIG runs scheduled windows several times a year (in 2026: Coramor in February, Captains of Industry in April, DefenseCon in May, Foundation Festival from late July and IAE in November); outside an event, playing requires a Game Package.",
         "status": "verified",
         "sources": [
+          "https://robertsspaceindustries.com/en/comm-link/transmission/20975-Love-Luck-And-Adventure-Your-February-In-The-Verse",
+          "https://robertsspaceindustries.com/en/comm-link/transmission/21053-Captains-Of-Industry-2026",
           "https://robertsspaceindustries.com/en/comm-link/transmission/21147-DefenseCon-2956-About",
+          "https://robertsspaceindustries.com/en/comm-link/transmission/21211-Foundation-Festival-2026",
+          "https://robertsspaceindustries.com/en/comm-link/transmission/21389-Countdown-To-IAE-2956",
           "https://robertsspaceindustries.com/en/comm-link/transmission/20861-Intergalactic-Aerospace-Expo-2955-Free-Fly-And-Manufacturer-Schedule"
         ]
       },
@@ -2806,10 +2819,14 @@
       },
       {
         "id": "freefly-event-based-not-always-on",
-        "claim": "Free Fly access is event-based, not always-on — CIG runs scheduled windows a few times per year (typically Invictus/DefenseCon in May and IAE in November); outside an event, playing requires a Game Package.",
+        "claim": "Free Fly access is event-based, not always-on — CIG runs scheduled windows several times a year (in 2026: Coramor in February, Captains of Industry in April, DefenseCon in May, Foundation Festival from late July and IAE in November); outside an event, playing requires a Game Package.",
         "status": "verified",
         "sources": [
+          "https://robertsspaceindustries.com/en/comm-link/transmission/20975-Love-Luck-And-Adventure-Your-February-In-The-Verse",
+          "https://robertsspaceindustries.com/en/comm-link/transmission/21053-Captains-Of-Industry-2026",
           "https://robertsspaceindustries.com/en/comm-link/transmission/21147-DefenseCon-2956-About",
+          "https://robertsspaceindustries.com/en/comm-link/transmission/21211-Foundation-Festival-2026",
+          "https://robertsspaceindustries.com/en/comm-link/transmission/21389-Countdown-To-IAE-2956",
           "https://robertsspaceindustries.com/en/comm-link/transmission/20861-Intergalactic-Aerospace-Expo-2955-Free-Fly-And-Manufacturer-Schedule"
         ]
       },
@@ -3011,6 +3028,15 @@
         "claim": "New RSI accounts created with a referral code receive a 50,000 UEC enlistment bonus.",
         "status": "verified",
         "sources": [
+          "https://robertsspaceindustries.com/en/referral-program"
+        ]
+      },
+      {
+        "id": "referral-find-own-code",
+        "claim": "A player finds their own Star Citizen referral code on the official RSI Referral Program page (which also lists their recruitment rewards), or by clicking their account icon at the top right of the RSI website while logged in.",
+        "status": "verified",
+        "sources": [
+          "https://support.robertsspaceindustries.com/hc/en-us/articles/115013102847-Referral-Program-FAQ",
           "https://robertsspaceindustries.com/en/referral-program"
         ]
       },

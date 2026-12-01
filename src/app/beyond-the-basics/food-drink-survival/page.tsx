@@ -9,7 +9,7 @@ import CTAButton from '@/components/CTAButton'
 import Term from '@/components/Term'
 import BreadcrumbsJsonLd from '@/components/BreadcrumbsJsonLd'
 import RelatedGuides from '@/components/RelatedGuides'
-import { SITE } from '@/lib/site'
+import { SITE, PERSON_ID, ORG_ID } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: 'Star Citizen Food & Drink Guide (2026)',
@@ -35,8 +35,8 @@ const articleJsonLd = {
   headline: 'Star Citizen Food, Drink & Survival Guide (2026)',
   description:
     'How food, drink, and survival mechanics work in Star Citizen: what the Nutrition and Hydration meters do, what happens when they run low, and how food and drink ratings work.',
-  author: { '@type': 'Person', name: SITE.author, url: `${SITE.url}/about` },
-  publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+  author: { '@type': 'Person', '@id': PERSON_ID, name: SITE.author, url: `${SITE.url}/about` },
+  publisher: { '@type': 'Organization', '@id': ORG_ID, name: SITE.name, url: SITE.url },
   mainEntityOfPage: `${SITE.url}/beyond-the-basics/food-drink-survival`,
   ...pageDates('/beyond-the-basics/food-drink-survival'),
 }

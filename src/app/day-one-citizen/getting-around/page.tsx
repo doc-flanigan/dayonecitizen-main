@@ -9,7 +9,7 @@ import { GuideProgress, DoThisNow } from '@/components/GuideProgress'
 import Term from '@/components/Term'
 import SourceLink from '@/components/SourceLink'
 import BreadcrumbsJsonLd from '@/components/BreadcrumbsJsonLd'
-import { SITE } from '@/lib/site'
+import { SITE, PERSON_ID, ORG_ID } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: 'How to Get to Your Ship in Star Citizen',
@@ -34,8 +34,8 @@ const articleJsonLd = {
   headline: 'How to Get to Your Ship in Star Citizen',
   description:
     'Hab to hangar routes in Lorville, Area18, New Babbage, and Orison, step by step for every starting city in Star Citizen.',
-  author: { '@type': 'Person', name: SITE.author, url: `${SITE.url}/about` },
-  publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+  author: { '@type': 'Person', '@id': PERSON_ID, name: SITE.author, url: `${SITE.url}/about` },
+  publisher: { '@type': 'Organization', '@id': ORG_ID, name: SITE.name, url: SITE.url },
   mainEntityOfPage: `${SITE.url}/day-one-citizen/getting-around`,
   ...pageDates('/day-one-citizen/getting-around'),
 }

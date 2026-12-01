@@ -1,8 +1,10 @@
 import CTAButton from '@/components/CTAButton'
 import Term from '@/components/Term'
+import { SITE } from '@/lib/site'
 
-const DISCORD_URL =
-  process.env.NEXT_PUBLIC_DISCORD_INVITE_URL ?? 'https://discord.gg/MpAUJs9xet'
+// The permanent invite from SITE (Doc, 2026-11-12). Not read from
+// NEXT_PUBLIC_DISCORD_INVITE_URL: that Vercel env var held a dead invite.
+const DISCORD_URL = SITE.discordInvite
 
 export default function SaleAlertCTA() {
   return (
