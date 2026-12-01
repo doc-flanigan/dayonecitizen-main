@@ -7,6 +7,7 @@ import Footer from '@/components/Footer'
 import PageSources from '@/components/PageSources'
 import CTAButton from '@/components/CTAButton'
 import CopyCode from '@/components/CopyCode'
+import CodeLastVerified from '@/components/CodeLastVerified'
 import TrackedExternalLink from '@/components/TrackedExternalLink'
 import Term from '@/components/Term'
 import BreadcrumbsJsonLd from '@/components/BreadcrumbsJsonLd'
@@ -164,6 +165,7 @@ export default function RedeemCodesPage() {
               </p>
               <div className="mb-4">
                 <CopyCode code={SITE.referralCode} trackingLabel="redeem-codes-copy" />
+                <CodeLastVerified className="mt-2 text-xs text-muted" />
               </div>
               <Link
                 href="/referral-code"

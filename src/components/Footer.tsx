@@ -1,6 +1,7 @@
 import Link from '@/components/Link'
 import Image from 'next/image'
 import { NAV_LINKS, SITE } from '@/lib/site'
+import CodeLastVerified from '@/components/CodeLastVerified'
 
 export default function Footer() {
   const year = new Date().getFullYear()
@@ -138,6 +139,7 @@ export default function Footer() {
             <strong className="text-starwhite/90">Affiliate disclosure.</strong>{' '}
             This site uses Star Citizen referral links (code STAR-GCQJ-N6NC). Referral code owners may receive an in-game bonus if you sign up. Your rewards are not affected. Any paint a recruit receives from the site owner is a personal gift bought with his own money, not an RSI reward.
           </p>
+          <CodeLastVerified className="" />
           <p>
             <strong className="text-starwhite/90">Trademarks.</strong> Star
             Citizen™ and Squadron 42™ are trademarks of Cloud Imperium Rights

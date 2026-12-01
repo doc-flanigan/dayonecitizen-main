@@ -290,7 +290,7 @@ export default function ShipsRealMoneyPage() {
                 creation, before any purchase. Nothing on this site requires you to
                 spend a single dollar beyond the game package — and the game itself
                 never requires more than that either. I am a named community member,
-                not an anonymous referral farm, and the code is re-verified monthly
+                not an anonymous referral farm, and the code is checked daily
                 with dated receipts.
               </p>
             </div>

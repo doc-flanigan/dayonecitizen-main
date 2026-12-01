@@ -115,8 +115,8 @@ export default function ReferralNotWorkingPage() {
                 If you forgot the code, you can still add it. You have about 24 hours after
                 creating your account.
               </strong>{' '}
-              The code is STAR-GCQJ-N6NC. It was last checked on the live RSI signup page on{' '}
-              {VERIFIED_DISPLAY}.
+              The code is STAR-GCQJ-N6NC. It is checked daily on the live RSI signup page.
+              Code last verified: {VERIFIED_DISPLAY}.
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-4">
               <CopyCode code={SITE.referralCode} trackingLabel="ReferralNotWorking-copy" />

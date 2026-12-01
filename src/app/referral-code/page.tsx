@@ -21,6 +21,7 @@ import {
   VERIFIED_DISPLAY,
   VERIFIED_MONTH,
   VERIFICATION_LOG,
+  withVerifiedDate,
 } from '@/data/verification'
 
 // Re-render hourly so the promo section, any expired bonus and the Free Fly
@@ -32,13 +33,13 @@ const REFERRAL_FAQ =
 const REFERRAL_PROGRAM = 'https://robertsspaceindustries.com/en/referral-program'
 
 // The month comes from src/data/verification.ts (VERIFIED_MONTH), which the
-// monthly verify ritual advances after a real check on the live RSI page.
+// daily verify check advances after a real check on the live RSI page.
 // The root layout template appends " | dayonecitizen.com".
 const TITLE = `Star Citizen Referral Code (${VERIFIED_MONTH}): STAR-GCQJ-N6NC`
 
 export const metadata: Metadata = {
   title: TITLE,
-  description: `The Star Citizen referral code is STAR-GCQJ-N6NC, verified working in ${VERIFIED_MONTH} on the live RSI signup page. Step-by-step guide with real screenshots for the 50,000 UEC bonus.`,
+  description: `The Star Citizen referral code is STAR-GCQJ-N6NC, checked daily on the live RSI signup page (last verified ${VERIFIED_DISPLAY}). Step-by-step guide with real screenshots for the 50,000 UEC bonus.`,
   alternates: {
     canonical: '/referral-code',
     languages: {
@@ -68,7 +69,7 @@ const articleJsonLd = {
   author: { '@type': 'Person', name: SITE.author, url: `${SITE.url}/about` },
   publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
   mainEntityOfPage: `${SITE.url}/referral-code`,
-  ...pageDates('/referral-code'),
+  ...withVerifiedDate(pageDates('/referral-code')),
 }
 
 // HowTo structured data — mirrors the visible walkthrough below so this page
@@ -168,7 +169,7 @@ const faqJsonLd = {
       name: 'Is STAR-GCQJ-N6NC verified and still working?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: `Yes. The code was checked on the live RSI enlist page on ${VERIFIED_DISPLAY} — the signup panel showed "Referral code successfully applied!" with the referrer named. It is re-checked monthly, and this page keeps a dated verification log.`,
+        text: `Yes. The code was checked on the live RSI enlist page on ${VERIFIED_DISPLAY} — the signup panel showed "Referral code successfully applied!" with the referrer named. It is checked daily, and this page keeps a dated verification log.`,
       },
     },
     {
@@ -256,8 +257,8 @@ export default function ReferralCodePage() {
               </CTAButton>
             </div>
             <p className="mt-4 max-w-2xl text-sm font-semibold text-gold">
-              Verified working {VERIFIED_DISPLAY} — checked on the live RSI
-              signup page. Re-checked monthly; the dated log is below.
+              Code last verified: {VERIFIED_DISPLAY} on the live RSI signup
+              page. Checked daily; the dated log is below.
             </p>
             <p className="mt-3 max-w-2xl text-xs leading-relaxed text-muted">
               The gold button opens the RSI signup page with the code already
@@ -673,8 +674,7 @@ export default function ReferralCodePage() {
                 ))}
               </ul>
               <p className="text-sm text-muted">
-                The code is re-checked monthly, and after any major change to the
-                RSI signup page.
+                The code is checked daily on the live RSI signup page.
               </p>
             </div>
           </section>
@@ -739,8 +739,8 @@ export default function ReferralCodePage() {
                   Is the code still working?
                 </h3>
                 <p className="text-sm leading-relaxed text-starwhite/70">
-                  Yes — checked on the live RSI signup page on{' '}
-                  {VERIFIED_DISPLAY}, with the &ldquo;successfully
+                  Yes — it is checked daily on the live RSI signup page. Code
+                  last verified: {VERIFIED_DISPLAY}, with the &ldquo;successfully
                   applied&rdquo; confirmation showing. See the verification log
                   above.
                 </p>
