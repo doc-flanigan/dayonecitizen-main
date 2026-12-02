@@ -14,6 +14,14 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      // /referral-code/not-working folded into /referral-code as its
+      // "Code not working?" FAQ section (SEO desk, 2026-12-02): one page owns
+      // the referral query, so the troubleshooting page no longer splits it.
+      {
+        source: '/referral-code/not-working',
+        destination: '/referral-code#not-working',
+        permanent: true,
+      },
       // Free Fly calendar feed moved to its owner site (2026-10-02 ownership
       // call: freeflyevent.com owns Free Fly dates). Existing subscribers
       // follow the 301 to the single feed built from freeflyevent's event list.

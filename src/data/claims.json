@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-01",
+  "generated": "2026-12-02",
   "claims": [
     {
       "id": "100i-10-year-pledge-50-usd",
@@ -2358,9 +2358,10 @@
       "claim": "Claiming the 50,000 UEC enlistment bonus requires no purchase — creating the free RSI account with a referral code is enough; the bonus stays on the account permanently.",
       "status": "verified",
       "sources": [
-        "https://robertsspaceindustries.com/en/referral-program"
+        "https://robertsspaceindustries.com/en/referral-program",
+        "https://support.robertsspaceindustries.com/hc/en-us/articles/115013102847-Referral-Program-FAQ"
       ],
-      "lastVerified": "2026-07-03"
+      "lastVerified": "2026-12-02"
     },
     {
       "id": "referral-code-24h-window",
@@ -2379,6 +2380,18 @@
         "https://robertsspaceindustries.com/en/referral-program"
       ],
       "lastVerified": "2026-07-12"
+    },
+    {
+      "id": "referral-event-bonuses-2026",
+      "claim": "RSI ran three limited-time referral bonuses in 2026: Coramor 2956 (ended February 23, 2026, 20:00 UTC), DefenseCon 2956 (ended May 27, 2026, 20:00 UTC) and Foundation Festival 2026 (ended August 12, 2026, 20:00 UTC). Each gave the referrer and the new player an extra item, which needed the new player to buy a starter pack or ship during the event; the standard 50,000 UEC applied as usual.",
+      "status": "verified",
+      "sources": [
+        "https://robertsspaceindustries.com/en/comm-link/transmission/21008-Coramor-2956-Referral-Bonus",
+        "https://robertsspaceindustries.com/en/comm-link/transmission/21084-DefenseCon-2956-Referral-Bonus",
+        "https://robertsspaceindustries.com/en/comm-link/transmission/21225-Foundation-Festival-2026-Referral-Bonus",
+        "https://support.robertsspaceindustries.com/hc/en-us/articles/115013102847-Referral-Program-FAQ"
+      ],
+      "lastVerified": "2026-12-02"
     },
     {
       "id": "referral-find-own-code",
@@ -2407,6 +2420,15 @@
         "https://support.robertsspaceindustries.com/hc/en-us/articles/115013102847-Referral-Program-FAQ"
       ],
       "lastVerified": "2026-09-21"
+    },
+    {
+      "id": "referral-signup-page-after-game-package",
+      "claim": "The RSI signup (enlist) form says: \\\"Use a Referral Code to earn in-game currency (50,000 UEC) after buying a game package, and support your friend or favorite content creator.\\\"",
+      "status": "verified",
+      "sources": [
+        "https://robertsspaceindustries.com/en/enlist"
+      ],
+      "lastVerified": "2026-12-02"
     },
     {
       "id": "referral-valid-30-days",
@@ -3195,7 +3217,7 @@
         "https://robertsspaceindustries.com/en/comm-link/transmission/21301-Letter-From-The-Chairman",
         "https://support.robertsspaceindustries.com/hc/en-us/articles/360042914633-Where-can-I-download-Squadron-42"
       ],
-      "lastVerified": "2026-10-20"
+      "lastVerified": "2026-12-01"
     },
     {
       "id": "sq42-separate-title-no-live-sp-mode",

@@ -98,7 +98,8 @@
         "claim": "Claiming the 50,000 UEC enlistment bonus requires no purchase — creating the free RSI account with a referral code is enough; the bonus stays on the account permanently.",
         "status": "verified",
         "sources": [
-          "https://robertsspaceindustries.com/en/referral-program"
+          "https://robertsspaceindustries.com/en/referral-program",
+          "https://support.robertsspaceindustries.com/hc/en-us/articles/115013102847-Referral-Program-FAQ"
         ]
       },
       {
@@ -2990,15 +2991,6 @@
         ]
       },
       {
-        "id": "gifts-allowed-to-referred-players",
-        "claim": "RSI permits a backer to send a gift to players they referred; a gift received does not count toward the $40 the recruit must pledge from their own funds for the referral to count.",
-        "status": "verified",
-        "sources": [
-          "https://robertsspaceindustries.com/en/tos",
-          "https://support.robertsspaceindustries.com/hc/en-us/articles/115013102847-Referral-Program-FAQ"
-        ]
-      },
-      {
         "id": "no-official-coupon-codes",
         "claim": "RSI's official referral-program pages document exactly one signup bonus — the referral code's 50,000 UEC; no coupon, promo, or percent-off code system for Star Citizen game packages is documented there.",
         "status": "verified",
@@ -3012,7 +3004,8 @@
         "claim": "Claiming the 50,000 UEC enlistment bonus requires no purchase — creating the free RSI account with a referral code is enough; the bonus stays on the account permanently.",
         "status": "verified",
         "sources": [
-          "https://robertsspaceindustries.com/en/referral-program"
+          "https://robertsspaceindustries.com/en/referral-program",
+          "https://support.robertsspaceindustries.com/hc/en-us/articles/115013102847-Referral-Program-FAQ"
         ]
       },
       {
@@ -3029,6 +3022,17 @@
         "status": "verified",
         "sources": [
           "https://robertsspaceindustries.com/en/referral-program"
+        ]
+      },
+      {
+        "id": "referral-event-bonuses-2026",
+        "claim": "RSI ran three limited-time referral bonuses in 2026: Coramor 2956 (ended February 23, 2026, 20:00 UTC), DefenseCon 2956 (ended May 27, 2026, 20:00 UTC) and Foundation Festival 2026 (ended August 12, 2026, 20:00 UTC). Each gave the referrer and the new player an extra item, which needed the new player to buy a starter pack or ship during the event; the standard 50,000 UEC applied as usual.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/en/comm-link/transmission/21008-Coramor-2956-Referral-Bonus",
+          "https://robertsspaceindustries.com/en/comm-link/transmission/21084-DefenseCon-2956-Referral-Bonus",
+          "https://robertsspaceindustries.com/en/comm-link/transmission/21225-Foundation-Festival-2026-Referral-Bonus",
+          "https://support.robertsspaceindustries.com/hc/en-us/articles/115013102847-Referral-Program-FAQ"
         ]
       },
       {
@@ -3041,46 +3045,27 @@
         ]
       },
       {
+        "id": "referral-program-revamp-2025-not-new",
+        "claim": "The current revamped Star Citizen Referral Program (new interface, leaderboards, 50,000 UEC bonus) launched via comm-link 20643 during the 2025 cycle, not as a new 2026 change.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/en/comm-link/transmission/20643-Introducing-The-New-Referral-Program"
+        ]
+      },
+      {
         "id": "referral-recruitment-point-40-usd",
         "claim": "A referrer earns a Recruitment Point only after their recruit spends at least $40 USD on a Star Citizen game package; this is separate from — and does not reduce — the recruit's 50,000 UEC enlistment bonus.",
         "status": "verified",
         "sources": [
           "https://support.robertsspaceindustries.com/hc/en-us/articles/115013102847-Referral-Program-FAQ"
         ]
-      }
-    ],
-    "/referral-code/not-working": [
-      {
-        "id": "no-official-coupon-codes",
-        "claim": "RSI's official referral-program pages document exactly one signup bonus — the referral code's 50,000 UEC; no coupon, promo, or percent-off code system for Star Citizen game packages is documented there.",
-        "status": "verified",
-        "sources": [
-          "https://robertsspaceindustries.com/en/referral-program",
-          "https://support.robertsspaceindustries.com/hc/en-us/articles/115013102847-Referral-Program-FAQ"
-        ]
       },
       {
-        "id": "referral-bonus-no-purchase-required",
-        "claim": "Claiming the 50,000 UEC enlistment bonus requires no purchase — creating the free RSI account with a referral code is enough; the bonus stays on the account permanently.",
+        "id": "referral-signup-page-after-game-package",
+        "claim": "The RSI signup (enlist) form says: \\\"Use a Referral Code to earn in-game currency (50,000 UEC) after buying a game package, and support your friend or favorite content creator.\\\"",
         "status": "verified",
         "sources": [
-          "https://robertsspaceindustries.com/en/referral-program"
-        ]
-      },
-      {
-        "id": "referral-code-24h-window",
-        "claim": "A referral code must be applied at account signup or within ~24 hours in account settings — it cannot be added after that window.",
-        "status": "verified",
-        "sources": [
-          "https://robertsspaceindustries.com/en/referral-program"
-        ]
-      },
-      {
-        "id": "referral-enlistment-bonus-50k-uec",
-        "claim": "New RSI accounts created with a referral code receive a 50,000 UEC enlistment bonus.",
-        "status": "verified",
-        "sources": [
-          "https://robertsspaceindustries.com/en/referral-program"
+          "https://robertsspaceindustries.com/en/enlist"
         ]
       }
     ]

@@ -44,7 +44,7 @@ export const DAY_ONE_STEPS: DayOneStep[] = [
     title: 'How to actually buy the game',
     action:
       'Create your account on robertsspaceindustries.com with referral code STAR-GCQJ-N6NC. That adds 50,000 UEC to a new account.',
-    link: { href: '/referral-code', label: 'Step-by-step code walkthrough' },
+    link: { href: '/referral-code', label: 'Referral code guide' },
   },
   {
     slug: 'pledge-vs-purchase',

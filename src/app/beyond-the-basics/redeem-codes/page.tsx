@@ -66,7 +66,7 @@ const faqJsonLd = {
       name: 'My referral code is not working. What now?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: "Check that you typed it exactly as STAR-GCQJ-N6NC, with the dashes. If you already made your account without it, RSI's Referral Program page says you have a 24-hour grace period after account creation to add a code. See dayonecitizen.com/referral-code/not-working for the walkthrough.",
+        text: "Check that you typed it exactly as STAR-GCQJ-N6NC, with the dashes. If you already made your account without it, RSI's Referral Program page says you have a 24-hour grace period after account creation to add a code. See dayonecitizen.com/referral-code for the walkthrough.",
       },
     },
     {
@@ -171,7 +171,7 @@ export default function RedeemCodesPage() {
               </Link>
               <p className="mt-4 text-sm text-starwhite/70 leading-relaxed">
                 Already tried it and it did not take?{' '}
-                <Link href="/referral-code/not-working" className="text-gold hover:underline">
+                <Link href="/referral-code#not-working" className="text-gold hover:underline">
                   Here is where to enter it and what to do if you forgot
                 </Link>
                 . The same code is also on{' '}
@@ -301,7 +301,7 @@ export default function RedeemCodesPage() {
               If you already made your account without it, RSI&apos;s Referral
               Program page says you have a 24-hour grace period after account
               creation to add a code. The{' '}
-              <Link href="/referral-code/not-working" className="text-gold hover:underline">
+              <Link href="/referral-code#not-working" className="text-gold hover:underline">
                 code not working guide
               </Link>{' '}
               walks through it.
