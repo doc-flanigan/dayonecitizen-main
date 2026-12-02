@@ -20,6 +20,16 @@ const MONTHS = [
 const [VERIFIED_Y, VERIFIED_M, VERIFIED_D] = VERIFIED_ON.split('-').map(Number)
 export const VERIFIED_DISPLAY = `${MONTHS[VERIFIED_M - 1]} ${VERIFIED_D}, ${VERIFIED_Y}`
 export const VERIFIED_MONTH = `${MONTHS[VERIFIED_M - 1]} ${VERIFIED_Y}`
+/** "Dec 2026" — fixed width, for the /referral-code title (keeps it near 60 characters). */
+export const VERIFIED_MONTH_SHORT = `${MONTHS[VERIFIED_M - 1].slice(0, 3)} ${VERIFIED_Y}`
+
+/**
+ * The day the daily check started (Doc, 2026-12-01). Log entries before this
+ * date were spot checks; the page says so, so "checked daily" and the log agree.
+ * Every recorded check (verify-referral --attest or the referral check
+ * workflow) prepends a log entry, so the log is the full record.
+ */
+export const DAILY_CHECKS_SINCE_DISPLAY = 'December 1, 2026'
 
 /**
  * Article JSON-LD dateModified for pages about the code: the later of the

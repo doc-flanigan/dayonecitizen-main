@@ -1,5 +1,6 @@
 import { pageDates } from '@/lib/page-dates'
 import type { Metadata } from 'next'
+import type { ReactNode } from 'react'
 import Link from '@/components/Link'
 import Image from 'next/image'
 import { ArrowLeft } from 'lucide-react'
@@ -14,12 +15,17 @@ import PageSources from '@/components/PageSources'
 import TrackedExternalLink from '@/components/TrackedExternalLink'
 import ReferralStickyBar from '@/components/ReferralStickyBar'
 import { SITE, PERSON_ID, ORG_ID } from '@/lib/site'
-import { REFERRAL_BONUS, isReferralBonusActive } from '@/data/referral-bonus'
+import {
+  REFERRAL_BONUS,
+  REFERRAL_BONUS_HISTORY,
+  isReferralBonusActive,
+} from '@/data/referral-bonus'
 import { NEXT_FREE_FLY, getFreeFlyStatus } from '@/data/next-free-fly'
 import {
   VERIFIED_DISPLAY,
-  VERIFIED_MONTH,
+  VERIFIED_MONTH_SHORT,
   VERIFICATION_LOG,
+  DAILY_CHECKS_SINCE_DISPLAY,
   withVerifiedDate,
 } from '@/data/verification'
 
@@ -29,18 +35,30 @@ export const revalidate = 3600
 
 const REFERRAL_FAQ =
   'https://support.robertsspaceindustries.com/hc/en-us/articles/115013102847-Referral-Program-FAQ'
+// The FAQ article's last edit date as RSI's help centre shows it (checked 2026-12-02).
+const REFERRAL_FAQ_EDITED = 'July 27, 2026'
 const REFERRAL_PROGRAM = 'https://robertsspaceindustries.com/en/referral-program'
+// Wording of the live RSI enlist form, read 2026-12-02 in a real browser session.
+const SIGNUP_PAGE_READ = 'December 2, 2026'
+const SIGNUP_PAGE_QUOTE =
+  'Use a Referral Code to earn in-game currency (50,000 UEC) after buying a game package, and support your friend or favorite content creator.'
+// RSI's 2025 Referral Program relaunch (50,000 UEC) and its go-live date.
+const PROGRAM_RELAUNCH =
+  'https://robertsspaceindustries.com/en/comm-link/transmission/20643-Introducing-The-New-Referral-Program'
+const PROGRAM_LIVE_POST =
+  'https://robertsspaceindustries.com/en/comm-link/transmission/20657-This-Week-In-Star-Citizen'
 
-// The "(Month Year)" comes from src/data/verification.ts — VERIFIED_MONTH is
+// "(Mon Year)" comes from src/data/verification.ts — VERIFIED_MONTH_SHORT is
 // derived from VERIFIED_ON, which the daily check advances after a real check
-// on the live RSI page. Nothing here is hard-coded.
-// The root layout template appends " | dayonecitizen.com".
-const TITLE = `Star Citizen Referral Code (${VERIFIED_MONTH}): STAR-GCQJ-N6NC`
+// on the live RSI page. Nothing here is hard-coded. The short month keeps the
+// title at a fixed 62 characters with the 50K UEC amount in it.
+const TITLE = `Star Citizen Referral Code STAR-GCQJ-N6NC: +50K UEC (${VERIFIED_MONTH_SHORT})`
+const H1 = 'Star Citizen Referral Code: 50,000 UEC Bonus'
 
 export const metadata: Metadata = {
   // Absolute: long enough (or already branded) that the " | Day One Citizen" suffix would push it past 60 characters.
   title: { absolute: TITLE },
-  description: `The Star Citizen referral code is STAR-GCQJ-N6NC, checked daily on the live RSI signup page (last verified ${VERIFIED_DISPLAY}). Step-by-step guide with real screenshots for the 50,000 UEC bonus.`,
+  description: `STAR-GCQJ-N6NC gives a new Star Citizen account 50,000 UEC. No purchase needed to claim it; you need a game package to play. Checked daily, last verified ${VERIFIED_DISPLAY}.`,
   alternates: {
     canonical: '/referral-code',
     languages: {
@@ -53,7 +71,7 @@ export const metadata: Metadata = {
     images: ['/images/brand/og-image.png'],
     title: TITLE,
     description:
-      'The Star Citizen referral code is STAR-GCQJ-N6NC. Enter it when you create your RSI account to tie a 50,000 UEC bonus to it — step-by-step, with screenshots.',
+      'The Star Citizen referral code is STAR-GCQJ-N6NC. Enter it when you create your free RSI account to tie a 50,000 UEC bonus to it. No purchase needed to claim it; you need a game package to play.',
     url: '/referral-code',
     type: 'article',
   },
@@ -61,7 +79,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: TITLE,
     description:
-      'The Star Citizen referral code is STAR-GCQJ-N6NC, checked daily on the live RSI signup page. Step-by-step guide with real screenshots for the 50,000 UEC bonus.',
+      'The Star Citizen referral code is STAR-GCQJ-N6NC: 50,000 UEC on a free account, checked daily on the live RSI signup page. A game package is needed to play.',
     images: ['/images/brand/twitter-card.png'],
   },
 }
@@ -134,113 +152,255 @@ const howToJsonLd = {
   ],
 }
 
-// FAQPage structured data — mirrors the visible "Common questions" section so
-// this page can earn rich results and AI answer-engine citations.
-const faqJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: [
+// FAQ — one source for the visible questions AND the FAQPage JSON-LD, so the
+// schema always matches the page. `a` is the plain-text answer used in the
+// schema; `node` (optional) is the visible answer with links and citations.
+// Two groups: the troubleshooting block (#not-working — the old
+// /referral-code/not-working page folded in, Dec 2026) and common questions.
+type FaqItem = { q: string; a: string; node?: ReactNode }
+
+const link = 'text-gold underline-offset-4 hover:underline'
+
+const TROUBLESHOOTING_FAQ: FaqItem[] = [
+  {
+    q: 'Where do I enter a Star Citizen referral code?',
+    a: 'In the Referral Code box on the RSI signup page. It sits in its own box, separate from your account details. The referral link on this page fills it in for you, and the box then shows "Referral code successfully applied!" Do not type the code into the Account Name box. That box is your public name.',
+  },
+  {
+    q: 'Can I add a referral code after signing up?',
+    a: 'Yes, but only within twenty-four hours of creating the account. Sign in on the RSI website and click your account icon at the top right. Enter the code in the box at the bottom of the account summary panel. After those twenty-four hours nobody can add it, and RSI support cannot add it for you either.',
+    node: (
+      <>
+        Yes, but only within twenty-four hours of creating the account. Sign in
+        on the RSI website and click your account icon at the top right. Enter
+        the code in the box at the bottom of the account summary panel. After
+        those twenty-four hours nobody can add it, and RSI support cannot add it
+        for you either.{' '}
+        <SourceLink href={REFERRAL_FAQ}>Official RSI Referral Program FAQ</SourceLink>
+      </>
+    ),
+  },
+  {
+    q: 'Why does the signup page say my referral code is invalid?',
+    a: 'Check for a typo or a missing dash first. The code is STAR-GCQJ-N6NC. Copy and paste it, or use the referral link so the box fills in for you. If it still fails, reload the signup page and try again, then contact RSI support. RSI publishes no list of error causes, so we will not guess at others.',
+  },
+  {
+    q: 'When does the 50,000 UEC show up?',
+    a: "Right away if you enter the code at signup. RSI's Referral Program FAQ says there may be a delay if you add it later. The UEC is spent inside the game, so you need a game package to play and use it.",
+    node: (
+      <>
+        Right away if you enter the code at signup. RSI&rsquo;s FAQ says there may
+        be a delay if you add it later. The UEC is spent inside the game, so you
+        need a game package to play and use it.{' '}
+        <SourceLink href={REFERRAL_FAQ}>Official RSI Referral Program FAQ</SourceLink>
+      </>
+    ),
+  },
+  {
+    q: 'Can I change my referral code once it is applied?',
+    a: 'No. A referral code cannot be changed once an account is created. If you signed up with no code, are past the twenty-four hours and have not bought anything yet, RSI support can close that account. You can then register again with a code.',
+    node: (
+      <>
+        No. A referral code cannot be changed once an account is created. If you
+        signed up with no code, are past the twenty-four hours and have not
+        bought anything yet, RSI support can close that account. You can then
+        register again with a code.{' '}
+        <SourceLink href={REFERRAL_FAQ}>Official RSI Referral Program FAQ</SourceLink>
+      </>
+    ),
+  },
+]
+
+function buildCommonFaq(bonusActive: boolean): FaqItem[] {
+  const lastBonus = REFERRAL_BONUS_HISTORY[0]
+  const bonusAnswer = bonusActive
+    ? `Yes. ${REFERRAL_BONUS.itemName}${REFERRAL_BONUS.itemDescription ? ` (${REFERRAL_BONUS.itemDescription})` : ''} runs from ${REFERRAL_BONUS.startsAt} to ${REFERRAL_BONUS.endsAt}, on top of the standard 50,000 UEC.`
+    : `No. RSI has not announced one. Event bonuses add extra rewards, and they need a game package bought during the event. The last one ran during ${lastBonus.event} and ended ${lastBonus.endedLabel}. The standard 50,000 UEC is always available at signup.`
+
+  return [
     {
-      '@type': 'Question',
-      name: 'What is the Star Citizen referral code?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'The Star Citizen referral code is STAR-GCQJ-N6NC. Enter it in the Referral Code field when you create your RSI account to tie a 50,000 UEC bonus to that account.',
-      },
+      q: 'What is the Star Citizen referral (enlistment) code?',
+      a: 'The Star Citizen referral code is STAR-GCQJ-N6NC. Enter it in the Referral Code box when you create your RSI account to tie a 50,000 UEC bonus to that account.',
+      node: (
+        <>
+          It is <strong className="text-starwhite">STAR-GCQJ-N6NC</strong>. Enter
+          it in the Referral Code box when you create your RSI account to tie a
+          50,000 UEC bonus to that account.
+        </>
+      ),
     },
     {
-      '@type': 'Question',
-      name: 'Is a purchase needed to get the referral bonus?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: "RSI's Referral Program FAQ says anyone who registers with a personal code automatically gets 50,000 UEC, added at account creation. The RSI signup page itself describes the same UEC as currency you earn after buying a game package. In practice, the bonus is tied to your account the moment you sign up with the code, and you need a game package to actually play Star Citizen and spend it.",
-      },
+      q: 'Is a purchase needed to get the referral bonus?',
+      a: `No purchase is needed to tie the 50,000 UEC to your account. RSI's Referral Program FAQ says anyone registering with a personal code "will automatically get 50,000 UEC". RSI's signup page describes the same UEC as currency you earn "after buying a game package". You need a game package to actually play and spend it.`,
+      node: (
+        <>
+          No purchase is needed to tie the 50,000 UEC to your account. RSI&rsquo;s
+          Referral Program FAQ says anyone registering with a personal code
+          &ldquo;will automatically get 50,000 UEC&rdquo;. RSI&rsquo;s signup page
+          describes the same UEC as currency you earn &ldquo;after buying a game
+          package&rdquo;. You need a game package to actually play and spend it.
+          The exact wording is in{' '}
+          <a href="#what-rsi-says" className={link}>
+            What RSI says
+          </a>{' '}
+          above, and this claim is tracked in our{' '}
+          <Link href="/fact-check" className={link}>
+            fact-check ledger
+          </Link>
+          .
+        </>
+      ),
     },
     {
-      '@type': 'Question',
-      name: 'Can I add a referral code after making my account?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Only within about twenty-four hours of creating the account, through your account settings, and there may be a delay before the bonus appears. After that window the code can no longer be applied, so it is best to enter it at signup.',
-      },
+      q: 'Is STAR-GCQJ-N6NC verified and still working?',
+      a: `Yes. It was last checked on the live RSI signup page on ${VERIFIED_DISPLAY}, and the page showed "Referral code successfully applied!" with the referrer named. It has been checked daily since ${DAILY_CHECKS_SINCE_DISPLAY}, and every check is in the dated log on this page.`,
+      node: (
+        <>
+          Yes. It was last checked on the live RSI signup page on{' '}
+          {VERIFIED_DISPLAY}, and the page showed &ldquo;Referral code
+          successfully applied!&rdquo; with the referrer named. It has been
+          checked daily since {DAILY_CHECKS_SINCE_DISPLAY}, and every check is in
+          the{' '}
+          <a href="#verification-log" className={link}>
+            verification log
+          </a>
+          .
+        </>
+      ),
     },
     {
-      '@type': 'Question',
-      name: 'Can I change my referral code once it is applied?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'No — a referral code cannot be changed once an account is created. If you signed up with no code and have not bought anything yet, RSI support can close that account so you can register again with a code.',
-      },
+      q: 'Is there a referral bonus event right now?',
+      a: bonusAnswer,
+      node: (
+        <>
+          {bonusAnswer}{' '}
+          <a href="#bonus-events" className={link}>
+            See past referral bonuses
+          </a>
+          .
+        </>
+      ),
     },
     {
-      '@type': 'Question',
-      name: 'Is STAR-GCQJ-N6NC verified and still working?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: `Yes. The code was checked on the live RSI enlist page on ${VERIFIED_DISPLAY} — the signup panel showed "Referral code successfully applied!" with the referrer named. It is checked daily, and this page keeps a dated verification log.`,
-      },
+      q: 'Are there Star Citizen promo codes or discount codes?',
+      a: "Not for discounts. RSI's official program pages describe only the referral bonus: 50,000 UEC tied to a new account. A referral code does not lower the price of a game package. The 'discount code' listings on coupon sites have no official RSI source.",
     },
     {
-      '@type': 'Question',
-      name: 'Are there Star Citizen promo codes or coupon codes?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: "Not for discounts. RSI's official program pages describe only the referral bonus — 50,000 UEC tied to a new account. The 'discount code' listings on coupon aggregator sites have no official RSI source.",
-      },
+      q: 'Does the referral code work during a Free Fly event?',
+      a: 'Yes. A referral code applies whenever you create an account, event or not. Free Fly windows let anyone play free for a limited time. The referral bonus is a separate, always-available part of signing up.',
+      node: (
+        <>
+          Yes. A referral code applies whenever you create an account, event or
+          not. <Term name="Free Fly">Free Fly</Term> windows let anyone play free
+          for a limited time. The referral bonus is a separate, always-available
+          part of signing up.
+        </>
+      ),
     },
     {
-      '@type': 'Question',
-      name: 'Does the referral code work during a Free Fly event?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Yes. A referral code applies whenever you create an account, event or not. Free Fly windows let anyone play free for a limited time; the referral bonus is a separate, always-available part of signing up.',
-      },
+      q: 'Does the referral bonus apply to Squadron 42?',
+      a: 'The referral code is applied to your RSI account, and the 50,000 UEC bonus is spent inside Star Citizen. Squadron 42 is a separate single-player game on the same account, so the bonus does not change the campaign itself.',
+      node: (
+        <>
+          The referral code is applied to your RSI account, and the 50,000 UEC
+          bonus is spent inside Star Citizen.{' '}
+          <Term name="Squadron 42">Squadron 42</Term> is a separate single-player
+          game on the same account, so the bonus does not change the campaign.
+        </>
+      ),
     },
     {
-      '@type': 'Question',
-      name: 'Does the referral bonus apply to Squadron 42?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'The referral code is applied to your RSI account, and the 50,000 UEC bonus is spent inside Star Citizen. Squadron 42 is a separate single-player game on the same account, so the bonus does not change the campaign itself.',
-      },
+      q: 'What are the Star Citizen referral rewards?',
+      a: "A new account that signs up with a referral code gets 50,000 UEC. The player whose code you used earns a Recruitment Point once you buy a game package and spend at least $40 USD on the Pledge Store. Recruitment Points unlock the referrer's rewards automatically. They never reduce your 50,000 UEC.",
+      node: (
+        <>
+          You get 50,000 UEC on your new account. The player whose code you used
+          earns a Recruitment Point once you buy a game package and spend at
+          least $40 USD on the Pledge Store. Those points unlock the
+          referrer&rsquo;s rewards automatically. They never reduce your bonus.{' '}
+          <SourceLink href={REFERRAL_FAQ}>Official RSI Referral Program FAQ</SourceLink>
+        </>
+      ),
     },
     {
-      '@type': 'Question',
-      name: 'What are the Star Citizen referral rewards?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: "A new account that signs up with a referral code gets 50,000 UEC. The player whose code you used earns a Recruitment Point once you buy a game package and spend at least $40 USD on the Pledge Store. Recruitment Points unlock the referrer's rewards automatically. They never reduce your 50,000 UEC.",
-      },
+      q: 'Is there a Star Citizen referral code generator?',
+      a: "No. Every referral code is a real player's personal code from their RSI account. Any valid code gives the same 50,000 UEC bonus; the only difference is who is credited as the referrer.",
     },
     {
-      '@type': 'Question',
-      name: 'Is there a Star Citizen referral code generator?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: "No. Every referral code is a real player's personal code from their RSI account. Any valid code gives the same 50,000 UEC bonus; the only difference is who is credited as the referrer.",
-      },
+      q: 'How do I find my own Star Citizen referral code?',
+      a: 'Sign in on the RSI website and open the official Referral Program page, which shows your code and your recruitment rewards. You can also see it by clicking your account icon at the top right of the RSI website.',
+      node: (
+        <>
+          Sign in on the RSI website and open the official{' '}
+          <SourceLink href={REFERRAL_PROGRAM}>Referral Program page</SourceLink>.
+          It shows your code and your recruitment rewards. You can also see it by
+          clicking your account icon at the top right of the RSI website.{' '}
+          <SourceLink href={REFERRAL_FAQ}>Official RSI Referral Program FAQ</SourceLink>
+        </>
+      ),
     },
     {
-      '@type': 'Question',
-      name: 'How do I find my own Star Citizen referral code?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: "Sign in on the RSI website and open the official Referral Program page, which shows your code and your recruitment rewards. You can also see it by clicking your account icon at the top right of the RSI website.",
-      },
+      q: 'What is the difference between a referral code and a redeem code?',
+      a: 'A referral code is entered once, at account signup, and ties a 50,000 UEC bonus to your account. Redeem codes are for gifts and event promotions instead, and they are entered after you have an account.',
+      node: (
+        <>
+          A referral code is entered once, at account signup, and ties the 50,000
+          UEC bonus to your account. Redeem codes are for gifts and event
+          promotions instead, and you enter them once you have an account. See{' '}
+          <Link href="/beyond-the-basics/redeem-codes" className={link}>
+            redeem codes and gift codes
+          </Link>
+          .
+        </>
+      ),
     },
     {
-      '@type': 'Question',
-      name: 'What is the difference between a referral code and a redeem code?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'A referral code is entered once, at account signup, and ties a 50,000 UEC bonus to your account. Redeem codes are for gifts and event promotions instead, and they are entered after you have an account.',
-      },
+      q: 'Why do some guides still say 5,000 UEC?',
+      a: "They may describe RSI's old referral program. RSI rebuilt the program in 2025, and its announcement says anyone joining with your referral code gets 50,000 UEC. The new program went live on July 2, 2025. RSI's announcement does not state the old amount, so we cannot confirm the 5,000 figure ourselves.",
+      node: (
+        <>
+          They may describe RSI&rsquo;s old referral program. RSI rebuilt the
+          program in 2025. Its announcement says anyone joining with your
+          referral code &ldquo;gets 50,000 UEC&rdquo;.{' '}
+          <SourceLink href={PROGRAM_RELAUNCH}>Official RSI blog post</SourceLink>{' '}
+          The new program went live on July 2, 2025.{' '}
+          <SourceLink href={PROGRAM_LIVE_POST}>Official RSI blog post</SourceLink>{' '}
+          RSI&rsquo;s announcement does not state the old amount, so we cannot
+          confirm the 5,000 figure ourselves.
+        </>
+      ),
     },
-  ],
+  ]
+}
+
+function FaqList({ items }: { items: FaqItem[] }) {
+  return (
+    <div className="mt-6 space-y-6">
+      {items.map((f) => (
+        <div key={f.q} className="card-surface rounded-lg border border-white/5 p-5">
+          <h3 className="mb-2 font-semibold text-starwhite">{f.q}</h3>
+          <p className="text-sm leading-relaxed text-starwhite/70">{f.node ?? f.a}</p>
+        </div>
+      ))}
+    </div>
+  )
 }
 
 export default function ReferralCodePage() {
   const freeFlyStatus = getFreeFlyStatus()
+  const bonusActive = isReferralBonusActive()
+  const commonFaq = buildCommonFaq(bonusActive)
+  // FAQPage structured data — built from the same arrays as the visible
+  // "Code not working?" and "Common questions" sections.
+  const faqJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [...TROUBLESHOOTING_FAQ, ...commonFaq].map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  }
   return (
     <>
       <NavBar />
@@ -273,16 +433,22 @@ export default function ReferralCodePage() {
               <ArrowLeft size={12} aria-hidden /> Day One Citizen
             </Link>
             <p className="mt-5 font-mono text-xs text-gold">Referral</p>
-            <h1 className="heading-display mt-2 text-3xl sm:text-5xl">
-              Star Citizen Referral Code
-            </h1>
-            <p className="mt-4 max-w-2xl text-base leading-relaxed text-starwhite/85">
+            <h1 className="heading-display mt-2 text-3xl sm:text-5xl">{H1}</h1>
+            {/* Answer block (40–60 words): what the code gives, where it goes,
+                whether a purchase is needed. Keep it in sync with the FAQ. */}
+            <p
+              id="answer"
+              className="mt-4 max-w-2xl text-base leading-relaxed text-starwhite/85"
+            >
               <strong className="text-starwhite">
                 The Star Citizen referral code is STAR-GCQJ-N6NC.
               </strong>{' '}
-              Enter it when you create your free{' '}
-              <Term name="RSI">RSI</Term> account to tie a{' '}
-              <Term name="UEC">50,000 UEC</Term> bonus to that account.
+              It gives a new account a <Term name="UEC">50,000 UEC</Term> bonus.
+              Enter it in the Referral Code box on the{' '}
+              <Term name="RSI">RSI</Term> signup page, or let the gold button fill it
+              in. No purchase is needed to tie the bonus to your
+              free account. To play, you need a{' '}
+              <Term name="Game Package">game package</Term> (from $60 list).
             </p>
 
             <div className="mt-6 flex flex-wrap items-center gap-4">
@@ -296,13 +462,14 @@ export default function ReferralCodePage() {
                 Sign up with the code applied
               </CTAButton>
             </div>
-            <p className="mt-3 max-w-2xl text-sm text-starwhite/85">
-              A free account gets you the 50,000 UEC bonus; to play, you&rsquo;ll
-              need a game package (from $60 list).
-            </p>
             <p className="mt-4 max-w-2xl text-sm font-semibold text-gold">
               Code last verified: {VERIFIED_DISPLAY} on the live RSI signup
-              page. Checked daily; the dated log is below.
+              page. Checked daily since {DAILY_CHECKS_SINCE_DISPLAY}; every check
+              is in the{' '}
+              <a href="#verification-log" className="underline underline-offset-4">
+                dated log
+              </a>
+              .
             </p>
             <p className="mt-3 max-w-2xl text-xs leading-relaxed text-muted">
               The gold button opens the RSI signup page with the code already
@@ -513,13 +680,13 @@ export default function ReferralCodePage() {
               </div>
 
               <p className="text-sm">
-                <Link
-                  href="/referral-code/not-working"
+                <a
+                  href="#not-working"
                   className="font-semibold text-gold underline-offset-4 hover:underline"
                 >
                   Code not working or forgot to add it?
-                </Link>{' '}
-                Start there. The same code is also on{' '}
+                </a>{' '}
+                The fixes are below. The same code is also on{' '}
                 <TrackedExternalLink
                   href="https://starcitizenhelp.com/enlist"
                   trackingLabel="ReferralCode-sch-enlist"
@@ -557,19 +724,45 @@ export default function ReferralCodePage() {
                 </SourceLink>
               </p>
               <p>
-                RSI describes this two ways. The{' '}
-                <SourceLink href={REFERRAL_FAQ}>
-                  Official RSI Referral Program FAQ
-                </SourceLink>{' '}
-                says the bonus is added automatically when you register with a
-                personal code — right away if you enter it at signup, or with a
-                delay if you add it later. The{' '}
-                <SourceLink href={SITE.referralUrl}>
-                  Official RSI enlist page
-                </SourceLink>{' '}
-                itself describes the same UEC as currency you earn after
-                buying a game package.
+                Do you have to buy anything to get it? RSI&rsquo;s own pages
+                word it two ways, so here is what each one says, word for word.
               </p>
+              <aside
+                id="what-rsi-says"
+                aria-label="What RSI says"
+                className="rounded-2xl border border-gold/30 bg-navyLight p-6 text-sm leading-relaxed"
+              >
+                <p className="font-mono text-xs uppercase tracking-[0.2em] text-gold">
+                  What RSI says
+                </p>
+                <blockquote className="mt-4 border-l-2 border-gold/50 pl-4 text-starwhite">
+                  &ldquo;Anyone registering with your personal code will
+                  automatically get 50,000 UEC to help kick start their time in
+                  the &lsquo;verse.&rdquo;
+                </blockquote>
+                <p className="mt-2 text-xs text-muted">
+                  <SourceLink href={REFERRAL_FAQ}>
+                    Official RSI Referral Program FAQ
+                  </SourceLink>
+                  , last edited {REFERRAL_FAQ_EDITED}
+                </p>
+                <blockquote className="mt-5 border-l-2 border-gold/50 pl-4 text-starwhite">
+                  &ldquo;{SIGNUP_PAGE_QUOTE}&rdquo;
+                </blockquote>
+                <p className="mt-2 text-xs text-muted">
+                  <SourceLink href={SITE.referralUrl}>
+                    Official RSI signup page
+                  </SourceLink>
+                  , wording read on {SIGNUP_PAGE_READ}
+                </p>
+                <p className="mt-5 text-starwhite/85">
+                  The same FAQ says the referrer earns a Recruitment Point when a
+                  recruit buys a game package and &ldquo;spends a minimum value
+                  of $40 USD on the Pledge Store.&rdquo; That $40 is the
+                  referrer&rsquo;s reward condition. It is not a condition on
+                  your 50,000 UEC.
+                </p>
+              </aside>
               <p>
                 <strong className="text-starwhite">
                   In plain terms: the bonus is tied to your account the moment
@@ -599,13 +792,13 @@ export default function ReferralCodePage() {
                 gives the same 50,000 UEC bonus; this one is mine (Doc_Flanigan).
               </p>
               <p>
-                On the referrer&rsquo;s side — mine, not yours — a separate
-                &ldquo;Recruitment Point&rdquo; reward only unlocks once the
-                person referred spends at least $40 on a game package. That is
-                a reward for the referrer, not a condition on your 50,000 UEC.{' '}
-                <SourceLink href={REFERRAL_FAQ}>
-                  Official RSI Referral Program FAQ
-                </SourceLink>
+                On my side as the referrer, the Recruitment Point only counts if
+                you spend at least $40 on a game package. Your 50,000 UEC does
+                not depend on it (see{' '}
+                <a href="#what-rsi-says" className="text-gold underline-offset-4 hover:underline">
+                  What RSI says
+                </a>
+                ).
               </p>
               <p>
                 New to all of this? Start with{' '}
@@ -627,12 +820,12 @@ export default function ReferralCodePage() {
             </div>
           </section>
 
-          <section>
+          <section id="bonus-events">
             <h2 className="heading-display text-2xl sm:text-3xl">
               Any bonus event running right now?
             </h2>
             <div className="mt-5 space-y-4 text-base leading-relaxed text-starwhite/85">
-              {isReferralBonusActive() ? (
+              {bonusActive ? (
                 <div className="rounded-2xl border border-gold/40 bg-gold/10 p-6">
                   <p>
                     <strong className="text-gold">
@@ -651,12 +844,12 @@ export default function ReferralCodePage() {
                 </div>
               ) : (
                 <p>
-                  Not at the moment — this page checks daily. During some events,
-                  such as{' '}
-                  <Term name="Free Fly">Free Fly</Term> weeks, RSI adds
+                  No. RSI has not announced a referral bonus event right now, and
+                  none is announced for the coming weeks. During some events, such
+                  as <Term name="Free Fly">Free Fly</Term> weeks, RSI adds
                   limited-time rewards on top of the standard bonus. When one is
-                  live, it appears here. The 50,000 UEC bonus itself is always
-                  available at signup. Event windows are tracked at{' '}
+                  announced, it appears here. The 50,000 UEC bonus itself is
+                  always available at signup. Event windows are tracked at{' '}
                   <a
                     href="https://freeflyevent.com"
                     className="text-gold underline-offset-4 hover:underline"
@@ -666,6 +859,38 @@ export default function ReferralCodePage() {
                   .
                 </p>
               )}
+
+              <h3 className="pt-4 text-lg font-semibold text-starwhite">
+                Referral bonus history
+              </h3>
+              <p>
+                These are the 2026 referral bonuses RSI announced, newest first.
+                Each one gave the referrer and the new player an extra item, on
+                top of the usual 50,000 UEC. The extra items needed a purchase:
+                the new player had to buy a game package or spend at least $40
+                during the event.{' '}
+                <SourceLink href={REFERRAL_FAQ}>
+                  Official RSI Referral Program FAQ
+                </SourceLink>
+              </p>
+              <ul className="space-y-4">
+                {REFERRAL_BONUS_HISTORY.map((b) => (
+                  <li
+                    key={b.event}
+                    className="card-surface rounded-lg border border-white/5 p-5 text-sm leading-relaxed"
+                  >
+                    <strong className="text-starwhite">{b.event}</strong>, ended{' '}
+                    {b.endedLabel}. The referrer got {b.referrerReward}. The new
+                    player got {b.newPlayerReward}.{' '}
+                    <SourceLink href={b.sourceUrl}>Official RSI blog post</SourceLink>
+                  </li>
+                ))}
+              </ul>
+              <p className="text-sm text-muted">
+                I found no referral bonus post for IAE 2956, the November 2026
+                ship show. This list does not guess at future bonuses. A new one
+                is added only after RSI announces it.
+              </p>
             </div>
           </section>
 
@@ -699,170 +924,28 @@ export default function ReferralCodePage() {
                 ))}
               </ul>
               <p className="text-sm text-muted">
-                The code is checked daily on the live RSI signup page.
+                The code has been checked daily on the live RSI signup page since{' '}
+                {DAILY_CHECKS_SINCE_DISPLAY}, and each check adds an entry here.
+                Entries before that date were spot checks.
               </p>
             </div>
           </section>
 
+          <section id="not-working">
+            <h2 className="heading-display text-2xl sm:text-3xl">
+              Code not working? Fixes and the 24-hour window
+            </h2>
+            <p className="mt-5 text-base leading-relaxed text-starwhite/85">
+              If you forgot the code, you can still add it within twenty-four
+              hours of creating your account. These answers cover the usual
+              problems.
+            </p>
+            <FaqList items={TROUBLESHOOTING_FAQ} />
+          </section>
+
           <section>
             <h2 className="heading-display text-2xl sm:text-3xl">Common questions</h2>
-            <div className="mt-6 space-y-6">
-              <div className="card-surface rounded-lg border border-white/5 p-5">
-                <h3 className="mb-2 font-semibold text-starwhite">
-                  What is the Star Citizen referral code?
-                </h3>
-                <p className="text-sm leading-relaxed text-starwhite/70">
-                  It is <strong className="text-starwhite">STAR-GCQJ-N6NC</strong>.
-                  Enter it in the Referral Code field when you make your RSI account
-                  to tie 50,000 UEC to it.
-                </p>
-              </div>
-              <div className="card-surface rounded-lg border border-white/5 p-5">
-                <h3 className="mb-2 font-semibold text-starwhite">
-                  Is a purchase needed for the bonus?
-                </h3>
-                <p className="text-sm leading-relaxed text-starwhite/70">
-                  RSI&rsquo;s two official pages describe it two ways: the
-                  Referral Program FAQ says the bonus is added automatically
-                  when you register with a code, and the signup page frames
-                  the same UEC as currency you earn after buying a game
-                  package. The bonus is tied to your account when you sign up
-                  with the code; you need a game package to actually play and
-                  spend it. This and every referral fact here is tracked in our{' '}
-                  <Link
-                    href="/fact-check"
-                    className="text-gold underline-offset-4 hover:underline"
-                  >
-                    fact-check ledger
-                  </Link>{' '}
-                  with official sources.
-                </p>
-              </div>
-              <div className="card-surface rounded-lg border border-white/5 p-5">
-                <h3 className="mb-2 font-semibold text-starwhite">
-                  Can I add it later?
-                </h3>
-                <p className="text-sm leading-relaxed text-starwhite/70">
-                  Only within about twenty-four hours of creating the account,
-                  in your account settings, and there may be a delay before it
-                  shows up. Not after that window.
-                </p>
-              </div>
-              <div className="card-surface rounded-lg border border-white/5 p-5">
-                <h3 className="mb-2 font-semibold text-starwhite">
-                  Can I change the code once it is applied?
-                </h3>
-                <p className="text-sm leading-relaxed text-starwhite/70">
-                  No — a code cannot be swapped after account creation. If you
-                  signed up without one and have not bought anything, RSI
-                  support can close that account so you can register again
-                  with a code.
-                </p>
-              </div>
-              <div className="card-surface rounded-lg border border-white/5 p-5">
-                <h3 className="mb-2 font-semibold text-starwhite">
-                  Is the code still working?
-                </h3>
-                <p className="text-sm leading-relaxed text-starwhite/70">
-                  Yes — it is checked daily on the live RSI signup page. Code
-                  last verified: {VERIFIED_DISPLAY}, with the &ldquo;successfully
-                  applied&rdquo; confirmation showing. See the verification log
-                  above.
-                </p>
-              </div>
-              <div className="card-surface rounded-lg border border-white/5 p-5">
-                <h3 className="mb-2 font-semibold text-starwhite">
-                  What about promo or coupon codes?
-                </h3>
-                <p className="text-sm leading-relaxed text-starwhite/70">
-                  RSI&rsquo;s program pages describe only the referral bonus.
-                  &ldquo;Discount code&rdquo; listings on coupon sites have no
-                  official RSI source — the referral code is the one that pays.
-                </p>
-              </div>
-              <div className="card-surface rounded-lg border border-white/5 p-5">
-                <h3 className="mb-2 font-semibold text-starwhite">
-                  Does it work during Free Fly?
-                </h3>
-                <p className="text-sm leading-relaxed text-starwhite/70">
-                  Yes. The code applies whenever you create an account, event
-                  or not.{' '}
-                  <Term name="Free Fly">Free Fly</Term> lets anyone play free
-                  for a limited window; the referral bonus is separate and
-                  always available at signup.
-                </p>
-              </div>
-              <div className="card-surface rounded-lg border border-white/5 p-5">
-                <h3 className="mb-2 font-semibold text-starwhite">
-                  Does it apply to Squadron 42?
-                </h3>
-                <p className="text-sm leading-relaxed text-starwhite/70">
-                  The code goes on your RSI account, and the 50,000 UEC is spent
-                  inside Star Citizen.{' '}
-                  <Term name="Squadron 42">Squadron 42</Term> is a separate
-                  single-player game on the same account, so the bonus does not
-                  change the campaign.
-                </p>
-              </div>
-              <div className="card-surface rounded-lg border border-white/5 p-5">
-                <h3 className="mb-2 font-semibold text-starwhite">
-                  What are the referral rewards?
-                </h3>
-                <p className="text-sm leading-relaxed text-starwhite/70">
-                  You get 50,000 UEC on your new account. The player whose code
-                  you used earns a Recruitment Point once you buy a game package
-                  and spend at least $40 on the Pledge Store. Those points unlock
-                  the referrer&rsquo;s rewards automatically. They never reduce
-                  your bonus.{' '}
-                  <SourceLink href={REFERRAL_FAQ}>
-                    Official RSI Referral Program FAQ
-                  </SourceLink>
-                </p>
-              </div>
-              <div className="card-surface rounded-lg border border-white/5 p-5">
-                <h3 className="mb-2 font-semibold text-starwhite">
-                  Is there a referral code generator?
-                </h3>
-                <p className="text-sm leading-relaxed text-starwhite/70">
-                  No. Every referral code is a real player&rsquo;s personal code
-                  from their RSI account. Any valid code gives the same 50,000 UEC
-                  bonus; the only difference is who is credited as the referrer.
-                </p>
-              </div>
-              <div className="card-surface rounded-lg border border-white/5 p-5">
-                <h3 className="mb-2 font-semibold text-starwhite">
-                  How do I find my own referral code?
-                </h3>
-                <p className="text-sm leading-relaxed text-starwhite/70">
-                  Sign in on the RSI website and open the official{' '}
-                  <SourceLink href={REFERRAL_PROGRAM}>Referral Program page</SourceLink>.
-                  It shows your code and your recruitment rewards. You can also
-                  see it by clicking your account icon at the top right of the
-                  RSI website.{' '}
-                  <SourceLink href={REFERRAL_FAQ}>
-                    Official RSI Referral Program FAQ
-                  </SourceLink>
-                </p>
-              </div>
-              <div className="card-surface rounded-lg border border-white/5 p-5">
-                <h3 className="mb-2 font-semibold text-starwhite">
-                  Referral code or redeem code — what is the difference?
-                </h3>
-                <p className="text-sm leading-relaxed text-starwhite/70">
-                  A referral code is entered once, at account signup, and ties
-                  the 50,000 UEC bonus to your account. Redeem codes are for
-                  gifts and event promotions instead, and you enter them once you
-                  have an account. See{' '}
-                  <Link
-                    href="/beyond-the-basics/redeem-codes"
-                    className="text-gold underline-offset-4 hover:underline"
-                  >
-                    redeem codes and gift codes
-                  </Link>
-                  .
-                </p>
-              </div>
-            </div>
+            <FaqList items={commonFaq} />
           </section>
 
           <div className="border-t border-white/10 pt-10">

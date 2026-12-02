@@ -227,12 +227,12 @@ export default function BuyingTheGamePage() {
               </p>
               <p className="text-sm mt-4">
                 When you create your account, use a referral code to get 50,000{' '}
-                <Term name="UEC">UEC</Term> free.{' '}
+                <Term name="UEC">UEC</Term> free. The{' '}
                 <Link
                   href="/referral-code"
                   className="text-gold underline-offset-4 hover:underline"
                 >
-                  Our referral code page
+                  referral code guide
                 </Link>{' '}
                 has the code and step-by-step instructions.
               </p>
