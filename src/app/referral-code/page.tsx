@@ -38,6 +38,11 @@ const REFERRAL_FAQ =
 // The FAQ article's last edit date as RSI's help centre shows it (checked 2026-12-02).
 const REFERRAL_FAQ_EDITED = 'July 27, 2026'
 const REFERRAL_PROGRAM = 'https://robertsspaceindustries.com/en/referral-program'
+// RSI standalone ship listings say "This pledge does not include access to
+// Star Citizen. To play, a GAME PACKAGE is required." (Pulse listing read
+// 2026-12-03 in Chrome).
+const STANDALONE_SHIP_EXAMPLE =
+  'https://robertsspaceindustries.com/en/pledge/Standalone-Ships/Pulse'
 // Wording of the live RSI enlist form, read 2026-12-02 in a real browser session.
 const SIGNUP_PAGE_READ = 'December 2, 2026'
 const SIGNUP_PAGE_QUOTE =
@@ -798,6 +803,28 @@ export default function ReferralCodePage() {
                 You need a game package to actually play Star Citizen and
                 spend it. It stays on your account permanently either way.
               </p>
+              <aside
+                id="ship-is-not-the-game"
+                aria-label="A ship on its own is not the game"
+                className="rounded-2xl border border-ember/40 bg-ember/10 p-6 text-sm leading-relaxed"
+              >
+                <p className="font-semibold text-starwhite">
+                  Buying a ship on its own does not let you play.
+                </p>
+                <p className="mt-2 text-starwhite/85">
+                  A standalone ship from the RSI store does not include the game.
+                  It is an add-on for accounts that already own a game package.
+                  Buy the game package first, then add ships later if you want
+                  them. The{' '}
+                  <Link href="/day-one-citizen/buying-the-game" className={link}>
+                    buying the game guide
+                  </Link>{' '}
+                  walks through it.{' '}
+                  <SourceLink href={STANDALONE_SHIP_EXAMPLE}>
+                    Official RSI store listing
+                  </SourceLink>
+                </p>
+              </aside>
               <p>
                 One note on wording you may see elsewhere: the credits are counted in{' '}
                 <Term name="UEC">UEC</Term>, the persistent in-game currency you keep
@@ -956,6 +983,58 @@ export default function ReferralCodePage() {
                 Entries before that date were spot checks.
               </p>
             </div>
+          </section>
+
+          <section id="already-signed-up">
+            <h2 className="heading-display text-2xl sm:text-3xl">
+              Already signed up? Find your situation
+            </h2>
+            <p className="mt-5 text-base leading-relaxed text-starwhite/85">
+              Whether the code can still go on your account depends on two
+              things: how old the account is, and whether you have bought
+              anything. Pick the line that matches you.{' '}
+              <SourceLink href={REFERRAL_FAQ}>Official RSI Referral Program FAQ</SourceLink>
+            </p>
+            <ul className="mt-5 grid gap-4 sm:grid-cols-2">
+              <li className="card-surface rounded-lg border border-white/5 p-5 text-sm leading-relaxed">
+                <strong className="text-starwhite">No RSI account yet.</strong>{' '}
+                <span className="text-starwhite/85">
+                  You are in the best spot. Use the signup button on this page.
+                  It fills in STAR-GCQJ-N6NC for you, and the bonus is tied to the
+                  account the moment you create it.
+                </span>
+              </li>
+              <li className="card-surface rounded-lg border border-white/5 p-5 text-sm leading-relaxed">
+                <strong className="text-starwhite">
+                  Account made less than twenty-four hours ago.
+                </strong>{' '}
+                <span className="text-starwhite/85">
+                  You can still add it. Sign in on the RSI website and click your
+                  account icon at the top right. Enter the code in the box at the
+                  bottom of the account summary panel.
+                </span>
+              </li>
+              <li className="card-surface rounded-lg border border-white/5 p-5 text-sm leading-relaxed">
+                <strong className="text-starwhite">
+                  Older than twenty-four hours, nothing bought.
+                </strong>{' '}
+                <span className="text-starwhite/85">
+                  The code can no longer be added. RSI support can close an account
+                  with no purchases, though. You can then sign up again with the
+                  code.
+                </span>
+              </li>
+              <li className="card-surface rounded-lg border border-white/5 p-5 text-sm leading-relaxed">
+                <strong className="text-starwhite">
+                  Older than twenty-four hours, already bought something.
+                </strong>{' '}
+                <span className="text-starwhite/85">
+                  The code cannot be added, and RSI support cannot add it for you.
+                  Your account and purchases are not affected. You just will not
+                  get the referral bonus on this account.
+                </span>
+              </li>
+            </ul>
           </section>
 
           <section id="not-working">
