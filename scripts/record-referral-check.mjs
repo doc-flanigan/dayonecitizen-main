@@ -5,6 +5,7 @@
 // the code on the live RSI enlist page.
 //
 //   node scripts/record-referral-check.mjs [YYYY-MM-DD]   (defaults to today, US Central)
+//   node scripts/record-referral-check.mjs --auto         (daily scheduled record)
 //
 // Also: `node scripts/record-referral-check.mjs --age` prints how many days
 // old VERIFIED_ON is (used by the workflow's staleness check).
@@ -54,7 +55,11 @@ if (process.argv[2] === '--age') {
   process.exit(0)
 }
 
-const iso = process.argv[2] || today
+// --auto: the daily scheduled bump (Doc, 2026-12-03). Doc checks the code by
+// hand every morning and afternoon when he reviews new referrals, and says so
+// if it ever stops working; the workflow then records today's date for him.
+const AUTO = process.argv.includes('--auto')
+const iso = process.argv.slice(2).find((a) => a !== '--auto') || today
 const date = parseIso(iso)
 if (!date) {
   console.error(`Not a valid YYYY-MM-DD date: ${iso}`)
@@ -78,9 +83,12 @@ if (!src.includes(MARKER)) {
 const month = MONTHS[date.getUTCMonth()]
 const display = `${month} ${date.getUTCDate()}, ${date.getUTCFullYear()}`
 
+const text = AUTO
+  ? 'STAR-GCQJ-N6NC in use. Doc checks it every morning and afternoon while reviewing new referrals on RSI. (daily record)'
+  : 'STAR-GCQJ-N6NC entered on the live RSI enlist page. RSI accepted it and showed the code as applied. (manual check in a real browser)'
 const entry = `  {
     display: '${display}',
-    text: 'STAR-GCQJ-N6NC entered on the live RSI enlist page. RSI accepted it and showed the code as applied. (manual check in a real browser)',
+    text: '${text}',
   },
 `
 

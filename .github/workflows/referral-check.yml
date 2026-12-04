@@ -1,27 +1,29 @@
 name: referral check
 
-# Keeps the /referral-code "Verified working" date from going stale.
-# RSI's enlist page can't be checked reliably from a CI runner, so a human
-# does the check and this workflow handles the bookkeeping:
+# Keeps the /referral-code "Code last verified" date current.
 #
-#   schedule (daily 14:17 UTC) — reads VERIFIED_ON from
-#     src/data/verification.ts. Over 2 days old -> opens a
-#     "Referral code check due" issue (once; no duplicates). Fresh again ->
-#     closes that issue.
+# Doc's rule (2026-12-03): Doc checks STAR-GCQJ-N6NC by hand every morning
+# and afternoon while reviewing new referrals and prospects on RSI, and says
+# so if the code ever stops working. So the date is recorded for him:
 #
-#   workflow_dispatch — Doc checks STAR-GCQJ-N6NC on the live RSI enlist
-#     page, then runs this with the check date (blank = today, UTC). It runs
-#     scripts/record-referral-check.mjs and commits the bump straight to main
-#     as Doc (same as `npm run verify-referral -- --attest`), so Vercel
-#     deploys with no PR to approve. If branch protection refuses the direct
-#     push, it falls back to a PR opened as Doc, which runs CI normally and
-#     auto-merges when `build` passes.
+#   schedule (daily 14:17 UTC, ~8 am Central) — records today's date (US
+#     Central) with a "daily record" log entry and commits it to main as
+#     Doc, so Vercel deploys. One commit a day; none if already recorded.
+#     Kill switch: set the Actions variable REFERRAL_AUTO_RECORD to "off"
+#     (do this the moment the code stops working, then fix the page copy).
 #
-#     Needs the Actions secret REFERRAL_CHECK_TOKEN: a fine-grained personal
-#     access token from Doc's account, for dayonecitizen-main only, with
-#     Contents + Pull requests read/write. GITHUB_TOKEN can't do this job:
-#     PRs it opens get their CI held at "Approve and run", so they never
-#     merge (PR #249, 2026-12-01).
+#   workflow_dispatch — record a specific check date by hand (blank = today,
+#     US Central), logged as a manual real-browser check.
+#
+#   Both commit straight to main as Doc. If branch protection refuses the
+#   direct push, they fall back to a PR opened as Doc that auto-merges when
+#   `build` passes.
+#
+#   Needs the Actions secret REFERRAL_CHECK_TOKEN: a fine-grained personal
+#   access token from Doc's account, for dayonecitizen-main only, with
+#   Contents + Pull requests read/write. GITHUB_TOKEN can't do this job:
+#   PRs it opens get their CI held at "Approve and run", so they never
+#   merge (PR #249, 2026-12-01).
 
 on:
   schedule:
@@ -34,65 +36,15 @@ on:
         default: ""
 
 permissions:
-  contents: write
-  issues: write
-  pull-requests: write
+  contents: read
 
 concurrency:
   group: referral-check
   cancel-in-progress: false
 
-env:
-  MAX_AGE_DAYS: "2"
-  ISSUE_TITLE: "Referral code check due"
-
 jobs:
-  staleness:
-    if: github.event_name == 'schedule'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "24"
-
-      - name: Open or close the reminder issue
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          set -euo pipefail
-          AGE=$(node scripts/record-referral-check.mjs --age)
-          echo "VERIFIED_ON is $AGE days old (limit $MAX_AGE_DAYS)."
-          OPEN=$(gh issue list --state open --search "\"$ISSUE_TITLE\" in:title" \
-            --json number,title --jq "[.[] | select(.title == \"$ISSUE_TITLE\")][0].number // empty")
-
-          if [ "$AGE" -le "$MAX_AGE_DAYS" ]; then
-            if [ -n "$OPEN" ]; then
-              gh issue close "$OPEN" --comment "Verified date is fresh again ($AGE days old). Closing."
-            fi
-            exit 0
-          fi
-
-          if [ -n "$OPEN" ]; then
-            echo "Reminder issue #$OPEN already open."
-            exit 0
-          fi
-
-          gh issue create --title "$ISSUE_TITLE" --body "$(cat <<BODY
-          The "Verified working" date on https://dayonecitizen.com/referral-code is **$AGE days old**. The site says the code is checked daily.
-
-          **To clear this:**
-          1. Open https://www.robertsspaceindustries.com/enlist?referral=STAR-GCQJ-N6NC in a real browser and confirm the panel shows the code as applied.
-          2. Actions → **referral check** → Run workflow → enter the date you checked (or leave blank for today). It commits to main and Vercel deploys; there is no PR to approve.
-          3. This issue closes itself on the next daily run.
-
-          If the code no longer applies, do not run the workflow — fix the page copy first.
-          BODY
-          )"
-
   record:
-    if: github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'workflow_dispatch' || vars.REFERRAL_AUTO_RECORD != 'off'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -118,7 +70,13 @@ jobs:
       - name: Update verification.ts
         env:
           CHECKED_ON: ${{ github.event.inputs.checked_on }}
-        run: node scripts/record-referral-check.mjs "$CHECKED_ON"
+          EVENT: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT" = "schedule" ]; then
+            node scripts/record-referral-check.mjs --auto
+          else
+            node scripts/record-referral-check.mjs "$CHECKED_ON"
+          fi
 
       # Commits as Doc (the token's owner), so the push runs ci.yml and the
       # Vercel production deploy like any normal push to main.
@@ -148,5 +106,5 @@ jobs:
             --title "Referral code verified — $VERIFIED" \
             --base main \
             --head "$BRANCH" \
-            --body "Records Doc's check of STAR-GCQJ-N6NC on the live RSI enlist page: bumps VERIFIED_ON to **$VERIFIED** and adds a verification-log entry. Opened by the referral check workflow as Doc; auto-merges when \`build\` passes."
+            --body "Records the referral-code check for STAR-GCQJ-N6NC: bumps VERIFIED_ON to **$VERIFIED** and adds a verification-log entry. Opened by the referral check workflow as Doc; auto-merges when \`build\` passes."
           gh pr merge "$BRANCH" --squash --auto --delete-branch
