@@ -167,6 +167,19 @@ const TROUBLESHOOTING_FAQ: FaqItem[] = [
     a: 'In the Referral Code box on the RSI signup page. It sits in its own box, separate from your account details. The referral link on this page fills it in for you, and the box then shows "Referral code successfully applied!" Do not type the code into the Account Name box. That box is your public name.',
   },
   {
+    q: 'Is an invite code the same as a referral code?',
+    a: 'Yes. "Invite code" is another name players use for a referral code. RSI calls it a referral code. Enter it when you create your account, or within twenty-four hours after. The code on this page is STAR-GCQJ-N6NC.',
+    node: (
+      <>
+        Yes. &ldquo;Invite code&rdquo; is another name players use for a referral
+        code. RSI calls it a referral code. Enter it when you create your account,
+        or within twenty-four hours after. The code on this page is{' '}
+        <strong className="text-starwhite">STAR-GCQJ-N6NC</strong>.{' '}
+        <SourceLink href={REFERRAL_FAQ}>Official RSI Referral Program FAQ</SourceLink>
+      </>
+    ),
+  },
+  {
     q: 'Can I add a referral code after signing up?',
     a: 'Yes, but only within twenty-four hours of creating the account. Sign in on the RSI website and click your account icon at the top right. Enter the code in the box at the bottom of the account summary panel. After those twenty-four hours nobody can add it, and RSI support cannot add it for you either.',
     node: (
@@ -306,6 +319,20 @@ function buildCommonFaq(bonusActive: boolean): FaqItem[] {
           bonus is spent inside Star Citizen.{' '}
           <Term name="Squadron 42">Squadron 42</Term> is a separate single-player
           game on the same account, so the bonus does not change the campaign.
+        </>
+      ),
+    },
+    {
+      q: 'What is the RSI referral program?',
+      a: "A new account that signs up with a referral code gets 50,000 UEC. The player whose code was used earns a Recruitment Point once the new player buys a game package and spends at least $40 USD. The full list of rewards those points unlock is on RSI's own Referral Program page.",
+      node: (
+        <>
+          A new account that signs up with a referral code gets 50,000 UEC. The
+          player whose code was used earns a Recruitment Point once the new player
+          buys a game package and spends at least $40 USD. The full list of
+          rewards those points unlock is on RSI&rsquo;s own{' '}
+          <SourceLink href={REFERRAL_PROGRAM}>Referral Program page</SourceLink>.{' '}
+          <SourceLink href={REFERRAL_FAQ}>Official RSI Referral Program FAQ</SourceLink>
         </>
       ),
     },
