@@ -431,6 +431,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     definition:
       "A starter ship from Consolidated Outland. Slightly nimbler than the Aurora, popular with new pilots who want to dogfight early.",
     also: 'Mustang Alpha, Mustang Beta, Mustang Delta, Mustang Gamma',
+    lastVerified: '2026-12-08',
   },
   {
     term: 'Hornet',
@@ -527,6 +528,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     category: 'Ships',
     definition:
       "Aegis destroyer — bigger than the Idris, requires a full org to crew. Sold during anniversary sales as a rare backer pledge.",
+    lastVerified: '2026-12-08',
   },
   {
     term: 'Bengal',
@@ -565,6 +567,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     category: 'Ships',
     definition:
       "Argo Multi-Operator Laser Extractor — three-mining-laser group ship. Higher yield than the Prospector, but needs friends.",
+    lastVerified: '2026-12-08',
   },
   {
     term: 'ROC',
@@ -585,6 +588,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     definition:
       "Tumbril Nova — heavy ground tank with treads, a main gun, and a coaxial. Slow, brutal, used for bunker assaults and ground PvP. Community calls it the 'Tonk.'",
     also: 'Tonk, the Tank',
+    lastVerified: '2026-12-08',
   },
   {
     term: 'Tonk',
@@ -611,6 +615,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     category: 'Ships',
     definition:
       "Kruger Intergalactic snub fighter housed in the Constellation line. Tiny, fast, and only useful when launched from a parent ship.",
+    lastVerified: '2026-12-08',
   },
   {
     term: 'Nox',
@@ -755,6 +760,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     category: 'Ships',
     definition:
       "Consolidated Outland small multi-role ship — can haul a little cargo, do light exploration, and hold its own in a fight. A good step up from the starter ships.",
+    lastVerified: '2026-12-08',
   },
 
   // ─────────────── Ships — Crusader Industries ───────────────
@@ -1297,7 +1303,8 @@ export const GLOSSARY: GlossaryTerm[] = [
     term: 'Hurston',
     category: 'Locations',
     definition:
-      "Stanton I — a polluted industrial planet owned by Hurston Dynamics. Home of Lorville. Toxic atmosphere outside the city dome. Four moons.",
+      "Stanton I — a polluted industrial planet owned by Hurston Dynamics. Home of Lorville. Toxic atmosphere outside the city dome. One moon.",
+    lastVerified: '2026-12-08',
   },
   {
     term: 'Crusader',
@@ -1318,6 +1325,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     category: 'Locations',
     definition:
       "Stanton IV — a frozen tundra planet owned by the microTech corporation. Home of New Babbage. Three moons: Calliope, Clio, Euterpe.",
+    lastVerified: '2026-12-08',
   },
   {
     term: 'Lorville',
@@ -1339,6 +1347,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     category: 'Locations',
     definition:
       "The capital city of microTech — Apple-store-clean, glass and white walls. Home of microTech HQ and the Reach observatory. The most polished landing zone.",
+    lastVerified: '2026-12-08',
   },
   {
     term: 'Orison',
@@ -1385,6 +1394,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     category: 'Locations',
     definition:
       "ArcCorp's icy moon — frozen tundra surface, scattered outposts. Mining sites for gemstone-rich rocks.",
+    lastVerified: '2026-12-08',
   },
   {
     term: 'Wala',
