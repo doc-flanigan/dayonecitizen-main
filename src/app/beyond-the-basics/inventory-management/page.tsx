@@ -244,8 +244,9 @@ export default function InventoryManagementPage() {
               <li>
                 <strong className="text-starwhite">Insurance reclaim warning:</strong>{' '}
                 If you submit an insurance claim on a ship (because it was destroyed),
-                the ship is replaced but everything inside it is gone. Always unload
-                your cargo before claiming.
+                the ship is replaced and the old copy is bricked (left unusable). Cargo
+                left in it can still be retrieved at the <Term name="ASOP">ASOP terminal</Term> before
+                you scrap the ship, but unloading your cargo before claiming is still the safe habit.
               </li>
             </ul>
 

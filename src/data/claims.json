@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-02",
+  "generated": "2026-12-08",
   "claims": [
     {
       "id": "100i-10-year-pledge-50-usd",
@@ -395,7 +395,7 @@
       "sources": [
         "https://support.robertsspaceindustries.com/hc/en-us/articles/40641434791959-Bricked-Items-and-Ships"
       ],
-      "lastVerified": "2026-10-18"
+      "lastVerified": "2026-12-08"
     },
     {
       "id": "clipper-2year-pledge-150-usd",
@@ -2251,7 +2251,7 @@
       "sources": [
         "https://support.robertsspaceindustries.com/hc/en-us/articles/115013195927-Public-Test-Universe-PTU-FAQ"
       ],
-      "lastVerified": "2026-12-01"
+      "lastVerified": "2026-12-08"
     },
     {
       "id": "pyro-lawless-no-uee-law-enforcement",
@@ -3257,6 +3257,15 @@
         "https://www.youtube.com/watch?v=tpVzJiarjvc"
       ],
       "lastVerified": "2026-07-04"
+    },
+    {
+      "id": "standalone-ship-no-game-access",
+      "claim": "A standalone ship pledge does not include access to Star Citizen; a game package is required to play.",
+      "status": "verified",
+      "sources": [
+        "https://robertsspaceindustries.com/en/pledge/Standalone-Ships/Pulse"
+      ],
+      "lastVerified": "2026-12-03"
     },
     {
       "id": "starengine-cryengine-lumberyard-lineage",
