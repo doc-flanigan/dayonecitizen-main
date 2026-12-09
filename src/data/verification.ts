@@ -9,7 +9,7 @@
 // values, and starcitizenhelp / freeflyevent / iheldtheline / bestspacesim
 // read them hourly for their "Code last verified" line. Update only here.
 
-export const VERIFIED_ON = '2026-12-07'
+export const VERIFIED_ON = '2026-12-08'
 
 // Derived from VERIFIED_ON so the verified date is set in exactly one place
 // (the page title's "(Month Year)", the visible line, JSON-LD and the API).
@@ -50,6 +50,10 @@ export type VerificationEntry = {
 
 export const VERIFICATION_LOG: VerificationEntry[] = [
   // __VERIFY_LOG_INSERT__ (newest first — the verify script prepends here)
+  {
+    display: 'December 8, 2026',
+    text: 'STAR-GCQJ-N6NC in use. Doc checks it every morning and afternoon while reviewing new referrals on RSI. (daily record)',
+  },
   {
     display: 'December 7, 2026',
     text: 'STAR-GCQJ-N6NC in use. Doc checks it every morning and afternoon while reviewing new referrals on RSI. (daily record)',
