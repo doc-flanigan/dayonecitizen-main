@@ -527,6 +527,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     category: 'Ships',
     definition:
       "Aegis destroyer — bigger than the Idris, requires a full org to crew. Sold during anniversary sales as a rare backer pledge.",
+    lastVerified: '2026-12-15',
   },
   {
     term: 'Bengal',
@@ -565,6 +566,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     category: 'Ships',
     definition:
       "Argo Multi-Operator Laser Extractor — three-mining-laser group ship. Higher yield than the Prospector, but needs friends.",
+    lastVerified: '2026-12-15',
   },
   {
     term: 'ROC',
@@ -611,6 +613,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     category: 'Ships',
     definition:
       "Kruger Intergalactic snub fighter housed in the Constellation line. Tiny, fast, and only useful when launched from a parent ship.",
+    lastVerified: '2026-12-15',
   },
   {
     term: 'Nox',
@@ -885,6 +888,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     definition:
       "Kruger light interceptor designed to hunt down fleeing targets. More maneuverable than it looks and a relatively affordable option for solo combat pilots who like to give chase.",
     also: 'Wolf',
+    lastVerified: '2026-12-15',
   },
 
   // ─────────────── Ships — Mirai ───────────────
@@ -979,6 +983,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     definition:
       "One of the fastest small ships in the game. Built to intercept and chase down targets; also a popular racing ship because almost nothing can keep up with it.",
     also: 'M50',
+    lastVerified: '2026-12-15',
   },
   {
     term: 'X1',
@@ -1002,6 +1007,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     category: 'Ships',
     definition:
       "RSI interdiction ship — its quantum snare can pull other ships out of quantum travel mid-flight. Used by bounty hunters and pirates to stop targets from escaping before they can be caught.",
+    lastVerified: '2026-12-15',
   },
   {
     term: 'Perseus',
@@ -1028,6 +1034,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     category: 'Ships',
     definition:
       "RSI large passenger and cargo transport designed for moving people and goods between major locations. The space equivalent of a commercial ferry on a regular route.",
+    lastVerified: '2026-12-15',
   },
 
   // ─────────────── Gameplay ───────────────
@@ -1297,7 +1304,8 @@ export const GLOSSARY: GlossaryTerm[] = [
     term: 'Hurston',
     category: 'Locations',
     definition:
-      "Stanton I — a polluted industrial planet owned by Hurston Dynamics. Home of Lorville. Toxic atmosphere outside the city dome. Four moons.",
+      "Stanton I — a polluted industrial planet owned by Hurston Dynamics. Home of Lorville. Toxic atmosphere outside the city dome. One known moon: Aberdeen.",
+    lastVerified: '2026-12-15',
   },
   {
     term: 'Crusader',
@@ -1318,6 +1326,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     category: 'Locations',
     definition:
       "Stanton IV — a frozen tundra planet owned by the microTech corporation. Home of New Babbage. Three moons: Calliope, Clio, Euterpe.",
+    lastVerified: '2026-12-15',
   },
   {
     term: 'Lorville',
@@ -1385,6 +1394,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     category: 'Locations',
     definition:
       "ArcCorp's icy moon — frozen tundra surface, scattered outposts. Mining sites for gemstone-rich rocks.",
+    lastVerified: '2026-12-15',
   },
   {
     term: 'Wala',
