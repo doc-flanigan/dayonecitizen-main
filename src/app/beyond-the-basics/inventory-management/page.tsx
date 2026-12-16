@@ -12,7 +12,7 @@ import RelatedGuides from '@/components/RelatedGuides'
 import { SITE, PERSON_ID, ORG_ID } from '@/lib/site'
 
 export const metadata: Metadata = {
-  title: 'Star Citizen Inventory Guide (2026)',
+  title: 'How to Open & Manage Your Inventory in Star Citizen (2026)',
   description:
     'How to open Star Citizen inventory (press I), transfer items between personal and ship storage, and move gear between stations. Storage persistence explained.',
   alternates: { canonical: '/beyond-the-basics/inventory-management' },
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     type: 'article',
     siteName: SITE.name,
     images: ['/images/brand/og-image.png'],
-    title: 'Star Citizen Inventory Guide — Ship & Personal Storage (2026)',
+    title: 'How to Open & Manage Your Inventory in Star Citizen (2026)',
     description:
       'How to open Star Citizen inventory (press I), transfer items between personal and ship storage, and move gear between stations. Storage persistence explained.',
     url: '/beyond-the-basics/inventory-management',
@@ -141,6 +141,8 @@ export default function InventoryManagementPage() {
                 alt="The full inventory screen with the personal inventory panel on one side and an external storage panel on the other."
                 width={1200}
                 height={672}
+                priority
+                sizes="(min-width: 768px) 768px, 100vw"
                 className="h-auto w-full"
               />
               <figcaption className="bg-navyLight px-4 py-3 text-xs text-muted">

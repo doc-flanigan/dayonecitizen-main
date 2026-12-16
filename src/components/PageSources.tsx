@@ -61,7 +61,10 @@ export default function PageSources({ route }: { route: string }) {
             {claims.map((c) => (
               <li key={c.id} className="card-surface p-5">
                 <p className="text-sm text-starwhite/90">{c.claim}</p>
-                <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1">
+                {/* Links are padded to a 24px-tall tap target (WCAG 2.5.8); the
+                    tighter mt/gap keep the visual spacing unchanged on desktop. */}
+                <div className="mt-2 flex flex-wrap gap-x-4">
+
                   {c.sources.map((raw) => {
                     const url = raw.replace(/^"(.*)"$/, '$1')
                     return /^https?:\/\//.test(url) ? (
@@ -70,12 +73,12 @@ export default function PageSources({ route }: { route: string }) {
                         href={url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="font-mono text-xs text-gold underline-offset-4 hover:underline"
+                        className="inline-flex min-h-6 items-center py-1 font-mono text-xs text-gold underline-offset-4 hover:underline"
                       >
                         {sourceLabel(url)} ↗
                       </a>
                     ) : (
-                      <span key={raw} className="font-mono text-xs text-gold">
+                      <span key={raw} className="inline-flex min-h-6 items-center py-1 font-mono text-xs text-gold">
                         {url}
                       </span>
                     )

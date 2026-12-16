@@ -502,10 +502,9 @@
       "claim": "The Crusader Intrepid is a single-seat starship designed by Crusader Industries for short-range hauling and courier work.",
       "status": "verified",
       "sources": [
-        "https://robertsspaceindustries.com/pledge/Packages/Hauler-Starter-Pack",
-        "https://robertsspaceindustries.com/pledge/Standalone-Ships/Intrepid-10-Year"
+        "https://robertsspaceindustries.com/en/pledge/Standalone-Ships/Intrepid"
       ],
-      "lastVerified": "2026-11-22"
+      "lastVerified": "2026-12-16"
     },
     {
       "id": "current-alpha-version-4-10-0",
@@ -1391,11 +1390,9 @@
     {
       "id": "intrepid-10-year-pledge-65-usd",
       "claim": "The Intrepid 10-Year standalone pledge costs 65 USD.",
-      "status": "verified",
-      "sources": [
-        "https://robertsspaceindustries.com/pledge/Standalone-Ships/Intrepid-10-Year"
-      ],
-      "lastVerified": "2026-11-22"
+      "status": "unverifiable",
+      "sources": [],
+      "lastVerified": "2026-12-16"
     },
     {
       "id": "invictus-2026-replaced-by-defensecon-2956",

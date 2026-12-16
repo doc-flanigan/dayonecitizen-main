@@ -13,13 +13,13 @@ import { SITE, PERSON_ID, ORG_ID } from '@/lib/site'
 import { OFFICIAL_SOURCES, COMMUNITY_SOURCES } from '@/data/report-a-bug-sources'
 
 export const metadata: Metadata = {
-  title: 'Report a Star Citizen Bug — Issue Council',
+  title: 'Star Citizen Issue Council: How to Report a Bug (2026)',
   description:
     'Plain-English guide to the Star Citizen Issue Council: gather evidence, search existing reports, and file a bug developers can act on.',
   alternates: { canonical: '/report-a-bug' },
   openGraph: {
     images: ['/images/brand/og-image.png'],
-    title: 'How to Report a Star Citizen Bug — The Issue Council Guide',
+    title: 'Star Citizen Issue Council: How to Report a Bug (2026)',
     description:
       'What the Issue Council is, who can use it, and how to file a Star Citizen bug report developers can actually reproduce and fix. Step by step, in plain English.',
     url: '/report-a-bug',
@@ -179,6 +179,26 @@ export default function ReportABugPage() {
         </header>
 
         <div className="container-narrow space-y-16 py-16">
+          {/* Direct answer: what the Issue Council is */}
+          <p className="rounded-2xl border border-gold/20 bg-gold/5 p-6 text-base leading-relaxed text-starwhite/85">
+            <strong className="text-starwhite">What is the Issue Council?</strong>{' '}
+            It is the official Star Citizen bug tracker, run by Roberts Space
+            Industries at{' '}
+            <a
+              href={OFFICIAL_SOURCES.issueCouncil.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-gold underline decoration-dotted [overflow-wrap:anywhere] hover:text-goldDark"
+            >
+              issue-council.robertsspaceindustries.com
+            </a>
+            . Players file bug reports and confirm each other&rsquo;s, and valid
+            reports go into the developers&rsquo; internal tracker. Only backers,
+            meaning accounts that have bought a game package, can sign in and
+            contribute with their <Term name="RSI">RSI</Term> account.{' '}
+            <SourceLink {...OFFICIAL_SOURCES.usingIssueCouncil} />
+          </p>
+
           {/* Why this matters */}
           <section>
             <h2 className="heading-display text-2xl sm:text-3xl">

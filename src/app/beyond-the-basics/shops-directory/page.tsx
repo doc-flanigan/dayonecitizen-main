@@ -12,7 +12,7 @@ import PageSources from '@/components/PageSources'
 import { SITE } from '@/lib/site'
 
 export const metadata: Metadata = {
-  title: 'Star Citizen Shops — New Babbage & Area18',
+  title: 'Where to Buy Armor & Ships in Star Citizen (2026 Shop List)',
   description:
     'Where to buy armor, weapons, and ship parts in Star Citizen: New Babbage, Area18 (Cubby Blast), Lorville. Full shop list with what each vendor carries.',
   alternates: { canonical: '/beyond-the-basics/shops-directory' },
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     type: 'article',
     siteName: SITE.name,
     images: ['/images/brand/og-image.png'],
-    title: 'Star Citizen Shop Guide — New Babbage, Area18, Lorville (2026)',
+    title: 'Where to Buy Armor & Ships in Star Citizen (2026 Shop List)',
     description:
       'Where to buy armor, weapons, and ship parts in Star Citizen. Full shop list for every major city and space station in Stanton.',
     url: '/beyond-the-basics/shops-directory',
@@ -112,7 +112,8 @@ export default function ShopsDirectoryPage() {
               Security Depot in Lorville sells the best armor. Shubin Interstellar
               in New Babbage covers mining gear. Buy ships with earned{' '}
               <Term name="aUEC">aUEC</Term> at New Deal in Lorville or Astro
-              Armada in Area18.
+              Armada in Area18. In New Babbage, buy armor at Tammany &amp; Sons and
+              ships at the microTech Showroom, both in The Commons.
             </p>
 
             <p className="text-starwhite/80 mb-8 leading-relaxed">
