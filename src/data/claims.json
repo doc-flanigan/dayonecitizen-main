@@ -502,10 +502,9 @@
       "claim": "The Crusader Intrepid is a single-seat starship designed by Crusader Industries for short-range hauling and courier work.",
       "status": "verified",
       "sources": [
-        "https://robertsspaceindustries.com/pledge/Packages/Hauler-Starter-Pack",
-        "https://robertsspaceindustries.com/pledge/Standalone-Ships/Intrepid-10-Year"
+        "https://robertsspaceindustries.com/en/pledge/Standalone-Ships/Intrepid"
       ],
-      "lastVerified": "2026-11-22"
+      "lastVerified": "2026-12-16"
     },
     {
       "id": "current-alpha-version-4-10-0",

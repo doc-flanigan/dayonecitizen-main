@@ -125,6 +125,16 @@ export default function AddingFriendsPage() {
           <div className="container-wide px-4 max-w-3xl">
 
             <p className="text-starwhite/80 mb-6 leading-relaxed">
+              <strong className="text-starwhite">The short answer:</strong> type your
+              friend&apos;s RSI handle into <strong className="text-starwhite">+ Add Friend</strong>{' '}
+              on the main menu&apos;s Friends panel, or search it on{' '}
+              <Term name="Spectrum">Spectrum</Term> and click Add
+              Friend. Already in the game? Press <strong className="text-starwhite">F11</strong>{' '}
+              (or F1 for your <Term name="mobiGlas">mobiGlas</Term>), open Global Chat&apos;s
+              Members tab, click their name and choose Send Friend Request.
+            </p>
+
+            <p className="text-starwhite/80 mb-6 leading-relaxed">
               Star Citizen uses your <strong className="text-starwhite">RSI handle</strong> — the
               username you chose when you created your account — as your in-game identity. To
               add someone, you need their handle or you need to be standing next to them
