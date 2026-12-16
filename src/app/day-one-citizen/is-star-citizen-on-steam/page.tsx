@@ -53,7 +53,7 @@ const faqJsonLd = {
       name: 'Is Squadron 42 on Steam?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Yes, in a limited way. Squadron 42, the separate single-player game, has an official Steam page that went live on October 10, 2026. You can wishlist it but not buy it yet. The page lists a planned release of Q2 2027, for Windows only. This does not change anything for Star Citizen.',
+        text: 'Yes, in a limited way. Squadron 42, the separate single-player game, has an official Steam page that went live on October 10, 2026. You can wishlist it but not buy it yet. The page lists a release date of June 30, 2027, for Windows only. This does not change anything for Star Citizen.',
       },
     },
     {
@@ -244,8 +244,8 @@ export default function IsStarCitizenOnSteamPage() {
               </p>
               <p>
                 That page went live on October 10, 2026. You cannot buy the game
-                there yet. The page lists a planned release of Q2 2027, for Windows
-                only.
+                there yet. The page lists a release date of June 30, 2027, for
+                Windows only.
               </p>
               <p>
                 Our sister site has the full details, including the account-linking
@@ -359,7 +359,7 @@ export default function IsStarCitizenOnSteamPage() {
                   Yes, in a limited way. Squadron 42, the separate single-player
                   game, has an official Steam page that went live on October 10,
                   2026. You can wishlist it but not buy it yet. The page lists a
-                  planned release of Q2 2027, for Windows only. This does not
+                  release date of June 30, 2027, for Windows only. This does not
                   change anything for Star Citizen.
                 </p>
               </div>

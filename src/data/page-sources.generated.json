@@ -51,6 +51,14 @@
     ],
     "/beyond-the-basics/inventory-management": [
       {
+        "id": "claimed-ship-old-copy-bricked-cargo-retrievable",
+        "claim": "When an insurance claim is filed on a ship, the old copy (and its components) is bricked once the replacement is created; before scrapping a bricked ship at an ASOP terminal the player can go aboard and retrieve any remaining cargo.",
+        "status": "verified",
+        "sources": [
+          "https://support.robertsspaceindustries.com/hc/en-us/articles/40641434791959-Bricked-Items-and-Ships"
+        ]
+      },
+      {
         "id": "event-foundation-festival-2026",
         "claim": "The Foundation Festival 2026 Free Fly ran July 29 – August 10, 2026, with five ships free to fly (RSI Aurora Mk II, Drake Cutter, Drake Golem, Crusader Intrepid, RSI Salvation) and no purchase required. The companion referral bonus (Comm-Link 21225) runs until August 12, 2026, 20:00 UTC: the recruiter earns an Argo ATLS (LTI, non-meltable, non-giftable, one per player) and the recruited player earns a 'Ready for Anything' Career Kit — both granted only when the new player uses a referral code AND pledges for a starter pack or ship; the standard 50,000 UEC signup bonus still requires no purchase. Twitch Drops run July 29 – August 12.",
         "status": "verified",
@@ -204,12 +212,20 @@
       },
       {
         "id": "sq42-steam-page-wishlist",
-        "claim": "Squadron 42 has an official Steam store page (app 4045720, published by Roberts Space Industries, developed by Cloud Imperium Games) that went live on October 10, 2026; it can be wishlisted but not bought, lists a planned release of Q2 2027, Windows only, and notes support for linking a Roberts Space Industries account to a Steam account.",
+        "claim": "Squadron 42 has an official Steam store page (app 4045720, published by Roberts Space Industries, developed by Cloud Imperium Games) that went live on October 10, 2026; it can be wishlisted but not bought, lists a planned release date of June 30, 2027 (it showed Q2 2027 until December 16, 2026), Windows only, and notes support for linking a Roberts Space Industries account to a Steam account.",
         "status": "verified",
         "sources": [
           "https://robertsspaceindustries.com/en/comm-link/transmission/21374-This-Week-In-Star-Citizen",
           "https://store.steampowered.com/app/4045720/",
           "https://store.steampowered.com/api/appdetails?appids=4045720&cc=us&l=en"
+        ]
+      },
+      {
+        "id": "standalone-ship-no-game-access",
+        "claim": "A standalone ship pledge does not include access to Star Citizen; a game package is required to play.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/en/pledge/Standalone-Ships/Pulse"
         ]
       },
       {
@@ -497,7 +513,7 @@
       },
       {
         "id": "sq42-steam-page-wishlist",
-        "claim": "Squadron 42 has an official Steam store page (app 4045720, published by Roberts Space Industries, developed by Cloud Imperium Games) that went live on October 10, 2026; it can be wishlisted but not bought, lists a planned release of Q2 2027, Windows only, and notes support for linking a Roberts Space Industries account to a Steam account.",
+        "claim": "Squadron 42 has an official Steam store page (app 4045720, published by Roberts Space Industries, developed by Cloud Imperium Games) that went live on October 10, 2026; it can be wishlisted but not bought, lists a planned release date of June 30, 2027 (it showed Q2 2027 until December 16, 2026), Windows only, and notes support for linking a Roberts Space Industries account to a Steam account.",
         "status": "verified",
         "sources": [
           "https://robertsspaceindustries.com/en/comm-link/transmission/21374-This-Week-In-Star-Citizen",
@@ -802,6 +818,14 @@
         ]
       },
       {
+        "id": "standalone-ship-no-game-access",
+        "claim": "A standalone ship pledge does not include access to Star Citizen; a game package is required to play.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/en/pledge/Standalone-Ships/Pulse"
+        ]
+      },
+      {
         "id": "starter-package-only-requirement-2014",
         "claim": "In its 2014 Anniversary Sale post, CIG said purchasing additional ships is not necessary, and that nothing beyond a starter package will ever be necessary for a backer to get the full Star Citizen experience.",
         "status": "verified",
@@ -1071,7 +1095,7 @@
       },
       {
         "id": "sq42-steam-page-wishlist",
-        "claim": "Squadron 42 has an official Steam store page (app 4045720, published by Roberts Space Industries, developed by Cloud Imperium Games) that went live on October 10, 2026; it can be wishlisted but not bought, lists a planned release of Q2 2027, Windows only, and notes support for linking a Roberts Space Industries account to a Steam account.",
+        "claim": "Squadron 42 has an official Steam store page (app 4045720, published by Roberts Space Industries, developed by Cloud Imperium Games) that went live on October 10, 2026; it can be wishlisted but not bought, lists a planned release date of June 30, 2027 (it showed Q2 2027 until December 16, 2026), Windows only, and notes support for linking a Roberts Space Industries account to a Steam account.",
         "status": "verified",
         "sources": [
           "https://robertsspaceindustries.com/en/comm-link/transmission/21374-This-Week-In-Star-Citizen",
@@ -1808,6 +1832,31 @@
         "status": "verified",
         "sources": [
           "https://robertsspaceindustries.com/pledge/Standalone-Ships/Hurricane-10-Year"
+        ]
+      },
+      {
+        "id": "hyun-chiing-paint-11-usd",
+        "claim": "The Ch.iing paint for the Gatac Hyūn is sold as a standalone pledge in the RSI store for 11 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Paint/Hy-n-Chiing-Paint",
+          "https://robertsspaceindustries.com/pledge/Paint/Hy-n-Chui-Paint"
+        ]
+      },
+      {
+        "id": "hyun-suii-paint-11-usd",
+        "claim": "The Suii paint for the Gatac Hyūn is sold as a standalone pledge in the RSI store for 11 USD.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Paint/Hy-n-Suii-Paint"
+        ]
+      },
+      {
+        "id": "hyun-warbond-200-usd",
+        "claim": "The Gatac Hyūn standalone ship pledge (Hy-N Warbond) costs 200 USD in the RSI store.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/pledge/Standalone-Ships/Hy-n-Warbond"
         ]
       },
       {
@@ -3066,6 +3115,14 @@
         "status": "verified",
         "sources": [
           "https://robertsspaceindustries.com/en/enlist"
+        ]
+      },
+      {
+        "id": "standalone-ship-no-game-access",
+        "claim": "A standalone ship pledge does not include access to Star Citizen; a game package is required to play.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/en/pledge/Standalone-Ships/Pulse"
         ]
       }
     ]

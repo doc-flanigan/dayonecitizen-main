@@ -52,7 +52,7 @@ const faqJsonLd = {
       name: 'Ist Squadron 42 auf Steam?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Ja, aber nur eingeschränkt. Squadron 42, das separate Einzelspieler-Spiel, hat eine offizielle Steam-Seite, die seit dem 10. Oktober 2026 online ist. Du kannst es auf die Wunschliste setzen, aber noch nicht kaufen. Geplant ist die Veröffentlichung im zweiten Quartal 2027, nur für Windows. An Star Citizen ändert das nichts.',
+        text: 'Ja, aber nur eingeschränkt. Squadron 42, das separate Einzelspieler-Spiel, hat eine offizielle Steam-Seite, die seit dem 10. Oktober 2026 online ist. Du kannst es auf die Wunschliste setzen, aber noch nicht kaufen. Als Erscheinungstermin nennt die Seite den 30. Juni 2027, nur für Windows. An Star Citizen ändert das nichts.',
       },
     },
     {
@@ -214,8 +214,8 @@ export default function StarCitizenAufSteamPage() {
               </p>
               <p>
                 Die Seite ist seit dem 10. Oktober 2026 online. Kaufen kannst du
-                das Spiel dort noch nicht. Geplant ist die Veröffentlichung im
-                zweiten Quartal 2027, nur für Windows.
+                das Spiel dort noch nicht. Als Erscheinungstermin nennt die Seite
+                den 30. Juni 2027, nur für Windows.
               </p>
               <p>
                 Alle Details findest du auf der englischen Seite{' '}
@@ -339,8 +339,8 @@ export default function StarCitizenAufSteamPage() {
                   Ja, aber nur eingeschränkt. Squadron 42, das separate
                   Einzelspieler-Spiel, hat eine offizielle Steam-Seite, die seit
                   dem 10. Oktober 2026 online ist. Du kannst es auf die
-                  Wunschliste setzen, aber noch nicht kaufen. Geplant ist die
-                  Veröffentlichung im zweiten Quartal 2027, nur für Windows. An
+                  Wunschliste setzen, aber noch nicht kaufen. Als
+                  Erscheinungstermin nennt die Seite den 30. Juni 2027, nur für Windows. An
                   Star Citizen ändert das nichts.
                 </p>
               </div>

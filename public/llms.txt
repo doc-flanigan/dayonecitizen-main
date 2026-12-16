@@ -8,7 +8,7 @@
 - [Day One Citizen Guide](https://dayonecitizen.com/day-one-citizen): The core twelve-part walkthrough, from "is it worth buying?" to your first quantum jump.
 - [Is Star Citizen Worth Buying?](https://dayonecitizen.com/day-one-citizen/worth-buying): An honest look at whether the game is right for you before you spend anything.
 - [Is Star Citizen on Steam?](https://dayonecitizen.com/day-one-citizen/is-star-citizen-on-steam): Star Citizen is not on Steam — it is sold only at robertsspaceindustries.com for Windows PC; consoles, Game Pass, and Steam Deck answered honestly.
-- [Is Squadron 42 on Steam?](https://iheldtheline.com/steam): Squadron 42, the separate single-player game, has an official Steam page (wishlist only, live October 10, 2026, planned release Q2 2027, Windows only).
+- [Is Squadron 42 on Steam?](https://iheldtheline.com/steam): Squadron 42, the separate single-player game, has an official Steam page (wishlist only, live October 10, 2026, release date June 30, 2027, Windows only).
 - [Do You Have to Buy Ships With Real Money?](https://dayonecitizen.com/day-one-citizen/ships-real-money): No — one package, the First Flight Pack ($60 list, often $45 on sale), is the only required purchase; every other ship can be earned in-game with aUEC.
 - [Your First Ship](https://dayonecitizen.com/day-one-citizen/first-ship): The Aurora Mk II from the First Flight Pack is your starter ship; three 30-day loaners let you try mining, salvage and cargo, and the Mustang Alpha is a separate ship to buy later.
 - [When Is the Next Wipe?](https://dayonecitizen.com/day-one-citizen/next-wipe): No wipe is currently announced — what survives (everything bought with real money, account UEC) and what resets (aUEC, in-game items).

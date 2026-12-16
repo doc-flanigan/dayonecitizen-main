@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-02",
+  "generated": "2026-12-16",
   "claims": [
     {
       "id": "100i-10-year-pledge-50-usd",
@@ -395,7 +395,7 @@
       "sources": [
         "https://support.robertsspaceindustries.com/hc/en-us/articles/40641434791959-Bricked-Items-and-Ships"
       ],
-      "lastVerified": "2026-10-18"
+      "lastVerified": "2026-12-08"
     },
     {
       "id": "clipper-2year-pledge-150-usd",
@@ -1293,6 +1293,34 @@
         "https://robertsspaceindustries.com/pledge/Standalone-Ships/Hurricane-10-Year"
       ],
       "lastVerified": "2026-11-21"
+    },
+    {
+      "id": "hyun-chiing-paint-11-usd",
+      "claim": "The Ch.iing paint for the Gatac Hyūn is sold as a standalone pledge in the RSI store for 11 USD.",
+      "status": "verified",
+      "sources": [
+        "https://robertsspaceindustries.com/pledge/Paint/Hy-n-Chiing-Paint",
+        "https://robertsspaceindustries.com/pledge/Paint/Hy-n-Chui-Paint"
+      ],
+      "lastVerified": "2026-12-13"
+    },
+    {
+      "id": "hyun-suii-paint-11-usd",
+      "claim": "The Suii paint for the Gatac Hyūn is sold as a standalone pledge in the RSI store for 11 USD.",
+      "status": "verified",
+      "sources": [
+        "https://robertsspaceindustries.com/pledge/Paint/Hy-n-Suii-Paint"
+      ],
+      "lastVerified": "2026-12-13"
+    },
+    {
+      "id": "hyun-warbond-200-usd",
+      "claim": "The Gatac Hyūn standalone ship pledge (Hy-N Warbond) costs 200 USD in the RSI store.",
+      "status": "verified",
+      "sources": [
+        "https://robertsspaceindustries.com/pledge/Standalone-Ships/Hy-n-Warbond"
+      ],
+      "lastVerified": "2026-12-16"
     },
     {
       "id": "iae-save-the-date-timing",
@@ -2251,7 +2279,7 @@
       "sources": [
         "https://support.robertsspaceindustries.com/hc/en-us/articles/115013195927-Public-Test-Universe-PTU-FAQ"
       ],
-      "lastVerified": "2026-12-01"
+      "lastVerified": "2026-12-08"
     },
     {
       "id": "pyro-lawless-no-uee-law-enforcement",
@@ -3201,13 +3229,26 @@
       "lastVerified": "2026-10-20"
     },
     {
+      "id": "sq42-release-date-2027-06-30",
+      "claim": "On December 16, 2026 CIG announced June 30, 2027 as Squadron 42's release date, with an Official Release Date Trailer on the official Squadron 42 YouTube channel and the relaunched squadron42.com, which reads \\\"Squadron 42 available on June 30 2027\\\"; the Steam page lists the same date, Windows only.",
+      "status": "verified",
+      "sources": [
+        "https://squadron42.com/en/",
+        "https://www.youtube.com/watch?v=D2PJzlonUYw",
+        "https://store.steampowered.com/app/4045720/Squadron_42/",
+        "https://store.steampowered.com/api/appdetails?appids=4045720&cc=us&l=en",
+        "https://robertsspaceindustries.com/en/comm-link/transmission/21488-This-Week-In-Star-Citizen"
+      ],
+      "lastVerified": "2026-12-16"
+    },
+    {
       "id": "sq42-release-date-announcement-after-playtest",
       "claim": "In the August 27, 2026 Letter from the Chairman, CIG said it would make further announcements about Squadron 42's release plans during the October 9–10 backer playtest and announce a specific release date shortly afterwards.",
       "status": "verified",
       "sources": [
         "https://robertsspaceindustries.com/en/comm-link/transmission/21301-Letter-From-The-Chairman"
       ],
-      "lastVerified": "2026-10-09"
+      "lastVerified": "2026-12-16"
     },
     {
       "id": "sq42-release-q2-2027",
@@ -3217,7 +3258,7 @@
         "https://robertsspaceindustries.com/en/comm-link/transmission/21301-Letter-From-The-Chairman",
         "https://support.robertsspaceindustries.com/hc/en-us/articles/360042914633-Where-can-I-download-Squadron-42"
       ],
-      "lastVerified": "2026-12-01"
+      "lastVerified": "2026-12-16"
     },
     {
       "id": "sq42-separate-title-no-live-sp-mode",
@@ -3230,24 +3271,24 @@
     },
     {
       "id": "sq42-steam-minimum-requirements",
-      "claim": "Squadron 42's Steam page lists minimum requirements of Windows 11, a quad-core CPU (Intel i7 Sandy Bridge or later / AMD Bulldozer or later), 16 GB RAM, a DirectX 11.1-compatible graphics card with 8 GB VRAM, DirectX 12, and 150 GB of storage; recommended specs are not yet listed.",
+      "claim": "Squadron 42's Steam page lists minimum requirements of Windows 11, a 64-bit 6-core CPU with AVX2 and FMA3 (Intel Core i5-10400 / AMD Ryzen 5 3600), 16 GB RAM, a Vulkan 1.3 graphics card with 8 GB VRAM (Nvidia GeForce 2060 Super / AMD Radeon RX 6600 / Intel Arc A770), DirectX 12, a broadband internet connection, and 200 GB of storage on an SSD; recommended specs are not yet listed.",
       "status": "verified",
       "sources": [
         "https://store.steampowered.com/app/4045720/",
         "https://store.steampowered.com/api/appdetails?appids=4045720&cc=us&l=en"
       ],
-      "lastVerified": "2026-10-11"
+      "lastVerified": "2026-12-16"
     },
     {
       "id": "sq42-steam-page-wishlist",
-      "claim": "Squadron 42 has an official Steam store page (app 4045720, published by Roberts Space Industries, developed by Cloud Imperium Games) that went live on October 10, 2026; it can be wishlisted but not bought, lists a planned release of Q2 2027, Windows only, and notes support for linking a Roberts Space Industries account to a Steam account.",
+      "claim": "Squadron 42 has an official Steam store page (app 4045720, published by Roberts Space Industries, developed by Cloud Imperium Games) that went live on October 10, 2026; it can be wishlisted but not bought, lists a planned release date of June 30, 2027 (it showed Q2 2027 until December 16, 2026), Windows only, and notes support for linking a Roberts Space Industries account to a Steam account.",
       "status": "verified",
       "sources": [
         "https://robertsspaceindustries.com/en/comm-link/transmission/21374-This-Week-In-Star-Citizen",
         "https://store.steampowered.com/app/4045720/",
         "https://store.steampowered.com/api/appdetails?appids=4045720&cc=us&l=en"
       ],
-      "lastVerified": "2026-10-13"
+      "lastVerified": "2026-12-16"
     },
     {
       "id": "sq42-vertical-slice-dec-2017",
@@ -3257,6 +3298,15 @@
         "https://www.youtube.com/watch?v=tpVzJiarjvc"
       ],
       "lastVerified": "2026-07-04"
+    },
+    {
+      "id": "standalone-ship-no-game-access",
+      "claim": "A standalone ship pledge does not include access to Star Citizen; a game package is required to play.",
+      "status": "verified",
+      "sources": [
+        "https://robertsspaceindustries.com/en/pledge/Standalone-Ships/Pulse"
+      ],
+      "lastVerified": "2026-12-03"
     },
     {
       "id": "starengine-cryengine-lumberyard-lineage",
