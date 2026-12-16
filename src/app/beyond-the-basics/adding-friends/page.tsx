@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   // Absolute: long enough (or already branded) that the " | Day One Citizen" suffix would push it past 60 characters.
   title: { absolute: 'How to Add Friends in Star Citizen (2026 Guide)' },
   description:
-    'Press F1 to open mobiGlas, tap Contacts, search by RSI handle, and send a request. Step-by-step guide including party invites and crew tips.',
+    'Click + Add Friend on the main menu, search a handle on Spectrum, or in-game press F11 → Global Chat → Members. Four ways to add friends in Star Citizen.',
   alternates: { canonical: '/beyond-the-basics/adding-friends' },
   openGraph: {
     type: 'article',
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     images: ['/images/brand/og-image.png'],
     title: 'How to Add Friends in Star Citizen (2026 Guide)',
     description:
-      'Press F1 to open mobiGlas, tap Contacts, search by RSI handle, and send a request. Step-by-step guide including party invites and crew tips.',
+      'Click + Add Friend on the main menu, search a handle on Spectrum, or in-game press F11 → Global Chat → Members. Four ways to add friends in Star Citizen.',
     url: '/beyond-the-basics/adding-friends',
   },
 }
@@ -35,7 +35,7 @@ const articleJsonLd = {
   '@type': 'Article',
   headline: 'How to Add Friends in Star Citizen (2026 Guide)',
   description:
-    'Press F1 to open mobiGlas, tap Contacts, search by RSI handle, and send a request. Step-by-step guide including party invites and crew tips.',
+    'Click + Add Friend on the main menu, search a handle on Spectrum, or in-game press F11 → Global Chat → Members. Four ways to add friends in Star Citizen.',
   author: { '@type': 'Person', '@id': PERSON_ID, name: SITE.author, url: `${SITE.url}/about` },
   publisher: { '@type': 'Organization', '@id': ORG_ID, name: SITE.name, url: SITE.url },
   mainEntityOfPage: `${SITE.url}/beyond-the-basics/adding-friends`,

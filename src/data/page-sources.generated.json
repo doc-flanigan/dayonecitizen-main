@@ -1907,14 +1907,6 @@
         ]
       },
       {
-        "id": "intrepid-10-year-pledge-65-usd",
-        "claim": "The Intrepid 10-Year standalone pledge costs 65 USD.",
-        "status": "verified",
-        "sources": [
-          "https://robertsspaceindustries.com/pledge/Standalone-Ships/Intrepid-10-Year"
-        ]
-      },
-      {
         "id": "invictus-2026-replaced-by-defensecon-2956",
         "claim": "Invictus Launch Week did not run as a standalone UEE capital-ship event in May 2026; in-lore the UEEN fleet was pulled back to Sol, and Drake Interplanetary stepped up to host Drake DefenseCon 2956 (14-27 May 2026) as the Free Fly event in its place.",
         "status": "verified",
