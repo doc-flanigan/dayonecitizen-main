@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-02",
+  "generated": "2026-12-16",
   "claims": [
     {
       "id": "100i-10-year-pledge-50-usd",
@@ -395,7 +395,7 @@
       "sources": [
         "https://support.robertsspaceindustries.com/hc/en-us/articles/40641434791959-Bricked-Items-and-Ships"
       ],
-      "lastVerified": "2026-10-18"
+      "lastVerified": "2026-12-08"
     },
     {
       "id": "clipper-2year-pledge-150-usd",
@@ -1293,6 +1293,34 @@
         "https://robertsspaceindustries.com/pledge/Standalone-Ships/Hurricane-10-Year"
       ],
       "lastVerified": "2026-11-21"
+    },
+    {
+      "id": "hyun-chiing-paint-11-usd",
+      "claim": "The Ch.iing paint for the Gatac Hyūn is sold as a standalone pledge in the RSI store for 11 USD.",
+      "status": "verified",
+      "sources": [
+        "https://robertsspaceindustries.com/pledge/Paint/Hy-n-Chiing-Paint",
+        "https://robertsspaceindustries.com/pledge/Paint/Hy-n-Chui-Paint"
+      ],
+      "lastVerified": "2026-12-13"
+    },
+    {
+      "id": "hyun-suii-paint-11-usd",
+      "claim": "The Suii paint for the Gatac Hyūn is sold as a standalone pledge in the RSI store for 11 USD.",
+      "status": "verified",
+      "sources": [
+        "https://robertsspaceindustries.com/pledge/Paint/Hy-n-Suii-Paint"
+      ],
+      "lastVerified": "2026-12-13"
+    },
+    {
+      "id": "hyun-warbond-200-usd",
+      "claim": "The Gatac Hyūn standalone ship pledge (Hy-N Warbond) costs 200 USD in the RSI store.",
+      "status": "verified",
+      "sources": [
+        "https://robertsspaceindustries.com/pledge/Standalone-Ships/Hy-n-Warbond"
+      ],
+      "lastVerified": "2026-12-16"
     },
     {
       "id": "iae-save-the-date-timing",
@@ -2251,7 +2279,7 @@
       "sources": [
         "https://support.robertsspaceindustries.com/hc/en-us/articles/115013195927-Public-Test-Universe-PTU-FAQ"
       ],
-      "lastVerified": "2026-12-01"
+      "lastVerified": "2026-12-08"
     },
     {
       "id": "pyro-lawless-no-uee-law-enforcement",
@@ -3257,6 +3285,15 @@
         "https://www.youtube.com/watch?v=tpVzJiarjvc"
       ],
       "lastVerified": "2026-07-04"
+    },
+    {
+      "id": "standalone-ship-no-game-access",
+      "claim": "A standalone ship pledge does not include access to Star Citizen; a game package is required to play.",
+      "status": "verified",
+      "sources": [
+        "https://robertsspaceindustries.com/en/pledge/Standalone-Ships/Pulse"
+      ],
+      "lastVerified": "2026-12-03"
     },
     {
       "id": "starengine-cryengine-lumberyard-lineage",
