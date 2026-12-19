@@ -1265,7 +1265,8 @@ export const GLOSSARY: GlossaryTerm[] = [
     term: 'Medgun',
     category: 'Gameplay',
     definition:
-      "A handheld medical tool that revives a downed teammate in the field. Crucial in FPS engagements and bunker clears.",
+      "The Curelife Medical Tool (CMT), which players often call the med gun. A handheld medical tool that treats injuries and revives a downed teammate in the field. Crucial in FPS engagements and bunker clears.",
+    also: 'Curelife Medical Tool (CMT),Curelife Medical Tool,CMT,Med Gun',
   },
   {
     term: 'Hospital',
@@ -1278,6 +1279,18 @@ export const GLOSSARY: GlossaryTerm[] = [
     category: 'Gameplay',
     definition:
       "Non-Player Character. The AI inhabitants of bunkers, stations, and patrol fleets. Their behavior ranges from competent to comically broken.",
+  },
+  {
+    term: 'Crafting',
+    category: 'Gameplay',
+    definition:
+      "Building items from gathered materials, using fabricator terminals and blueprints. Added in Alpha 4.7, it lets players make their own FPS weapons and armor.",
+  },
+  {
+    term: 'Engineering',
+    category: 'Gameplay',
+    definition:
+      "Managing a ship's systems while you fly, watching and repairing its parts in real time. Added in Alpha 4.5. Power, hull damage, fires and the air inside all need crew attention.",
   },
 
   // ─────────────── Locations ───────────────
@@ -1292,6 +1305,18 @@ export const GLOSSARY: GlossaryTerm[] = [
     category: 'Locations',
     definition:
       "The second playable star system, opened in late 2024. Lawless, dangerous, with rougher rewards. Home to outlaws and the most ambitious haulers.",
+  },
+  {
+    term: 'Nyx',
+    category: 'Locations',
+    definition:
+      "The third playable star system, opened in Alpha 4.4 (November 2025). Cold, dark and full of asteroids. Home to the Levski landing zone and Vanduul alien patrols.",
+  },
+  {
+    term: 'Levski',
+    category: 'Locations',
+    definition:
+      "The main landing zone in the Nyx system, a city carved into an asteroid. It is the hub for exploring Nyx and picking up missions there.",
   },
   {
     term: 'Hurston',
@@ -1558,6 +1583,25 @@ export const GLOSSARY: GlossaryTerm[] = [
     category: 'Technical',
     definition:
       "CIG dev terminology. Tier 0 means a feature exists in barebones form; Tier 1 is the polished version. You'll see references in patch notes ('salvage Tier 1' etc.).",
+  },
+  {
+    term: 'Warbond',
+    category: 'Technical',
+    definition:
+      "A pledge paid with new real money instead of store credit. Warbond ships and CCUs usually cost less than the standard versions, to bring new money into the project.",
+  },
+  {
+    term: 'Vulkan',
+    category: 'Technical',
+    definition:
+      "The modern graphics system Star Citizen uses to draw the game. RSI's own support guide says it gives better CPU performance than DirectX.",
+  },
+  {
+    term: 'LAMP',
+    category: 'Technical',
+    definition:
+      "Light Amplification, a cockpit feature added in Alpha 4.6. It brightens what the pilot sees through the canopy in dark places, without changing the lighting for other players.",
+    also: 'Light Amplification',
   },
 
   // ─────────────── Bug Reporting / Issue Council ───────────────
