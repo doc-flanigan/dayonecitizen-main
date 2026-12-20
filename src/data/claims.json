@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-16",
+  "generated": "2026-12-20",
   "claims": [
     {
       "id": "100i-10-year-pledge-50-usd",
@@ -103,6 +103,15 @@
       "lastVerified": "2026-07-15"
     },
     {
+      "id": "anvil-paladin-steadfast-paint-9-usd",
+      "claim": "The Anvil Paladin Steadfast paint is sold as a standalone pledge in the RSI store for 9 USD.",
+      "status": "verified",
+      "sources": [
+        "https://robertsspaceindustries.com/pledge/Paint/Paladin-Steadfast-Paint"
+      ],
+      "lastVerified": "2026-12-20"
+    },
+    {
       "id": "apollo-medivac-10-year-pledge-290-usd",
       "claim": "The Apollo Medivac 10-Year standalone pledge costs 290 USD.",
       "status": "verified",
@@ -175,6 +184,15 @@
         "https://robertsspaceindustries.com/pledge/Standalone-Ships/Asgard-10-Year"
       ],
       "lastVerified": "2026-11-20"
+    },
+    {
+      "id": "asgard-sky-forge-paint-9-usd",
+      "claim": "The Sky Forge paint for the Anvil Asgard is sold as a standalone pledge in the RSI store for 9 USD.",
+      "status": "verified",
+      "sources": [
+        "https://robertsspaceindustries.com/pledge/Paint/Asgard-Sky-Forge-Paint"
+      ],
+      "lastVerified": "2026-12-20"
     },
     {
       "id": "asop-call-ship-deliver-then-retrieve",
@@ -405,6 +423,15 @@
         "https://robertsspaceindustries.com/pledge/Standalone-Ships/Clipper-2-Year"
       ],
       "lastVerified": "2026-08-18"
+    },
+    {
+      "id": "clipper-basalt-paint-6-usd",
+      "claim": "The Drake Clipper Basalt paint is sold as a standalone pledge in the RSI store for 6 USD.",
+      "status": "verified",
+      "sources": [
+        "https://robertsspaceindustries.com/pledge/Paint/Clipper-Basalt-Paint"
+      ],
+      "lastVerified": "2026-12-20"
     },
     {
       "id": "concierge-1000-usd-threshold",
@@ -1191,6 +1218,15 @@
       "lastVerified": "2026-11-26"
     },
     {
+      "id": "guardian-stormburst-paint-7-50-usd",
+      "claim": "The Mirai Guardian Stormburst paint is sold as a standalone pledge in the RSI store for 7.50 USD.",
+      "status": "verified",
+      "sources": [
+        "https://robertsspaceindustries.com/pledge/Paint/Guardian-Stormburst-Paint"
+      ],
+      "lastVerified": "2026-12-20"
+    },
+    {
       "id": "guide-system-category-limit",
       "claim": "Star Citizen guides should select 9 or fewer teaching categories; selecting more than 10 topics causes a system issue that prevents switching to available/active guide state.",
       "status": "verified",
@@ -1900,6 +1936,24 @@
       "lastVerified": "2026-08-18"
     },
     {
+      "id": "moth-skylight-paint-9-usd",
+      "claim": "The MOTH Skylight paint for the Argo MOTH is sold as a standalone pledge in the RSI store for 9 USD.",
+      "status": "verified",
+      "sources": [
+        "https://robertsspaceindustries.com/pledge/Paint/MOTH-Skylight-Paint"
+      ],
+      "lastVerified": "2026-12-20"
+    },
+    {
+      "id": "moth-stargazer-paint-13-usd",
+      "claim": "The MOTH Stargazer paint for the Argo MOTH is sold as a standalone pledge in the RSI store for 13 USD.",
+      "status": "verified",
+      "sources": [
+        "https://robertsspaceindustries.com/pledge/Paint/MOTH-Stargazer-Paint"
+      ],
+      "lastVerified": "2026-12-20"
+    },
+    {
       "id": "mtc-standalone-pledge-50-usd",
       "claim": "The MTC standalone pledge with 2-Year insurance costs $50 USD.",
       "status": "verified",
@@ -1916,6 +1970,15 @@
         "https://robertsspaceindustries.com/pledge/Standalone-Ships/Mule-10-Year"
       ],
       "lastVerified": "2026-11-26"
+    },
+    {
+      "id": "mxc-filament-paint-3-usd",
+      "claim": "The Greycat MXC Filament paint is sold as a standalone pledge in the RSI store for 3 USD.",
+      "status": "verified",
+      "sources": [
+        "https://robertsspaceindustries.com/pledge/Paint/MXC-Filament-Paint"
+      ],
+      "lastVerified": "2026-12-20"
     },
     {
       "id": "new-character-starting-auec-20000",
@@ -2252,6 +2315,15 @@
         "https://robertsspaceindustries.com/comm-link/transmission/21431-This-Week-In-Star-Citizen"
       ],
       "lastVerified": "2026-11-04"
+    },
+    {
+      "id": "prowler-elysian-paint-11-usd",
+      "claim": "The Elysian paint for the Esperia Prowler is sold as a standalone pledge in the RSI store for 11 USD.",
+      "status": "verified",
+      "sources": [
+        "https://robertsspaceindustries.com/pledge/Paint/Prowler-Elysian-Paint"
+      ],
+      "lastVerified": "2026-12-20"
     },
     {
       "id": "prowler-utility-2year-pledge-300-usd",
