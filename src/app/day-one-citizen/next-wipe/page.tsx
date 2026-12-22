@@ -11,6 +11,10 @@ import BreadcrumbsJsonLd from '@/components/BreadcrumbsJsonLd'
 import PageSources from '@/components/PageSources'
 import SourceLink from '@/components/SourceLink'
 import { SITE, PERSON_ID, ORG_ID } from '@/lib/site'
+import { LIVE_BUILD, requireLtpPreserved } from '@/data/live-build'
+
+// The "latest update" lines below say the live patch kept Long Term Persistence.
+requireLtpPreserved('/day-one-citizen/next-wipe')
 
 export const metadata: Metadata = {
   title: 'When Is the Next Star Citizen Wipe?',
@@ -38,7 +42,7 @@ const faqJsonLd = {
       name: 'When is the next Star Citizen wipe?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'No wipe is currently announced. The latest update, Alpha 5.0 (December 18, 2026), lists Long Term Persistence as preserved in its release notes. Before it, Alpha 4.10.3 (November 12, 2026) did not wipe. CIG states whether progress carries over in the patch notes of each update, and says it generally tries to avoid wipes.',
+        text: `No wipe is currently announced. The latest update, Alpha ${LIVE_BUILD.version} (${LIVE_BUILD.released}), lists Long Term Persistence as preserved in its release notes. Before it, Alpha ${LIVE_BUILD.previous.version} (${LIVE_BUILD.previous.released}) did not wipe. CIG states whether progress carries over in the patch notes of each update, and says it generally tries to avoid wipes.`,
       },
     },
     {
@@ -46,7 +50,7 @@ const faqJsonLd = {
       name: 'Did Alpha 5.0 wipe Star Citizen progress?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Alpha 5.0 released on December 18, 2026 as build 5.0.0-live.13459838. Its official release notes list Long Term Persistence as preserved, so progress covered by Long Term Persistence carried over from Alpha 4.10.3. New accounts still start with 20,000 aUEC.',
+        text: 'Alpha 5.0 released on December 18, 2026 as build 5.0.0-LIVE.13459838. Its official release notes list Long Term Persistence as preserved, so progress covered by Long Term Persistence carried over from Alpha 4.10.3. New accounts still start with 20,000 aUEC.',
       },
     },
     {
@@ -160,9 +164,9 @@ export default function NextWipePage() {
             </h1>
             <p className="mt-4 max-w-2xl text-base text-starwhite/90">
               No <Term name="Wipe">wipe</Term> is announced. The latest update,
-              Alpha 5.0 (December 18, 2026), lists Long Term Persistence as
-              preserved in its release notes.{' '}
-              <SourceLink href="https://robertsspaceindustries.com/en/comm-link/Patch-Notes/21486-Star-Citizen-Alpha-50">Official RSI release notes</SourceLink>{' '}
+              Alpha {LIVE_BUILD.version} ({LIVE_BUILD.released}), lists Long Term
+              Persistence as preserved in its release notes.{' '}
+              <SourceLink href={LIVE_BUILD.notesUrl}>Official RSI release notes</SourceLink>{' '}
               Anything you buy with real money survives every wipe.
             </p>
             <p className="mt-3 max-w-2xl text-base text-muted">
@@ -294,10 +298,10 @@ export default function NextWipePage() {
             <h2 className="heading-display text-2xl sm:text-3xl">So — when is the next one?</h2>
             <div className="mt-5 space-y-4 text-base leading-relaxed text-starwhite/85">
               <p>
-                Not announced. The latest update, Alpha 5.0, was released on
-                December 18, 2026, and its release notes list Long Term
-                Persistence as preserved.{' '}
-                <SourceLink href="https://robertsspaceindustries.com/en/comm-link/Patch-Notes/21486-Star-Citizen-Alpha-50">Official RSI release notes</SourceLink>{' '}
+                Not announced. The latest update, Alpha {LIVE_BUILD.version}, was
+                released on {LIVE_BUILD.released}, and its release notes list Long
+                Term Persistence as preserved.{' '}
+                <SourceLink href={LIVE_BUILD.notesUrl}>Official RSI release notes</SourceLink>{' '}
                 Before it, Alpha 4.10.3 (November 12, 2026), Alpha 4.10.2
                 (October 9, 2026), Alpha 4.10.1 (September 16, 2026) and
                 Alpha 4.10 (August 26, 2026) did not wipe. As of December 2026, no wipe is announced for any upcoming update.
@@ -333,10 +337,11 @@ export default function NextWipePage() {
                   When is the next Star Citizen wipe?
                 </h3>
                 <p className="text-starwhite/70 text-sm leading-relaxed">
-                  No wipe is currently announced. The latest update, Alpha
-                  5.0 (December 18, 2026), lists Long Term Persistence as
-                  preserved in its release notes. Before it, Alpha 4.10.3
-                  (November 12, 2026) did not wipe. CIG
+                  No wipe is currently announced. The latest update, Alpha{' '}
+                  {LIVE_BUILD.version} ({LIVE_BUILD.released}), lists Long Term
+                  Persistence as preserved in its release notes. Before it,
+                  Alpha {LIVE_BUILD.previous.version} ({LIVE_BUILD.previous.released})
+                  did not wipe. CIG
                   states whether progress carries over in the patch notes of
                   each update, and says it generally tries to avoid wipes.
                   Heard a wipe rumor? Check it against our{' '}
@@ -352,7 +357,7 @@ export default function NextWipePage() {
                 </h3>
                 <p className="text-starwhite/70 text-sm leading-relaxed">
                   Alpha 5.0 released on December 18, 2026 as build
-                  5.0.0-live.13459838. Its official release notes list Long
+                  5.0.0-LIVE.13459838. Its official release notes list Long
                   Term Persistence as preserved, so progress covered by Long
                   Term Persistence carried over from Alpha 4.10.3. New accounts
                   still start with 20,000 aUEC.{' '}

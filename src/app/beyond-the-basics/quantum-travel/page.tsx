@@ -142,14 +142,16 @@ export default function QuantumTravelPage() {
               enormous distances between planets, moons, and stations. Your quantum
               drive — a physical part installed in your ship — flings you across space
               at incredible speed. You will use it in every single play session, so it
-              is worth learning on day one. This guide is accurate for Star Citizen
-              Alpha 4.x, including the <Term name="Stanton">Stanton</Term> and{' '}
+              is worth learning on day one. This guide covers the{' '}
+              <Term name="Stanton">Stanton</Term> and{' '}
               <Term name="Pyro">Pyro</Term> star systems.
             </p>
 
             <p className="mb-6 text-xs text-muted">
-              Page reviewed July 18, 2026. The steps below match the current
-              Alpha 4.x controls.
+              Page reviewed July 18, 2026, against the Alpha 4.x controls. The
+              Alpha 5.0 release notes (December 18, 2026) list no change to these
+              steps; they do make operator mode switches, such as the
+              middle-click into QT mode, trigger when you release the button.
             </p>
 
 
@@ -317,7 +319,7 @@ export default function QuantumTravelPage() {
               Traveling to Pyro
             </h2>
             <p className="text-starwhite/80 mb-4 leading-relaxed">
-              In Alpha 4.x you can leave Stanton for Pyro through a jump point — a
+              Since Alpha 4.0 you can leave Stanton for Pyro through a jump point — a
               natural tunnel between star systems.
             </p>
             <ol className="list-decimal pl-6 mb-4 space-y-2 text-starwhite/80">
