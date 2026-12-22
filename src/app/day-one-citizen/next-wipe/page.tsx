@@ -38,15 +38,15 @@ const faqJsonLd = {
       name: 'When is the next Star Citizen wipe?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'No wipe is currently announced. The latest update, Alpha 4.10.3 (November 12, 2026), did not wipe — its release notes list Long Term Persistence as preserved. Alpha 4.10.2 (October 9, 2026) did not wipe either. CIG states whether progress carries over in the patch notes of each update, and says it generally tries to avoid wipes.',
+        text: 'No wipe is currently announced. The latest update, Alpha 5.0 (December 18, 2026), lists Long Term Persistence as preserved in its release notes. Before it, Alpha 4.10.3 (November 12, 2026) did not wipe. CIG states whether progress carries over in the patch notes of each update, and says it generally tries to avoid wipes.',
       },
     },
     {
       '@type': 'Question',
-      name: 'Will Alpha 5.0 wipe Star Citizen progress?',
+      name: 'Did Alpha 5.0 wipe Star Citizen progress?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Not announced. As of December 1, 2026, Alpha 5.0 is on the PTU test servers for all backers, and the live game is still Alpha 4.10.3. CIG confirms wipe status in each update’s release notes.',
+        text: 'Alpha 5.0 released on December 18, 2026 as build 5.0.0-live.13459838. Its official release notes list Long Term Persistence as preserved, so progress covered by Long Term Persistence carried over from Alpha 4.10.3. New accounts still start with 20,000 aUEC.',
       },
     },
     {
@@ -160,8 +160,9 @@ export default function NextWipePage() {
             </h1>
             <p className="mt-4 max-w-2xl text-base text-starwhite/90">
               No <Term name="Wipe">wipe</Term> is announced. The latest update,
-              Alpha 4.10.3 (November 12, 2026), kept everyone&rsquo;s progress.{' '}
-              <SourceLink href="https://robertsspaceindustries.com/comm-link/Patch-Notes/21429-Star-Citizen-Alpha-4103">Official RSI release notes</SourceLink>{' '}
+              Alpha 5.0 (December 18, 2026), lists Long Term Persistence as
+              preserved in its release notes.{' '}
+              <SourceLink href="https://robertsspaceindustries.com/en/comm-link/Patch-Notes/21486-Star-Citizen-Alpha-50">Official RSI release notes</SourceLink>{' '}
               Anything you buy with real money survives every wipe.
             </p>
             <p className="mt-3 max-w-2xl text-base text-muted">
@@ -293,13 +294,13 @@ export default function NextWipePage() {
             <h2 className="heading-display text-2xl sm:text-3xl">So — when is the next one?</h2>
             <div className="mt-5 space-y-4 text-base leading-relaxed text-starwhite/85">
               <p>
-                Not announced. The latest update, Alpha 4.10.3, was released
-                on November 12, 2026 <em>without</em> a wipe. Its release notes
-                list Long Term Persistence as preserved.{' '}
-                <SourceLink href="https://robertsspaceindustries.com/comm-link/Patch-Notes/21429-Star-Citizen-Alpha-4103">Official RSI release notes</SourceLink>{' '}
-                Alpha 4.10.2 (October 9, 2026), Alpha 4.10.1
-                (September 16, 2026) and Alpha 4.10 (August 26, 2026) did not
-                wipe either. As of November 2026, no wipe is announced for any upcoming update.
+                Not announced. The latest update, Alpha 5.0, was released on
+                December 18, 2026, and its release notes list Long Term
+                Persistence as preserved.{' '}
+                <SourceLink href="https://robertsspaceindustries.com/en/comm-link/Patch-Notes/21486-Star-Citizen-Alpha-50">Official RSI release notes</SourceLink>{' '}
+                Before it, Alpha 4.10.3 (November 12, 2026), Alpha 4.10.2
+                (October 9, 2026), Alpha 4.10.1 (September 16, 2026) and
+                Alpha 4.10 (August 26, 2026) did not wipe. As of December 2026, no wipe is announced for any upcoming update.
                 The last full wipe came with Alpha 4.8 in May 2026.
               </p>
               <p>
@@ -308,21 +309,6 @@ export default function NextWipePage() {
                 <Term name="PTU">PTU</Term> — the opt-in public test servers —
                 treat any wipe talk as unconfirmed until release day.
               </p>
-              <div className="card-surface rounded-lg border border-gold/20 p-5">
-                <p className="font-semibold text-starwhite">
-                  Alpha 5.0 status (December 1, 2026)
-                </p>
-                <p className="mt-2 text-sm leading-relaxed text-starwhite/80">
-                  The next update is Alpha 5.0. It is on the{' '}
-                  <Term name="PTU">PTU</Term> test servers for all backers,
-                  meaning anyone who owns a game package. The live game is still
-                  Alpha 4.10.3. CIG has not announced whether 5.0 will wipe
-                  progress.{' '}
-                  <SourceLink href="https://support.robertsspaceindustries.com/hc/en-us/articles/360000668488-Install-the-Star-Citizen-PTU">
-                    Official RSI support article
-                  </SourceLink>
-                </p>
-              </div>
               <p>
                 Practical advice: play as if your aUEC is temporary, because it is.
                 Spend it on ships, gear, and good stories rather than hoarding it.
@@ -348,9 +334,9 @@ export default function NextWipePage() {
                 </h3>
                 <p className="text-starwhite/70 text-sm leading-relaxed">
                   No wipe is currently announced. The latest update, Alpha
-                  4.10.3 (November 12, 2026), did not wipe — its release notes
-                  list Long Term Persistence as preserved. Alpha 4.10.2
-                  (October 9, 2026) did not wipe either. CIG
+                  5.0 (December 18, 2026), lists Long Term Persistence as
+                  preserved in its release notes. Before it, Alpha 4.10.3
+                  (November 12, 2026) did not wipe. CIG
                   states whether progress carries over in the patch notes of
                   each update, and says it generally tries to avoid wipes.
                   Heard a wipe rumor? Check it against our{' '}
@@ -362,13 +348,15 @@ export default function NextWipePage() {
               </div>
               <div className="card-surface rounded-lg p-5 border border-white/5">
                 <h3 className="font-semibold text-starwhite mb-2">
-                  Will Alpha 5.0 wipe progress?
+                  Did Alpha 5.0 wipe progress?
                 </h3>
                 <p className="text-starwhite/70 text-sm leading-relaxed">
-                  Not announced. As of December 1, 2026, Alpha 5.0 is on the PTU
-                  test servers for all backers, and the live game is still Alpha
-                  4.10.3. CIG confirms wipe status in each update&rsquo;s release
-                  notes.
+                  Alpha 5.0 released on December 18, 2026 as build
+                  5.0.0-live.13459838. Its official release notes list Long
+                  Term Persistence as preserved, so progress covered by Long
+                  Term Persistence carried over from Alpha 4.10.3. New accounts
+                  still start with 20,000 aUEC.{' '}
+                  <SourceLink href="https://robertsspaceindustries.com/en/comm-link/Patch-Notes/21486-Star-Citizen-Alpha-50">Official RSI release notes</SourceLink>
                 </p>
               </div>
               <div className="card-surface rounded-lg p-5 border border-white/5">

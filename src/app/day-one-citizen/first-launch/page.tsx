@@ -230,9 +230,9 @@ export default function FirstLaunchPage() {
                 <li>
                   <strong className="text-starwhite">Check your wallet</strong> — open the Wallet
                   app in <Term name="mobiGlas">mobiGlas</Term>. It shows your{' '}
-                  <Term name="aUEC">aUEC</Term>, the in-game money. In Alpha 4.10.3 the base
+                  <Term name="aUEC">aUEC</Term>, the in-game money. In Alpha 5.0 the base
                   starting amount is 20,000 aUEC.{' '}
-                  <SourceLink href="https://robertsspaceindustries.com/comm-link/Patch-Notes/21429-Star-Citizen-Alpha-4103">
+                  <SourceLink href="https://robertsspaceindustries.com/en/comm-link/Patch-Notes/21486-Star-Citizen-Alpha-50">
                     Official RSI release notes
                   </SourceLink>{' '}
                   RSI adds any <Term name="UEC">UEC</Term> on
