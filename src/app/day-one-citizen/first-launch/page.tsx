@@ -11,6 +11,7 @@ import Term from '@/components/Term'
 import SourceLink from '@/components/SourceLink'
 import BreadcrumbsJsonLd from '@/components/BreadcrumbsJsonLd'
 import { SITE, PERSON_ID, ORG_ID } from '@/lib/site'
+import { LIVE_BUILD } from '@/data/live-build'
 
 export const metadata: Metadata = {
   title: 'Star Citizen First Launch — What to Expect',
@@ -230,9 +231,9 @@ export default function FirstLaunchPage() {
                 <li>
                   <strong className="text-starwhite">Check your wallet</strong> — open the Wallet
                   app in <Term name="mobiGlas">mobiGlas</Term>. It shows your{' '}
-                  <Term name="aUEC">aUEC</Term>, the in-game money. In Alpha 4.10.3 the base
-                  starting amount is 20,000 aUEC.{' '}
-                  <SourceLink href="https://robertsspaceindustries.com/comm-link/Patch-Notes/21429-Star-Citizen-Alpha-4103">
+                  <Term name="aUEC">aUEC</Term>, the in-game money. In Alpha {LIVE_BUILD.version} the base
+                  starting amount is {LIVE_BUILD.startingAuec} aUEC.{' '}
+                  <SourceLink href={LIVE_BUILD.notesUrl}>
                     Official RSI release notes
                   </SourceLink>{' '}
                   RSI adds any <Term name="UEC">UEC</Term> on

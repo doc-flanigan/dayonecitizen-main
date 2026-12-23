@@ -31,10 +31,11 @@
     "/beyond-the-basics": [
       {
         "id": "quantum-travel-sequence",
-        "claim": "In current Star Citizen (Alpha 4.10), quantum travel works by holding B briefly (a short hold, about a quarter second; a quick tap does nothing) to switch Master Mode to NAV, middle-clicking to cycle Operating Mode to QT, setting a route (Starmap or a destination marker), letting the quantum drive auto-calibrate, then holding the left mouse button briefly to begin the jump, which ends automatically at the destination (planetside arrivals land about 30 km above/near the surface location).",
+        "claim": "In Star Citizen, quantum travel works by holding B briefly (a short hold, about a quarter second; a quick tap does nothing) to switch Master Mode to NAV, middle-clicking to cycle Operating Mode to QT, setting a route (Starmap or a destination marker), letting the quantum drive auto-calibrate, then holding the left mouse button briefly to begin the jump, which ends automatically at the destination (planetside arrivals land about 30 km above/near the surface location). These steps were last checked in Alpha 4.10.2; the Alpha 5.0 release notes (December 18, 2026) list no change to this sequence, only that operator mode switches such as the middle-click step now trigger when the key is released rather than pressed.",
         "status": "verified",
         "sources": [
-          "https://support.robertsspaceindustries.com/hc/en-us/articles/360019449994-How-to-Quantum-Travel"
+          "https://support.robertsspaceindustries.com/hc/en-us/articles/360019449994-How-to-Quantum-Travel",
+          "https://robertsspaceindustries.com/en/comm-link/Patch-Notes/21486-Star-Citizen-Alpha-50"
         ]
       }
     ],
@@ -82,10 +83,11 @@
       },
       {
         "id": "quantum-travel-sequence",
-        "claim": "In current Star Citizen (Alpha 4.10), quantum travel works by holding B briefly (a short hold, about a quarter second; a quick tap does nothing) to switch Master Mode to NAV, middle-clicking to cycle Operating Mode to QT, setting a route (Starmap or a destination marker), letting the quantum drive auto-calibrate, then holding the left mouse button briefly to begin the jump, which ends automatically at the destination (planetside arrivals land about 30 km above/near the surface location).",
+        "claim": "In Star Citizen, quantum travel works by holding B briefly (a short hold, about a quarter second; a quick tap does nothing) to switch Master Mode to NAV, middle-clicking to cycle Operating Mode to QT, setting a route (Starmap or a destination marker), letting the quantum drive auto-calibrate, then holding the left mouse button briefly to begin the jump, which ends automatically at the destination (planetside arrivals land about 30 km above/near the surface location). These steps were last checked in Alpha 4.10.2; the Alpha 5.0 release notes (December 18, 2026) list no change to this sequence, only that operator mode switches such as the middle-click step now trigger when the key is released rather than pressed.",
         "status": "verified",
         "sources": [
-          "https://support.robertsspaceindustries.com/hc/en-us/articles/360019449994-How-to-Quantum-Travel"
+          "https://support.robertsspaceindustries.com/hc/en-us/articles/360019449994-How-to-Quantum-Travel",
+          "https://robertsspaceindustries.com/en/comm-link/Patch-Notes/21486-Star-Citizen-Alpha-50"
         ]
       }
     ],
@@ -143,13 +145,11 @@
     ],
     "/day-one-citizen/buying-the-game": [
       {
-        "id": "current-alpha-version-4-10-3",
-        "claim": "The current live Star Citizen build is Alpha 4.10.3, released November 12, 2026 as build 4.10.3-LIVE.13165946; its release notes list Long Term Persistence as preserved (no wipe), with new accounts starting on 20,000 aUEC.",
+        "id": "current-alpha-version-5-0-0",
+        "claim": "The current live Star Citizen build is Alpha 5.0, released December 18, 2026 as build 5.0.0-LIVE.13459838; its release notes list Long Term Persistence as preserved, with new accounts starting on 20,000 aUEC.",
         "status": "verified",
         "sources": [
-          "https://robertsspaceindustries.com/comm-link/Patch-Notes/21429-Star-Citizen-Alpha-4103",
-          "https://robertsspaceindustries.com/patch-notes",
-          "https://status.robertsspaceindustries.com/issues/2026-11-12_live-deployment/index.html"
+          "https://robertsspaceindustries.com/en/comm-link/Patch-Notes/21486-Star-Citizen-Alpha-50"
         ]
       },
       {
@@ -273,10 +273,11 @@
       },
       {
         "id": "quantum-travel-sequence",
-        "claim": "In current Star Citizen (Alpha 4.10), quantum travel works by holding B briefly (a short hold, about a quarter second; a quick tap does nothing) to switch Master Mode to NAV, middle-clicking to cycle Operating Mode to QT, setting a route (Starmap or a destination marker), letting the quantum drive auto-calibrate, then holding the left mouse button briefly to begin the jump, which ends automatically at the destination (planetside arrivals land about 30 km above/near the surface location).",
+        "claim": "In Star Citizen, quantum travel works by holding B briefly (a short hold, about a quarter second; a quick tap does nothing) to switch Master Mode to NAV, middle-clicking to cycle Operating Mode to QT, setting a route (Starmap or a destination marker), letting the quantum drive auto-calibrate, then holding the left mouse button briefly to begin the jump, which ends automatically at the destination (planetside arrivals land about 30 km above/near the surface location). These steps were last checked in Alpha 4.10.2; the Alpha 5.0 release notes (December 18, 2026) list no change to this sequence, only that operator mode switches such as the middle-click step now trigger when the key is released rather than pressed.",
         "status": "verified",
         "sources": [
-          "https://support.robertsspaceindustries.com/hc/en-us/articles/360019449994-How-to-Quantum-Travel"
+          "https://support.robertsspaceindustries.com/hc/en-us/articles/360019449994-How-to-Quantum-Travel",
+          "https://robertsspaceindustries.com/en/comm-link/Patch-Notes/21486-Star-Citizen-Alpha-50"
         ]
       },
       {
@@ -341,10 +342,11 @@
       },
       {
         "id": "quantum-travel-sequence",
-        "claim": "In current Star Citizen (Alpha 4.10), quantum travel works by holding B briefly (a short hold, about a quarter second; a quick tap does nothing) to switch Master Mode to NAV, middle-clicking to cycle Operating Mode to QT, setting a route (Starmap or a destination marker), letting the quantum drive auto-calibrate, then holding the left mouse button briefly to begin the jump, which ends automatically at the destination (planetside arrivals land about 30 km above/near the surface location).",
+        "claim": "In Star Citizen, quantum travel works by holding B briefly (a short hold, about a quarter second; a quick tap does nothing) to switch Master Mode to NAV, middle-clicking to cycle Operating Mode to QT, setting a route (Starmap or a destination marker), letting the quantum drive auto-calibrate, then holding the left mouse button briefly to begin the jump, which ends automatically at the destination (planetside arrivals land about 30 km above/near the surface location). These steps were last checked in Alpha 4.10.2; the Alpha 5.0 release notes (December 18, 2026) list no change to this sequence, only that operator mode switches such as the middle-click step now trigger when the key is released rather than pressed.",
         "status": "verified",
         "sources": [
-          "https://support.robertsspaceindustries.com/hc/en-us/articles/360019449994-How-to-Quantum-Travel"
+          "https://support.robertsspaceindustries.com/hc/en-us/articles/360019449994-How-to-Quantum-Travel",
+          "https://robertsspaceindustries.com/en/comm-link/Patch-Notes/21486-Star-Citizen-Alpha-50"
         ]
       },
       {
@@ -383,13 +385,11 @@
     ],
     "/day-one-citizen/first-launch": [
       {
-        "id": "current-alpha-version-4-10-3",
-        "claim": "The current live Star Citizen build is Alpha 4.10.3, released November 12, 2026 as build 4.10.3-LIVE.13165946; its release notes list Long Term Persistence as preserved (no wipe), with new accounts starting on 20,000 aUEC.",
+        "id": "current-alpha-version-5-0-0",
+        "claim": "The current live Star Citizen build is Alpha 5.0, released December 18, 2026 as build 5.0.0-LIVE.13459838; its release notes list Long Term Persistence as preserved, with new accounts starting on 20,000 aUEC.",
         "status": "verified",
         "sources": [
-          "https://robertsspaceindustries.com/comm-link/Patch-Notes/21429-Star-Citizen-Alpha-4103",
-          "https://robertsspaceindustries.com/patch-notes",
-          "https://status.robertsspaceindustries.com/issues/2026-11-12_live-deployment/index.html"
+          "https://robertsspaceindustries.com/en/comm-link/Patch-Notes/21486-Star-Citizen-Alpha-50"
         ]
       },
       {
@@ -555,23 +555,15 @@
       },
       {
         "id": "quantum-travel-sequence",
-        "claim": "In current Star Citizen (Alpha 4.10), quantum travel works by holding B briefly (a short hold, about a quarter second; a quick tap does nothing) to switch Master Mode to NAV, middle-clicking to cycle Operating Mode to QT, setting a route (Starmap or a destination marker), letting the quantum drive auto-calibrate, then holding the left mouse button briefly to begin the jump, which ends automatically at the destination (planetside arrivals land about 30 km above/near the surface location).",
+        "claim": "In Star Citizen, quantum travel works by holding B briefly (a short hold, about a quarter second; a quick tap does nothing) to switch Master Mode to NAV, middle-clicking to cycle Operating Mode to QT, setting a route (Starmap or a destination marker), letting the quantum drive auto-calibrate, then holding the left mouse button briefly to begin the jump, which ends automatically at the destination (planetside arrivals land about 30 km above/near the surface location). These steps were last checked in Alpha 4.10.2; the Alpha 5.0 release notes (December 18, 2026) list no change to this sequence, only that operator mode switches such as the middle-click step now trigger when the key is released rather than pressed.",
         "status": "verified",
         "sources": [
-          "https://support.robertsspaceindustries.com/hc/en-us/articles/360019449994-How-to-Quantum-Travel"
+          "https://support.robertsspaceindustries.com/hc/en-us/articles/360019449994-How-to-Quantum-Travel",
+          "https://robertsspaceindustries.com/en/comm-link/Patch-Notes/21486-Star-Citizen-Alpha-50"
         ]
       }
     ],
     "/day-one-citizen/next-wipe": [
-      {
-        "id": "alpha-5-0-ptu-status",
-        "claim": "As of December 1, 2026, Alpha 5.0 is on the PTU test servers for all backers, the live game is still Alpha 4.10.3, and CIG has not announced whether 5.0 will wipe progress.",
-        "status": "verified",
-        "sources": [
-          "https://support.robertsspaceindustries.com/hc/en-us/articles/360000668488-Install-the-Star-Citizen-PTU",
-          "https://robertsspaceindustries.com/spectrum/community/SC/forum/190048/thread/star-citizen-alpha-5-0-ptu-patch-notes-1/9237938"
-        ]
-      },
       {
         "id": "auec-temporary-wipes-possible",
         "claim": "aUEC (Alpha UEC) is a temporary testing currency that can be changed or reset during alpha; losing aUEC never affects the UEC or pledge-store purchases on an RSI account. Patch notes state per-patch whether aUEC carries over (Long Term Persistence), and CIG says it generally tries to avoid wipes.",
@@ -592,7 +584,7 @@
       },
       {
         "id": "current-alpha-version-4-10-1",
-        "claim": "The current live Star Citizen build is Alpha 4.10.1, released September 16, 2026 as build 4.10.1-LIVE.12650677; its release notes list Long Term Persistence as preserved (no wipe), with new accounts starting on 20,000 aUEC.",
+        "claim": "Star Citizen Alpha 4.10.1 was released September 16, 2026 as build 4.10.1-LIVE.12650677; its release notes list Long Term Persistence as preserved (no wipe), with new accounts starting on 20,000 aUEC. Superseded as the live build by Alpha 4.10.2 on October 9, 2026.",
         "status": "verified",
         "sources": [
           "https://robertsspaceindustries.com/en/comm-link/Patch-Notes/21330-Star-Citizen-Alpha-4101"
@@ -600,7 +592,7 @@
       },
       {
         "id": "current-alpha-version-4-10-2",
-        "claim": "The current live Star Citizen build is Alpha 4.10.2, released October 9, 2026 as build 4.10.2-LIVE.12881860; its release notes list Long Term Persistence as preserved (no wipe), with new accounts starting on 20,000 aUEC.",
+        "claim": "Star Citizen Alpha 4.10.2 was released October 9, 2026 as build 4.10.2-LIVE.12881860; its release notes list Long Term Persistence as preserved (no wipe), with new accounts starting on 20,000 aUEC. Superseded as the live build by Alpha 4.10.3 on November 12, 2026.",
         "status": "verified",
         "sources": [
           "https://robertsspaceindustries.com/en/comm-link/Patch-Notes/21351-Star-Citizen-Alpha-4102",
@@ -610,7 +602,7 @@
       },
       {
         "id": "current-alpha-version-4-10-3",
-        "claim": "The current live Star Citizen build is Alpha 4.10.3, released November 12, 2026 as build 4.10.3-LIVE.13165946; its release notes list Long Term Persistence as preserved (no wipe), with new accounts starting on 20,000 aUEC.",
+        "claim": "Star Citizen Alpha 4.10.3 was released November 12, 2026 as build 4.10.3-LIVE.13165946; its release notes list Long Term Persistence as preserved (no wipe), with new accounts starting on 20,000 aUEC. Superseded as the live build by Alpha 5.0 on December 18, 2026.",
         "status": "verified",
         "sources": [
           "https://robertsspaceindustries.com/comm-link/Patch-Notes/21429-Star-Citizen-Alpha-4103",
@@ -625,6 +617,14 @@
         "sources": [
           "https://robertsspaceindustries.com/spectrum/community/SC/forum/190048/thread/star-citizen-alpha-4-9-live-release-notes",
           "https://robertsspaceindustries.com/en/comm-link/transmission/21220-Alpha-49-Frontier-Tensions"
+        ]
+      },
+      {
+        "id": "current-alpha-version-5-0-0",
+        "claim": "The current live Star Citizen build is Alpha 5.0, released December 18, 2026 as build 5.0.0-LIVE.13459838; its release notes list Long Term Persistence as preserved, with new accounts starting on 20,000 aUEC.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/en/comm-link/Patch-Notes/21486-Star-Citizen-Alpha-50"
         ]
       }
     ],
@@ -1031,12 +1031,20 @@
       },
       {
         "id": "current-alpha-version-4-10-3",
-        "claim": "The current live Star Citizen build is Alpha 4.10.3, released November 12, 2026 as build 4.10.3-LIVE.13165946; its release notes list Long Term Persistence as preserved (no wipe), with new accounts starting on 20,000 aUEC.",
+        "claim": "Star Citizen Alpha 4.10.3 was released November 12, 2026 as build 4.10.3-LIVE.13165946; its release notes list Long Term Persistence as preserved (no wipe), with new accounts starting on 20,000 aUEC. Superseded as the live build by Alpha 5.0 on December 18, 2026.",
         "status": "verified",
         "sources": [
           "https://robertsspaceindustries.com/comm-link/Patch-Notes/21429-Star-Citizen-Alpha-4103",
           "https://robertsspaceindustries.com/patch-notes",
           "https://status.robertsspaceindustries.com/issues/2026-11-12_live-deployment/index.html"
+        ]
+      },
+      {
+        "id": "current-alpha-version-5-0-0",
+        "claim": "The current live Star Citizen build is Alpha 5.0, released December 18, 2026 as build 5.0.0-LIVE.13459838; its release notes list Long Term Persistence as preserved, with new accounts starting on 20,000 aUEC.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/en/comm-link/Patch-Notes/21486-Star-Citizen-Alpha-50"
         ]
       },
       {
@@ -2995,10 +3003,11 @@
     "/llms": [
       {
         "id": "quantum-travel-sequence",
-        "claim": "In current Star Citizen (Alpha 4.10), quantum travel works by holding B briefly (a short hold, about a quarter second; a quick tap does nothing) to switch Master Mode to NAV, middle-clicking to cycle Operating Mode to QT, setting a route (Starmap or a destination marker), letting the quantum drive auto-calibrate, then holding the left mouse button briefly to begin the jump, which ends automatically at the destination (planetside arrivals land about 30 km above/near the surface location).",
+        "claim": "In Star Citizen, quantum travel works by holding B briefly (a short hold, about a quarter second; a quick tap does nothing) to switch Master Mode to NAV, middle-clicking to cycle Operating Mode to QT, setting a route (Starmap or a destination marker), letting the quantum drive auto-calibrate, then holding the left mouse button briefly to begin the jump, which ends automatically at the destination (planetside arrivals land about 30 km above/near the surface location). These steps were last checked in Alpha 4.10.2; the Alpha 5.0 release notes (December 18, 2026) list no change to this sequence, only that operator mode switches such as the middle-click step now trigger when the key is released rather than pressed.",
         "status": "verified",
         "sources": [
-          "https://support.robertsspaceindustries.com/hc/en-us/articles/360019449994-How-to-Quantum-Travel"
+          "https://support.robertsspaceindustries.com/hc/en-us/articles/360019449994-How-to-Quantum-Travel",
+          "https://robertsspaceindustries.com/en/comm-link/Patch-Notes/21486-Star-Citizen-Alpha-50"
         ]
       }
     ],
@@ -3040,10 +3049,11 @@
       },
       {
         "id": "quantum-travel-sequence",
-        "claim": "In current Star Citizen (Alpha 4.10), quantum travel works by holding B briefly (a short hold, about a quarter second; a quick tap does nothing) to switch Master Mode to NAV, middle-clicking to cycle Operating Mode to QT, setting a route (Starmap or a destination marker), letting the quantum drive auto-calibrate, then holding the left mouse button briefly to begin the jump, which ends automatically at the destination (planetside arrivals land about 30 km above/near the surface location).",
+        "claim": "In Star Citizen, quantum travel works by holding B briefly (a short hold, about a quarter second; a quick tap does nothing) to switch Master Mode to NAV, middle-clicking to cycle Operating Mode to QT, setting a route (Starmap or a destination marker), letting the quantum drive auto-calibrate, then holding the left mouse button briefly to begin the jump, which ends automatically at the destination (planetside arrivals land about 30 km above/near the surface location). These steps were last checked in Alpha 4.10.2; the Alpha 5.0 release notes (December 18, 2026) list no change to this sequence, only that operator mode switches such as the middle-click step now trigger when the key is released rather than pressed.",
         "status": "verified",
         "sources": [
-          "https://support.robertsspaceindustries.com/hc/en-us/articles/360019449994-How-to-Quantum-Travel"
+          "https://support.robertsspaceindustries.com/hc/en-us/articles/360019449994-How-to-Quantum-Travel",
+          "https://robertsspaceindustries.com/en/comm-link/Patch-Notes/21486-Star-Citizen-Alpha-50"
         ]
       },
       {

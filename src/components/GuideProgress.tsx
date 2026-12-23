@@ -53,7 +53,7 @@ export function GuideProgress({ slug }: { slug: string }) {
         <span className="text-aurora" aria-hidden>
           ✓
         </span>{' '}
-        Checked against the current game version, Alpha {GUIDE_VERIFICATION.version}, on{' '}
+        Last checked against Alpha {GUIDE_VERIFICATION.version} on{' '}
         <time dateTime={GUIDE_VERIFICATION.checkedOn}>{checkedOnLabel}</time>
       </p>
       {/* Text links to both hubs: the strip's bars carry no anchor text. */}
