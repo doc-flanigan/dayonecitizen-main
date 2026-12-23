@@ -15,6 +15,7 @@ import BreadcrumbsJsonLd from '@/components/BreadcrumbsJsonLd'
 import PageSources from '@/components/PageSources'
 import SourceLink from '@/components/SourceLink'
 import { SITE, PERSON_ID, ORG_ID } from '@/lib/site'
+import { LIVE_BUILD } from '@/data/live-build'
 
 export const metadata: Metadata = {
   // Absolute: long enough (or already branded) that the " | Day One Citizen" suffix would push it past 60 characters.
@@ -418,9 +419,9 @@ export default function BuyingTheGamePage() {
               </p>
               <p>
                 In the game, you spend aUEC at shops around the{' '}
-                <Term name="PU">Persistent Universe</Term>. In Alpha 4.10.3 the base starting
-                amount is 20,000 aUEC.{' '}
-                <SourceLink href="https://robertsspaceindustries.com/en/comm-link/Patch-Notes/21429-Star-Citizen-Alpha-4103">
+                <Term name="PU">Persistent Universe</Term>. In Alpha {LIVE_BUILD.version} the base starting
+                amount is {LIVE_BUILD.startingAuec} aUEC.{' '}
+                <SourceLink href={LIVE_BUILD.notesUrl}>
                   Official RSI release notes
                 </SourceLink>
               </p>

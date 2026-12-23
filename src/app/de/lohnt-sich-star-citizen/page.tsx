@@ -9,6 +9,10 @@ import SourceLink from '@/components/SourceLink'
 import BreadcrumbsJsonLd from '@/components/BreadcrumbsJsonLd'
 import MehrAufDeutsch from '@/components/de/MehrAufDeutsch'
 import { SITE, PERSON_ID, ORG_ID } from '@/lib/site'
+import { LIVE_BUILD, requireLtpPreserved } from '@/data/live-build'
+
+// Der aktuelle-Stand-Text unten sagt, dass das Live-Update den Fortschritt behalten hat.
+requireLtpPreserved('/de/lohnt-sich-star-citizen')
 
 export const metadata: Metadata = {
   // Absolute: long enough (or already branded) that the " | Day One Citizen" suffix would push it past 60 characters.
@@ -61,7 +65,7 @@ const faqJsonLd = {
       name: 'Verliere ich bei einem Wipe alles?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Nein. Ein Wipe setzt nur erspieltes aUEC, Gegenstände und Fortschritt zurück. Alles, was du mit Echtgeld gekauft hast, und dein Account-UEC (etwa das 50.000-UEC-Startguthaben) überleben jeden Wipe. Zuletzt gab es mit Alpha 4.8 am 14. Mai 2026 einen vollständigen Wipe; das aktuelle Update Alpha 4.10.3 (12. November 2026) hat den Fortschritt behalten (Long Term Persistence erhalten) — genau wie schon Alpha 4.10.2 (9. Oktober 2026) davor.',
+        text: `Nein. Ein Wipe setzt nur erspieltes aUEC, Gegenstände und Fortschritt zurück. Alles, was du mit Echtgeld gekauft hast, und dein Account-UEC (etwa das 50.000-UEC-Startguthaben) überleben jeden Wipe. Zuletzt gab es mit Alpha 4.8 am 14. Mai 2026 einen vollständigen Wipe. Für das aktuelle Update Alpha ${LIVE_BUILD.version} (${LIVE_BUILD.releasedDe}) führen die Patch Notes die Long Term Persistence als erhalten; davor hatte schon Alpha ${LIVE_BUILD.previous.version} (${LIVE_BUILD.previous.releasedDe}) den Fortschritt behalten.`,
       },
     },
     {
@@ -241,14 +245,14 @@ export default function LohntSichStarCitizenPage() {
                 </li>
               </ul>
               <p>
-                Zum aktuellen Stand: Seit dem 12. November 2026 läuft Alpha
-                4.10.3 auf den Live-Servern — ohne Wipe, der Spielfortschritt
-                (Long Term Persistence) wurde übernommen. Auch die
-                vorherigen Versionen, Alpha 4.10.2 (9. Oktober 2026) und
-                Alpha 4.10.1 (16. September 2026), hatten den
-                Fortschritt behalten.{' '}
-                <SourceLink href="https://robertsspaceindustries.com/comm-link/Patch-Notes/21429-Star-Citizen-Alpha-4103">
-                  Offizielle RSI-Patch-Notes zu Alpha 4.10.3 (Englisch)
+                Zum aktuellen Stand: Seit dem {LIVE_BUILD.releasedDe} läuft Alpha{' '}
+                {LIVE_BUILD.version} auf den Live-Servern. Die Patch Notes führen
+                die Long Term Persistence (den gespeicherten Spielfortschritt)
+                als erhalten. Die vorherigen Versionen, Alpha 4.10.3 (12. November
+                2026) und Alpha 4.10.2 (9. Oktober 2026), hatten den
+                Fortschritt ohne Wipe behalten.{' '}
+                <SourceLink href={LIVE_BUILD.notesUrl}>
+                  Offizielle RSI-Patch-Notes zu Alpha {LIVE_BUILD.version} (Englisch)
                 </SourceLink>
               </p>
             </div>
@@ -314,11 +318,11 @@ export default function LohntSichStarCitizenPage() {
                 <li>
                   <strong className="text-starwhite">Wer entscheidet:</strong>{' '}
                   die Patch Notes der jeweiligen Version. CIG kündigt dort an,
-                  was übernommen wird (Stichwort „Long Term Persistence”). Das
-                  aktuelle Update Alpha 4.10.3 (12. November 2026) brachte
-                  keinen Wipe, genau wie schon Alpha 4.10.2 (9. Oktober 2026)
-                  davor — die Patch Notes bestätigen in beiden Fällen die
-                  erhaltene Long Term Persistence.
+                  was übernommen wird (Stichwort „Long Term Persistence”). Für
+                  das aktuelle Update Alpha {LIVE_BUILD.version} ({LIVE_BUILD.releasedDe})
+                  führen die Patch Notes die Long Term Persistence als erhalten;
+                  davor brachte Alpha {LIVE_BUILD.previous.version} ({LIVE_BUILD.previous.releasedDe})
+                  keinen Wipe.
                 </li>
               </ul>
             </div>
@@ -383,10 +387,11 @@ export default function LohntSichStarCitizenPage() {
                   Nein. Ein Wipe setzt nur erspieltes aUEC, Gegenstände und
                   Fortschritt zurück. Echtgeld-Käufe und Account-UEC (auch das
                   50.000-UEC-Startguthaben) überleben jeden Wipe. Zuletzt gab es
-                  mit Alpha 4.8 am 14. Mai 2026 einen vollständigen Wipe — das
-                  aktuelle Update Alpha 4.10.3 (12. November 2026) hat den
-                  Fortschritt behalten (Long Term Persistence erhalten), genau
-                  wie schon Alpha 4.10.2 (9. Oktober 2026) davor.
+                  mit Alpha 4.8 am 14. Mai 2026 einen vollständigen Wipe. Für das
+                  aktuelle Update Alpha {LIVE_BUILD.version} ({LIVE_BUILD.releasedDe})
+                  führen die Patch Notes die Long Term Persistence als erhalten;
+                  davor hatte schon Alpha {LIVE_BUILD.previous.version}{' '}
+                  ({LIVE_BUILD.previous.releasedDe}) den Fortschritt behalten.
                 </p>
               </div>
               <div className="card-surface rounded-lg border border-white/5 p-5">
