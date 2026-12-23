@@ -469,6 +469,33 @@
       "lastVerified": "2026-12-22"
     },
     {
+      "id": "constellation-mk-iv-aquila-includes-ursa-rover",
+      "claim": "The Constellation Mk IV Aquila carries an onboard Ursa rover for planetary exploration.",
+      "status": "verified",
+      "sources": [
+        "https://robertsspaceindustries.com/pledge/Standalone-Ships/Constellation-Mk-IV-Aquila"
+      ],
+      "lastVerified": "2026-12-23"
+    },
+    {
+      "id": "constellation-mk-iv-aquila-standalone-pledge-315-usd",
+      "claim": "The standalone Constellation Mk IV Aquila pledge costs 315 USD on the RSI Pledge Store.",
+      "status": "verified",
+      "sources": [
+        "https://robertsspaceindustries.com/pledge/Standalone-Ships/Constellation-Mk-IV-Aquila"
+      ],
+      "lastVerified": "2026-12-23"
+    },
+    {
+      "id": "constellation-mk-iv-taurus-standalone-pledge-200-usd",
+      "claim": "The standalone Constellation Mk IV Taurus pledge costs 200 USD on the RSI Pledge Store.",
+      "status": "verified",
+      "sources": [
+        "https://robertsspaceindustries.com/pledge/Standalone-Ships/Constellation-Mk-IV-Taurus"
+      ],
+      "lastVerified": "2026-12-23"
+    },
+    {
       "id": "constellation-mk-v-centaurus-10year-pledge-300-usd",
       "claim": "The Constellation Mk V Centaurus 10-Year standalone pledge costs $300 USD.",
       "status": "verified",
@@ -2872,6 +2899,52 @@
       "lastVerified": "2026-09-17"
     },
     {
+      "id": "sabre-comet-standalone-pledge-185-usd",
+      "claim": "The Aegis Sabre Comet standalone pledge costs $185 USD.",
+      "status": "verified",
+      "sources": [
+        "https://robertsspaceindustries.com/pledge/Standalone-Ships/Sabre-Comet"
+      ],
+      "lastVerified": "2026-12-23"
+    },
+    {
+      "id": "sabre-firebird-missile-launcher-loadout",
+      "claim": "The Sabre Firebird carries a bespoke launcher that holds 12 size 3 missiles, plus dual gatling cannons.",
+      "status": "verified",
+      "sources": [
+        "https://robertsspaceindustries.com/pledge/Standalone-Ships/Sabre-Firebird"
+      ],
+      "lastVerified": "2026-12-23"
+    },
+    {
+      "id": "sabre-firebird-standalone-pledge-185-usd",
+      "claim": "The Aegis Sabre Firebird standalone pledge costs $185 USD.",
+      "status": "verified",
+      "sources": [
+        "https://robertsspaceindustries.com/pledge/Standalone-Ships/Sabre-Firebird"
+      ],
+      "lastVerified": "2026-12-23"
+    },
+    {
+      "id": "sabre-manufacturer-aegis-dynamics",
+      "claim": "The Sabre is manufactured by Aegis Dynamics.",
+      "status": "verified",
+      "sources": [
+        "https://robertsspaceindustries.com/pledge/Standalone-Ships/Sabre",
+        "https://robertsspaceindustries.com/pledge/Standalone-Ships/Sabre-Peregrine"
+      ],
+      "lastVerified": "2026-12-23"
+    },
+    {
+      "id": "sabre-peregrine-standalone-pledge-185-usd",
+      "claim": "The Aegis Sabre Peregrine standalone pledge costs $185 USD.",
+      "status": "verified",
+      "sources": [
+        "https://robertsspaceindustries.com/pledge/Standalone-Ships/Sabre-Peregrine"
+      ],
+      "lastVerified": "2026-12-23"
+    },
+    {
       "id": "sabre-raven-ex-hybrid-design",
       "claim": "The Aegis Sabre Raven EX combines the firepower of the Sabre space superiority fighter with the stealth profile of the Raven.",
       "status": "verified",
@@ -2892,6 +2965,15 @@
         "https://robertsspaceindustries.com/comm-link/transmission/21332-Aegis-Sabre-Raven-EX"
       ],
       "lastVerified": "2026-09-27"
+    },
+    {
+      "id": "sabre-standalone-pledge-175-usd",
+      "claim": "The Aegis Sabre standalone pledge costs $175 USD.",
+      "status": "verified",
+      "sources": [
+        "https://robertsspaceindustries.com/pledge/Standalone-Ships/Sabre"
+      ],
+      "lastVerified": "2026-12-23"
     },
     {
       "id": "salvation-10-year-pledge-60-usd",
