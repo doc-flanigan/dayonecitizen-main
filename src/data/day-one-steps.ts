@@ -61,7 +61,7 @@ export const DAY_ONE_STEPS: DayOneStep[] = [
     short: 'Pick a package',
     title: 'The First Flight Pack: the one starter package',
     action:
-      'Get the First Flight Pack, the one starter package RSI sells. It is $60, and was on sale for $45 as of October 2026.',
+      'Get the First Flight Pack, the one starter package RSI sells. It lists at $60, and was on sale for $45 on December 24, 2026.',
     link: { href: '/day-one-citizen/install', label: 'Next: install the game' },
   },
   {

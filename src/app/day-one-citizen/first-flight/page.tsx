@@ -17,13 +17,13 @@ import { SITE, PERSON_ID, ORG_ID } from '@/lib/site'
 
 export const metadata: Metadata = {
   // Absolute: long enough (or already branded) that the " | Day One Citizen" suffix would push it past 60 characters.
-  title: { absolute: 'Star Citizen First Flight — Take Off & Land' },
+  title: { absolute: 'How to Take Off & Land in Star Citizen: First Flight' },
   description:
-    'Power on your ship, clear the hangar, master Star Citizen flight controls, make your first quantum jump, and land. Step-by-step with exact keybinds.',
+    'Press Right Alt + R to power on, then hold Space to take off. Tap N for landing gear. Follow each step of your first Star Citizen flight, with exact keys.',
   alternates: { canonical: '/day-one-citizen/first-flight' },
   openGraph: {
     images: ['/images/brand/og-image.png'],
-    title: 'Star Citizen First Flight Guide: Take Off, Fly & Land',
+    title: 'How to Take Off, Fly & Land in Star Citizen',
     description:
       'From powering on to quantum travel and landing — the complete first-flight walkthrough for new Star Citizen players.',
     url: '/day-one-citizen/first-flight',
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
 const articleJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Article',
-  headline: 'Star Citizen First Flight Guide: Take Off, Fly & Land',
+  headline: 'How to Take Off, Fly & Land in Star Citizen',
   description:
     'From powering on to quantum travel and landing — the complete first-flight walkthrough for new Star Citizen players.',
   author: { '@type': 'Person', '@id': PERSON_ID, name: SITE.author, url: `${SITE.url}/about` },
@@ -114,12 +114,21 @@ export default function FirstFlightPage() {
             </Link>
             <GuideProgress slug="first-flight" />
             <h1 className="heading-display mt-2 text-3xl sm:text-5xl">
-              Your first flight
+              Your first flight in Star Citizen: take off, fly and land
             </h1>
             <p className="mt-4 max-w-2xl text-base text-muted">
-              Power on. Lift off. Clear the hangar door. Burn for orbit. Here is the
-              complete first-flight sequence — from the cockpit seat to your first{' '}
-              <Term name="Quantum Travel">quantum jump</Term> and back to a safe landing.
+              To take off in Star Citizen, sit in the pilot seat and press Right Alt + R.
+              Wait for the display to load, then hold Space to rise. Tap N to raise the
+              landing gear once you are clear. The steps below also cover your first{' '}
+              <Term name="Quantum Travel">quantum jump</Term>, which is long-distance
+              travel, and a safe landing.
+            </p>
+            <p className="mt-3 max-w-2xl text-sm text-muted">
+              Shopping for the game instead? See what is in the{' '}
+              <Link href="/day-one-citizen/starter-package" className="text-gold underline-offset-4 hover:underline">
+                Star Citizen First Flight Pack
+              </Link>
+              , the starter package RSI sells.
             </p>
           </div>
         </header>
@@ -129,7 +138,7 @@ export default function FirstFlightPage() {
           <HelpNightCard />
 
           <section>
-            <h2 className="heading-display text-2xl sm:text-3xl">Powering on your ship</h2>
+            <h2 className="heading-display text-2xl sm:text-3xl">How to power on your ship</h2>
             <div className="mt-5 space-y-4 text-base leading-relaxed text-starwhite/85">
               <p>
                 Once seated in the cockpit, your ship is off. The HUD is dark. Here is the
@@ -150,7 +159,7 @@ export default function FirstFlightPage() {
           </section>
 
           <section>
-            <h2 className="heading-display text-2xl sm:text-3xl">Taking off from the hangar</h2>
+            <h2 className="heading-display text-2xl sm:text-3xl">How to take off in Star Citizen</h2>
             <div className="mt-5 space-y-4 text-base leading-relaxed text-starwhite/85">
               <p>
                 This is where new pilots crash most often. The hangar is enclosed — walls,
@@ -204,7 +213,7 @@ export default function FirstFlightPage() {
           </section>
 
           <section>
-            <h2 className="heading-display text-2xl sm:text-3xl">Basic flight controls</h2>
+            <h2 className="heading-display text-2xl sm:text-3xl">Basic Star Citizen flight controls</h2>
             <div className="mt-5 space-y-4 text-base leading-relaxed text-starwhite/85">
               <p>
                 Star Citizen uses a &ldquo;coupled mode&rdquo; by default — the{' '}
@@ -345,7 +354,7 @@ export default function FirstFlightPage() {
           </section>
 
           <section>
-            <h2 className="heading-display text-2xl sm:text-3xl">Landing your ship</h2>
+            <h2 className="heading-display text-2xl sm:text-3xl">How to land in Star Citizen</h2>
             <div className="mt-5 space-y-4 text-base leading-relaxed text-starwhite/85">
               <p>
                 Landing is the other place new pilots have trouble. Patience and low speed
@@ -523,8 +532,21 @@ export default function FirstFlightPage() {
               The rest of Star Citizen is just adding layers to this foundation.
             </p>
             <p className="mt-4 text-base text-starwhite/85">
-              If you have not bought the game yet, use a{' '}
-              <Term name="Referral Code">referral code</Term> at signup to start with 50,000
+              Not bought the game yet? Compare the{' '}
+              <Link href="/day-one-citizen/starter-package" className="text-gold underline-offset-4 hover:underline">
+                Star Citizen starter pack
+              </Link>{' '}
+              with{' '}
+              <a
+                href="https://freeflyevent.com/is-star-citizen-free"
+                className="text-gold underline-offset-4 hover:underline"
+              >
+                the times Star Citizen is free to play
+              </a>.
+            </p>
+            <p className="mt-4 text-base text-starwhite/85">
+              When you create your account, use a{' '}
+              <Term name="Referral Code">referral code</Term> to start with 50,000
               free <Term name="UEC">UEC</Term>. o7, pilot.
             </p>
             <div className="mt-6">

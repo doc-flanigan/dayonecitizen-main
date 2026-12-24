@@ -15,9 +15,10 @@ import SourceLink from '@/components/SourceLink'
 import { SITE, PERSON_ID, ORG_ID } from '@/lib/site'
 
 export const metadata: Metadata = {
-  title: 'Star Citizen First Flight Pack (2026)',
+  // Absolute: the " | Day One Citizen" suffix would push it past 60 characters.
+  title: { absolute: 'Star Citizen Starter Pack: What’s in the First Flight Pack' },
   description:
-    'RSI now sells one Star Citizen starter package, the First Flight Pack: $60, often on sale for $45. See what is in it and the three loaner ships.',
+    'RSI sells one Star Citizen starter package: the First Flight Pack, $60 list price. See what you get, the three loaner ships, and what to skip.',
   alternates: {
     canonical: '/day-one-citizen/starter-package',
     languages: {
@@ -28,9 +29,9 @@ export const metadata: Metadata = {
   },
   openGraph: {
     images: ['/images/brand/og-image.png'],
-    title: 'Star Citizen First Flight Pack: The One Starter Package',
+    title: 'Star Citizen Starter Pack: What’s in the First Flight Pack',
     description:
-      'One package. One starter ship. Three loaner ships to try mining, salvage and cargo. Here is what the First Flight Pack includes.',
+      'RSI sells one starter package. It has one starter ship, plus three loaner ships to try mining, salvage and cargo.',
     url: '/day-one-citizen/starter-package',
     type: 'article',
   },
@@ -41,9 +42,9 @@ export const metadata: Metadata = {
 const articleJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Article',
-  headline: 'Star Citizen First Flight Pack: The One Starter Package',
+  headline: 'Star Citizen Starter Pack: What’s in the First Flight Pack',
   description:
-    'One package. One starter ship. Three loaner ships to try mining, salvage and cargo. Here is what the First Flight Pack includes.',
+    'RSI sells one starter package. It has one starter ship, plus three loaner ships to try mining, salvage and cargo.',
   author: { '@type': 'Person', '@id': PERSON_ID, name: SITE.author, url: `${SITE.url}/about` },
   publisher: { '@type': 'Organization', '@id': ORG_ID, name: SITE.name, url: SITE.url },
   mainEntityOfPage: `${SITE.url}/day-one-citizen/starter-package`,
@@ -58,10 +59,10 @@ const faqJsonLd = {
   mainEntity: [
     {
       '@type': 'Question',
-      name: 'What is the best starter package in Star Citizen?',
+      name: 'What is the best starter pack in Star Citizen?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'There is only one now: the Star Citizen First Flight Pack. RSI lists it at $60, and it was on sale for $45 (25% off) as of October 2026. It includes the Aurora Mk II starter ship, six months of insurance, a self-land hangar, 10,000 UEC and the game download.',
+        text: 'There is only one now: the Star Citizen First Flight Pack. RSI lists it at $60, and it was on sale for $45 (25% off) on December 24, 2026. It includes the Aurora Mk II starter ship, six months of insurance, a self-land hangar, 10,000 UEC and the game download.',
       },
     },
     {
@@ -69,7 +70,7 @@ const faqJsonLd = {
       name: 'How much is a Star Citizen starter package?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: "The First Flight Pack lists at $60. As of October 2026 it was on sale for $45. Sales come and go, so check the RSI pledge store for today's price. It is the only game package RSI sells.",
+        text: "The First Flight Pack lists at $60. It was on sale for $45 on December 24, 2026. Sales come and go, so check the RSI pledge store for today's price. It is the only game package RSI sells.",
       },
     },
     {
@@ -93,7 +94,7 @@ const faqJsonLd = {
       name: 'Should I wait for a sale to buy Star Citizen?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'You do not have to. The First Flight Pack is sometimes discounted, but nobody can promise when. Buy only the game package, and skip big ships bought in sale hype. If you want to try the game first, watch for a Free Fly. The Intergalactic Aerospace Expo has had one in each of the last four years.',
+        text: 'You do not have to. The First Flight Pack is sometimes discounted, but nobody can promise when. Buy only the game package, and skip big ships bought in sale hype. If you want to try the game first, watch for a Free Fly. The Intergalactic Aerospace Expo has had one in each of the last five years.',
       },
     },
     {
@@ -101,7 +102,7 @@ const faqJsonLd = {
       name: 'When is the Star Citizen Anniversary sale?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'CIG has held an Anniversary sale in November since 2013. We have not seen official 2026 Anniversary sale dates yet. The Intergalactic Aerospace Expo 2956 is confirmed for November 13 to 27, 2026, at New Babbage. More on freeflyevent.com.',
+        text: 'CIG has held an Anniversary sale in late November since 2013. We have not seen official dates for the next one. The Intergalactic Aerospace Expo, a ship show, is also held in November. The 2026 show ran from November 13 to 27.',
       },
     },
   ],
@@ -135,12 +136,13 @@ export default function StarterPackagePage() {
             </Link>
             <GuideProgress slug="starter-package" />
             <h1 className="heading-display mt-2 text-3xl sm:text-5xl">
-              The Star Citizen First Flight Pack
+              Star Citizen starter pack: the First Flight Pack
             </h1>
             <p className="mt-4 max-w-2xl text-base text-muted">
-              The <Term name="RSI">RSI</Term> store now sells one starter
-              package. It is called the First Flight Pack. Here is what is in
-              it, what the three loaner ships are for, and what to buy later.
+              <Term name="RSI">RSI</Term> now sells one Star Citizen starter pack: the First Flight
+              Pack. It is the only <Term name="Game Package">game package</Term>{' '}
+              in the official store. Here is what it costs,
+              what you get, and what to skip.
             </p>
             <p className="mt-3 text-sm">
               <Link
@@ -160,8 +162,8 @@ export default function StarterPackagePage() {
 
           <section>
             <p className="rounded-2xl border border-gold/30 bg-gold/5 p-4 text-sm leading-relaxed text-starwhite/85">
-              <strong className="text-starwhite">Updated October 2026:</strong>{' '}
-              RSI now sells one starter package. The older Citizen Starter,
+              <strong className="text-starwhite">Checked December 24, 2026:</strong>{' '}
+              RSI sells one starter package. The older Citizen Starter,
               Mustang Alpha, Aurora MR, Avenger Titan and other starter packs
               are no longer sold as game packages. If an older guide told you to
               choose between several packs, this page replaces it.{' '}
@@ -172,10 +174,11 @@ export default function StarterPackagePage() {
           </section>
 
           <section>
-            <p className="max-w-2xl text-base leading-relaxed text-starwhite/85">
-              <strong className="text-starwhite">Want to play Star Citizen?
-              Get the First Flight Pack.</strong>{' '}
-              It lists at $60 and was on sale for $45 as of October 2026. It
+            <h2 className="heading-display text-2xl sm:text-3xl">Which Star Citizen starter package should you buy?</h2>
+            <p className="mt-5 max-w-2xl text-base leading-relaxed text-starwhite/85">
+              <strong className="text-starwhite">Buy the First Flight Pack.
+              There is no other starter package to compare.</strong>{' '}
+              It lists at $60 and was on sale for $45 on December 24, 2026. It
               comes with the <Term name="Aurora">Aurora Mk II</Term> and six
               months of insurance. It also lets you try three more ships for
               thirty days.{' '}
@@ -183,10 +186,19 @@ export default function StarterPackagePage() {
                 Official RSI store page
               </SourceLink>
             </p>
+            <p className="mt-4 max-w-2xl text-base leading-relaxed text-starwhite/85">
+              Hoping to play without paying? Our sister site explains{' '}
+              <a
+                href="https://freeflyevent.com/is-star-citizen-free"
+                className="text-gold underline-offset-4 hover:underline"
+              >
+                whether Star Citizen is free
+              </a>.
+            </p>
           </section>
 
           <section>
-            <h2 className="heading-display text-2xl sm:text-3xl">What is in the First Flight Pack</h2>
+            <h2 className="heading-display text-2xl sm:text-3xl">What is in the Star Citizen First Flight Pack?</h2>
             <div className="mt-5 space-y-4 text-base leading-relaxed text-starwhite/85">
               <p>
                 RSI&rsquo;s store lists these items in the pack:
@@ -264,11 +276,11 @@ export default function StarterPackagePage() {
           </section>
 
           <section>
-            <h2 className="heading-display text-2xl sm:text-3xl">What happened to the old packages?</h2>
+            <h2 className="heading-display text-2xl sm:text-3xl">What happened to the old Star Citizen starter packs?</h2>
             <div className="mt-5 space-y-4 text-base leading-relaxed text-starwhite/85">
               <p>
                 RSI used to sell several starter packages. Each one came with a
-                different ship. As of October 2026, the store&rsquo;s game
+                different ship. As of December 2026, the store&rsquo;s game
                 package list shows only the First Flight Pack. The older pack
                 pages no longer load.
               </p>
@@ -350,13 +362,12 @@ export default function StarterPackagePage() {
                 </SourceLink>
               </p>
               <p>
-                CIG has confirmed IAE 2956 for November 13 to 27, 2026, at New
-                Babbage on microTech.{' '}
+                The latest show, IAE 2956, ran from November 13 to 27, 2026.{' '}
                 <SourceLink href="https://robertsspaceindustries.com/en/comm-link/transmission/21389-Countdown-To-IAE-2956">
                   Official RSI blog post
                 </SourceLink>{' '}
-                We have not seen official dates for a 2026 Anniversary sale yet.
-                For the full IAE schedule, see{' '}
+                We have not seen official dates for the next Anniversary sale.
+                For the next chance to play free, see{' '}
                 <a
                   href="https://freeflyevent.com/next-free-fly"
                   className="text-gold underline-offset-4 hover:underline"
@@ -368,13 +379,16 @@ export default function StarterPackagePage() {
               <h3 className="pt-2 text-lg font-semibold text-starwhite">Try it free first</h3>
               <p>
                 IAE has run as a <Term name="Free Fly">Free Fly</Term> in each of
-                the last four years. During a Free Fly, anyone with a free RSI
+                the last five years. During a Free Fly, anyone with a free RSI
                 account can play the live game. No purchase is needed.{' '}
                 <SourceLink href="https://robertsspaceindustries.com/en/comm-link/transmission/20861-Intergalactic-Aerospace-Expo-2955-Free-Fly-And-Manufacturer-Schedule">
                   Official RSI blog post
                 </SourceLink>{' '}
-                The 2955 event ran from November 20 to December 3, 2025. The
-                earlier three are here:{' '}
+                The posts for the other four shows are here:{' '}
+                <SourceLink href="https://robertsspaceindustries.com/en/comm-link/transmission/21389-Countdown-To-IAE-2956">
+                  2956
+                </SourceLink>
+                ,{' '}
                 <SourceLink href="https://robertsspaceindustries.com/en/comm-link/transmission/20281-Intergalactic-Aerospace-Expo-2954-Free-Fly">
                   2954
                 </SourceLink>
@@ -386,13 +400,20 @@ export default function StarterPackagePage() {
                 <SourceLink href="https://robertsspaceindustries.com/en/comm-link/transmission/18975-Intergalactic-Aerospace-Expo-2952-Free-Fly">
                   2952
                 </SourceLink>
-                . No one can promise a Free Fly this year, so check before you buy.
+                . Outside Free Fly events, you need a game package to play. Here is the
+                full answer on{' '}
+                <a
+                  href="https://freeflyevent.com/is-star-citizen-free"
+                  className="text-gold underline-offset-4 hover:underline"
+                >
+                  when Star Citizen is free to play
+                </a>.
               </p>
 
               <h3 className="pt-2 text-lg font-semibold text-starwhite">What to buy, and what to skip</h3>
               <p>
                 If you buy, buy only the game package. The First Flight Pack
-                lists at $60 and was on sale for $45 as of October 2026.
+                lists at $60 and was on sale for $45 on December 24, 2026.
                 It comes with the <Term name="Aurora">Aurora Mk II</Term>, six
                 months of ship insurance, and 10,000 <Term name="UEC">UEC</Term>.{' '}
                 <SourceLink href="https://robertsspaceindustries.com/en/pledge/Packages/Star-Citizen-First-Flight-Pack">
@@ -462,22 +483,22 @@ export default function StarterPackagePage() {
             <div className="mt-6 space-y-6">
               <div className="card-surface rounded-lg p-5 border border-white/5">
                 <h3 className="font-semibold text-starwhite mb-2">
-                  What is the best starter package?
+                  What is the best starter pack in Star Citizen?
                 </h3>
                 <p className="text-starwhite/70 text-sm leading-relaxed">
                   There is only one now: the First Flight Pack. It lists at
-                  $60 and was on sale for $45 as of October 2026. It includes the
+                  $60 and was on sale for $45 on December 24, 2026. It includes the
                   Aurora Mk II, six months of insurance, a self-land hangar,
                   10,000 UEC and the game download.
                 </p>
               </div>
               <div className="card-surface rounded-lg p-5 border border-white/5">
                 <h3 className="font-semibold text-starwhite mb-2">
-                  How much does a starter package cost?
+                  How much is a Star Citizen starter package?
                 </h3>
                 <p className="text-starwhite/70 text-sm leading-relaxed">
-                  $60 list, often on sale for $45. Sales come and go, so check
-                  the RSI pledge store for today&rsquo;s price.
+                  The First Flight Pack lists at $60. It was on sale for $45 on
+                  December 24, 2026. Sales come and go, so check the RSI pledge store for today&rsquo;s price.
                 </p>
               </div>
               <div className="card-surface rounded-lg p-5 border border-white/5">
@@ -509,7 +530,7 @@ export default function StarterPackagePage() {
                   but nobody can promise when. Buy only the game package,
                   and skip big ships bought in sale hype. If you want to try the
                   game first, watch for a Free Fly. The Intergalactic Aerospace
-                  Expo has had one in each of the last four years.{' '}
+                  Expo has had one in each of the last five years.{' '}
                   <a href="#sale" className="text-gold underline-offset-4 hover:underline">
                     More on buying during a sale
                   </a>
@@ -520,16 +541,10 @@ export default function StarterPackagePage() {
                   When is the Star Citizen Anniversary sale?
                 </h3>
                 <p className="text-starwhite/70 text-sm leading-relaxed">
-                  CIG has held an Anniversary sale in November since 2013. We
-                  have not seen official 2026 Anniversary sale dates yet. The
-                  Intergalactic Aerospace Expo 2956 is confirmed for November
-                  13 to 27, 2026, at New Babbage. More on{' '}
-                  <a
-                    href="https://freeflyevent.com/next-free-fly"
-                    className="text-gold underline-offset-4 hover:underline"
-                  >
-                    freeflyevent.com
-                  </a>.
+                  CIG has held an Anniversary sale in late November since 2013.
+                  We have not seen official dates for the next one. The
+                  Intergalactic Aerospace Expo, a ship show, is also held in
+                  November. The 2026 show ran from November 13 to 27.
                 </p>
               </div>
             </div>
