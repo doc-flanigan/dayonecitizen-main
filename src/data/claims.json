@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-23",
+  "generated": "2026-12-24",
   "claims": [
     {
       "id": "100i-10-year-pledge-50-usd",
@@ -127,6 +127,24 @@
         "https://robertsspaceindustries.com/pledge/Standalone-Ships/Apollo-Triage-10-Year"
       ],
       "lastVerified": "2026-11-14"
+    },
+    {
+      "id": "archimedes-deck-the-hull-paint-5-usd",
+      "claim": "The Archimedes Deck the Hull paint for the Kruger P-72 Archimedes is sold as a standalone pledge in the RSI store for 5 USD.",
+      "status": "verified",
+      "sources": [
+        "https://robertsspaceindustries.com/pledge/Paint/Archimedes-Deck-The-Hull-Paint"
+      ],
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "id": "archimedes-icebreak-paint-5-usd",
+      "claim": "The Archimedes IceBreak paint for the Kruger P-72 Archimedes is sold as a standalone pledge in the RSI store for 5 USD.",
+      "status": "verified",
+      "sources": [
+        "https://robertsspaceindustries.com/pledge/Paint/Archimedes-IceBreak-Paint"
+      ],
+      "lastVerified": "2026-12-24"
     },
     {
       "id": "ares-inferno-10-year-pledge-250-usd",
@@ -469,6 +487,33 @@
       "lastVerified": "2026-12-22"
     },
     {
+      "id": "constellation-mk-iv-aquila-includes-ursa-rover",
+      "claim": "The Constellation Mk IV Aquila carries an onboard Ursa rover for planetary exploration.",
+      "status": "verified",
+      "sources": [
+        "https://robertsspaceindustries.com/pledge/Standalone-Ships/Constellation-Mk-IV-Aquila"
+      ],
+      "lastVerified": "2026-12-23"
+    },
+    {
+      "id": "constellation-mk-iv-aquila-standalone-pledge-315-usd",
+      "claim": "The standalone Constellation Mk IV Aquila pledge costs 315 USD on the RSI Pledge Store.",
+      "status": "verified",
+      "sources": [
+        "https://robertsspaceindustries.com/pledge/Standalone-Ships/Constellation-Mk-IV-Aquila"
+      ],
+      "lastVerified": "2026-12-23"
+    },
+    {
+      "id": "constellation-mk-iv-taurus-standalone-pledge-200-usd",
+      "claim": "The standalone Constellation Mk IV Taurus pledge costs 200 USD on the RSI Pledge Store.",
+      "status": "verified",
+      "sources": [
+        "https://robertsspaceindustries.com/pledge/Standalone-Ships/Constellation-Mk-IV-Taurus"
+      ],
+      "lastVerified": "2026-12-23"
+    },
+    {
       "id": "constellation-mk-v-centaurus-10year-pledge-300-usd",
       "claim": "The Constellation Mk V Centaurus 10-Year standalone pledge costs $300 USD.",
       "status": "verified",
@@ -736,6 +781,15 @@
         "https://robertsspaceindustries.com/pledge/Standalone-Ships/Cyclone-TR-10-Year"
       ],
       "lastVerified": "2026-11-23"
+    },
+    {
+      "id": "derivation-bundle-warbond-contents",
+      "claim": "The Derivation Bundle Warbond includes the Quirinus Tech Palatino armor, the Kastak Arms Verdict LMG, and a matching paint for the Aegis Sabre series.",
+      "status": "verified",
+      "sources": [
+        "https://robertsspaceindustries.com/pledge/Gear/Derivation-Bundle-Warbond"
+      ],
+      "lastVerified": "2026-12-24"
     },
     {
       "id": "dlss-recommended-nvidia-cards",
@@ -1280,6 +1334,24 @@
         "https://robertsspaceindustries.com/pledge/Standalone-Ships/Gladiator-10-Year"
       ],
       "lastVerified": "2026-11-21"
+    },
+    {
+      "id": "gladius-deck-the-hull-paint-7-usd",
+      "claim": "The Aegis Gladius Deck the Hull paint is sold as a standalone pledge in the RSI store for 7 USD.",
+      "status": "verified",
+      "sources": [
+        "https://robertsspaceindustries.com/pledge/Paint/Gladius-Deck-The-Hull-Paint"
+      ],
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "id": "gladius-icebreak-paint-7-usd",
+      "claim": "The Aegis Gladius IceBreak paint is sold as a standalone pledge in the RSI store for 7 USD.",
+      "status": "verified",
+      "sources": [
+        "https://robertsspaceindustries.com/pledge/Paint/Gladius-IceBreak-Paint"
+      ],
+      "lastVerified": "2026-12-24"
     },
     {
       "id": "golem-10-year-pledge-60-usd",
@@ -2282,6 +2354,24 @@
       "lastVerified": "2026-11-18"
     },
     {
+      "id": "origin-400i-deck-the-hull-paint-11-usd",
+      "claim": "The Origin 400i Deck the Hull paint is sold as a standalone pledge in the RSI store for 11 USD.",
+      "status": "verified",
+      "sources": [
+        "https://robertsspaceindustries.com/pledge/Paint/400i-Deck-The-Hull-Paint"
+      ],
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "id": "origin-400i-icebreak-paint-11-usd",
+      "claim": "The 400i IceBreak paint for the Origin 400i is sold as a standalone pledge in the RSI store for 11 USD.",
+      "status": "verified",
+      "sources": [
+        "https://robertsspaceindustries.com/pledge/Paint/400i-IceBreak-Paint"
+      ],
+      "lastVerified": "2026-12-24"
+    },
+    {
       "id": "origin-85x-10-year-pledge-50-usd",
       "claim": "The Origin 85x 10-Year standalone pledge costs 50 USD.",
       "status": "verified",
@@ -2497,7 +2587,7 @@
       "sources": [
         "https://support.robertsspaceindustries.com/hc/en-us/articles/115013195927-Public-Test-Universe-PTU-FAQ"
       ],
-      "lastVerified": "2026-12-21"
+      "lastVerified": "2026-12-24"
     },
     {
       "id": "pyro-lawless-no-uee-law-enforcement",
@@ -2872,15 +2962,62 @@
       "lastVerified": "2026-09-17"
     },
     {
-      "id": "sabre-raven-ex-hybrid-design",
-      "claim": "The Aegis Sabre Raven EX combines the firepower of the Sabre space superiority fighter with the stealth profile of the Raven.",
+      "id": "sabre-comet-standalone-pledge-185-usd",
+      "claim": "The Aegis Sabre Comet standalone pledge costs $185 USD.",
       "status": "verified",
+      "sources": [
+        "https://robertsspaceindustries.com/pledge/Standalone-Ships/Sabre-Comet"
+      ],
+      "lastVerified": "2026-12-23"
+    },
+    {
+      "id": "sabre-firebird-missile-launcher-loadout",
+      "claim": "The Sabre Firebird carries a bespoke launcher that holds 12 size 3 missiles, plus dual gatling cannons.",
+      "status": "verified",
+      "sources": [
+        "https://robertsspaceindustries.com/pledge/Standalone-Ships/Sabre-Firebird"
+      ],
+      "lastVerified": "2026-12-23"
+    },
+    {
+      "id": "sabre-firebird-standalone-pledge-185-usd",
+      "claim": "The Aegis Sabre Firebird standalone pledge costs $185 USD.",
+      "status": "verified",
+      "sources": [
+        "https://robertsspaceindustries.com/pledge/Standalone-Ships/Sabre-Firebird"
+      ],
+      "lastVerified": "2026-12-23"
+    },
+    {
+      "id": "sabre-manufacturer-aegis-dynamics",
+      "claim": "The Sabre is manufactured by Aegis Dynamics.",
+      "status": "verified",
+      "sources": [
+        "https://robertsspaceindustries.com/pledge/Standalone-Ships/Sabre",
+        "https://robertsspaceindustries.com/pledge/Standalone-Ships/Sabre-Peregrine"
+      ],
+      "lastVerified": "2026-12-23"
+    },
+    {
+      "id": "sabre-peregrine-standalone-pledge-185-usd",
+      "claim": "The Aegis Sabre Peregrine standalone pledge costs $185 USD.",
+      "status": "verified",
+      "sources": [
+        "https://robertsspaceindustries.com/pledge/Standalone-Ships/Sabre-Peregrine"
+      ],
+      "lastVerified": "2026-12-23"
+    },
+    {
+      "id": "sabre-raven-ex-hybrid-design",
+      "claim": "The Aegis Sabre Raven EX combines the firepower of the Sabre space superiority fighter with the refined silhouette of the Raven.",
+      "status": "verified",
+      "correction": "Wording changed 2026-12-24: the claim previously said the EX has the stealth profile of the Raven. The official store page and comm-link 21332 instead describe the Raven refined silhouette and never mention stealth. Previous wording: 'combines the firepower of the Sabre space superiority fighter with the stealth profile of the Raven.'",
       "sources": [
         "https://robertsspaceindustries.com/pledge/Standalone-Ships/Sabre-Raven-EX-Warbond",
         "https://robertsspaceindustries.com/pledge/Standalone-Ships/Sabre-Raven-EX",
         "https://robertsspaceindustries.com/comm-link/transmission/21332-Aegis-Sabre-Raven-EX"
       ],
-      "lastVerified": "2026-09-16"
+      "lastVerified": "2026-12-24"
     },
     {
       "id": "sabre-raven-ex-quantum-dampener",
@@ -2891,7 +3028,16 @@
         "https://robertsspaceindustries.com/pledge/Standalone-Ships/Sabre-Raven-EX",
         "https://robertsspaceindustries.com/comm-link/transmission/21332-Aegis-Sabre-Raven-EX"
       ],
-      "lastVerified": "2026-09-27"
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "id": "sabre-standalone-pledge-175-usd",
+      "claim": "The Aegis Sabre standalone pledge costs $175 USD.",
+      "status": "verified",
+      "sources": [
+        "https://robertsspaceindustries.com/pledge/Standalone-Ships/Sabre"
+      ],
+      "lastVerified": "2026-12-23"
     },
     {
       "id": "salvation-10-year-pledge-60-usd",
@@ -3674,6 +3820,24 @@
         "https://robertsspaceindustries.com/en/comm-link/engineering/16292-Q-A-UEE-Land-Claim-Licenses"
       ],
       "lastVerified": "2026-07-15"
+    },
+    {
+      "id": "ursa-deck-the-hull-paint-5-usd",
+      "claim": "The Ursa Deck the Hull paint for the Ursa is sold as a standalone pledge in the RSI store for 5 USD.",
+      "status": "verified",
+      "sources": [
+        "https://robertsspaceindustries.com/pledge/Paint/Ursa-Deck-The-Hull-Paint"
+      ],
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "id": "ursa-icebreak-paint-5-usd",
+      "claim": "The Ursa IceBreak paint for the Ursa is sold as a standalone pledge in the RSI store for 5 USD.",
+      "status": "verified",
+      "sources": [
+        "https://robertsspaceindustries.com/pledge/Paint/Ursa-IceBreak-Paint"
+      ],
+      "lastVerified": "2026-12-24"
     },
     {
       "id": "ursa-medivac-10-year-pledge-60-usd",
