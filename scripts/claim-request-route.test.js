@@ -154,9 +154,9 @@ for (const body of [42, true, 'a string', [], ['a claim']]) {
 
 // `null` is valid JSON, so it passes the try/catch and then cannot be
 // destructured. Expected after a fix: 400 { ok: false }, like other bad bodies.
-test('KNOWN BUG: a JSON null body throws instead of returning 400', async (t) => {
+test('a JSON null body returns 400', async (t) => {
   const route = setup(t);
-  await assert.rejects(route.sendRaw('null'), TypeError);
+  await assertReply(await route.sendRaw('null'), 400, false);
   assert.equal(route.fetchMock.mock.callCount(), 0);
 });
 
@@ -307,21 +307,49 @@ test('returns 502 and logs when the webhook cannot be reached', async (t) => {
 // deleted webhook (404) or Discord rate limit (429) loses the claim while the
 // visitor is told it was sent. Expected after a fix: 502 { ok: false } and a log.
 for (const status of [400, 404, 429, 500]) {
-  test(`KNOWN BUG: webhook HTTP ${status} is reported as success`, async (t) => {
+  test(`webhook HTTP ${status} is reported as a failure`, async (t) => {
     const route = setup(t, { respond: async () => new Response(null, { status }) });
-    await assertReply(await route.send({ claim: 'A claim' }), 200, true);
+    await assertReply(await route.send({ claim: 'A claim' }), 502, false);
     assert.equal(route.fetchMock.mock.callCount(), 1);
-    assert.equal(route.errorMock.mock.callCount(), 0);
+    assert.equal(route.errorMock.mock.callCount(), 1);
   });
 }
 
 // The allowance is spent before delivery is attempted. After five failures the
 // sixth try is dropped but reported as sent. Expected after a fix: failed
 // deliveries do not count, so the sixth try reaches the webhook.
-test('KNOWN BUG: failed deliveries use up the allowance, then report false success', async (t) => {
-  const route = setup(t, { respond: async () => { throw new TypeError('fetch failed'); } });
+test('failed deliveries do not use up the allowance, so the sixth try is sent', async (t) => {
+  let calls = 0;
+  const route = setup(t, {
+    respond: async () => {
+      calls++;
+      if (calls <= 5) throw new TypeError('fetch failed');
+      return new Response(null, { status: 204 });
+    },
+  });
   for (let i = 0; i < 5; i++) {
     await assertReply(await route.send({ claim: 'A claim' }), 502, false);
+  }
+  await assertReply(await route.send({ claim: 'A claim' }), 200, true);
+  assert.equal(route.fetchMock.mock.callCount(), 6);
+});
+
+test('failed webhook HTTP responses do not use up the allowance', async (t) => {
+  let calls = 0;
+  const route = setup(t, {
+    respond: async () => new Response(null, { status: ++calls <= 5 ? 500 : 204 }),
+  });
+  for (let i = 0; i < 5; i++) {
+    await assertReply(await route.send({ claim: 'A claim' }), 502, false);
+  }
+  await assertReply(await route.send({ claim: 'A claim' }), 200, true);
+  assert.equal(route.fetchMock.mock.callCount(), 6);
+});
+
+test('successful deliveries still use up the allowance', async (t) => {
+  const route = setup(t);
+  for (let i = 0; i < 5; i++) {
+    await assertReply(await route.send({ claim: 'A claim' }), 200, true);
   }
   await assertReply(await route.send({ claim: 'A claim' }), 200, true);
   assert.equal(route.fetchMock.mock.callCount(), 5);

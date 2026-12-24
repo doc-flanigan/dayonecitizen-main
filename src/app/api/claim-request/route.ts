@@ -12,14 +12,22 @@ const RATE_WINDOW_MS = 10 * 60 * 1000
 const RATE_MAX = 5
 const recent = new Map<string, number[]>()
 
-function throttled(ip: string): boolean {
+function recentHits(ip: string): number[] {
   const now = Date.now()
-  const hits = (recent.get(ip) || []).filter((t) => now - t < RATE_WINDOW_MS)
-  if (hits.length >= RATE_MAX) return true
-  hits.push(now)
+  return (recent.get(ip) || []).filter((t) => now - t < RATE_WINDOW_MS)
+}
+
+// True when this IP has already used its allowance. Checking does not count
+// the request; only a delivered request is recorded, by recordHit().
+function throttled(ip: string): boolean {
+  return recentHits(ip).length >= RATE_MAX
+}
+
+function recordHit(ip: string): void {
+  const hits = recentHits(ip)
+  hits.push(Date.now())
   recent.set(ip, hits)
   if (recent.size > 5000) recent.clear() // memory guard
-  return false
 }
 
 export async function POST(req: NextRequest) {
@@ -27,6 +35,11 @@ export async function POST(req: NextRequest) {
   try {
     body = await req.json()
   } catch {
+    return NextResponse.json({ ok: false }, { status: 400 })
+  }
+
+  // null is valid JSON but cannot be destructured; arrays are never valid.
+  if (typeof body !== 'object' || body === null || Array.isArray(body)) {
     return NextResponse.json({ ok: false }, { status: 400 })
   }
 
@@ -54,8 +67,9 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ ok: false }, { status: 500 })
   }
 
+  let delivered = false
   try {
-    await fetch(webhook, {
+    const res = await fetch(webhook, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -73,9 +87,18 @@ export async function POST(req: NextRequest) {
         ],
       }),
     })
+    // fetch() only throws on network errors; an HTTP error still resolves.
+    if (!res.ok) {
+      console.error('[claim-request] webhook returned HTTP', res.status)
+      return NextResponse.json({ ok: false }, { status: 502 })
+    }
+    delivered = true
   } catch (err) {
     console.error('[claim-request] webhook error:', err)
     return NextResponse.json({ ok: false }, { status: 502 })
+  } finally {
+    // Failed deliveries do not use up the visitor's allowance.
+    if (delivered) recordHit(ip)
   }
 
   return NextResponse.json({ ok: true })
