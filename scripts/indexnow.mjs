@@ -2,7 +2,7 @@
  * IndexNow submitter — pings Bing/IndexNow with this site's URLs so new and
  * updated pages get crawled within minutes instead of days.
  *
- * Runs automatically as `postbuild` on Vercel PRODUCTION builds, and can be
+ * Runs automatically as `postbuild` on Vercel PRODUCTION builds only (local and CI builds skip it), and can be
  * run manually:
  *   node scripts/indexnow.mjs            -> submits every URL in /sitemap.xml
  *   node scripts/indexnow.mjs <url> ...  -> submits exactly those URLs
@@ -37,9 +37,11 @@ async function getSitemapUrls(base) {
 }
 
 async function main() {
-  // Only ping on production — skip Vercel preview/development builds.
-  if (process.env.VERCEL === '1' && process.env.VERCEL_ENV !== 'production') {
-    console.log('[indexnow] skipped (non-production Vercel build)');
+  // Only ping on Vercel PRODUCTION builds. Vercel sets VERCEL=1 on every build
+  // and VERCEL_ENV to production, preview, or development. Local builds and CI
+  // (GitHub Actions) set neither, so they skip instead of submitting live URLs.
+  if (process.env.VERCEL !== '1' || process.env.VERCEL_ENV !== 'production') {
+    console.log('[indexnow] skipped (not a Vercel production build)');
     return;
   }
 
