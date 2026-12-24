@@ -301,7 +301,17 @@ function buildCommonFaq(bonusActive: boolean): FaqItem[] {
     },
     {
       q: 'Are there Star Citizen promo codes or discount codes?',
-      a: "Not for discounts. RSI's official program pages describe only the referral bonus: 50,000 UEC tied to a new account. A referral code does not lower the price of a game package. The 'discount code' listings on coupon sites have no official RSI source.",
+      a: 'A referral code does not lower the price of a game package. Coupon, promo, discount, and redeem codes are covered on the redeem codes page.',
+      node: (
+        <>
+          A referral code does not lower the price of a game package. Coupon,
+          promo, discount, and redeem codes are covered on the{' '}
+          <Link href="/beyond-the-basics/redeem-codes" className={link}>
+            redeem codes page
+          </Link>
+          .
+        </>
+      ),
     },
     {
       q: 'Does the referral code work during a Free Fly event?',

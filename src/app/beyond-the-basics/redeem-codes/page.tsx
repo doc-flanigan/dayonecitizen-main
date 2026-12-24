@@ -31,6 +31,8 @@ const HARDWARE_CODES =
   'https://support.robertsspaceindustries.com/hc/en-us/articles/42678242845591-Deprecation-of-Hardware-Promotional-Codes'
 const PIRATE_WEEK =
   'https://robertsspaceindustries.com/en/comm-link/transmission/21285-Pirate-Week-2026'
+const SUBSCRIBER_COUPONS =
+  'https://support.robertsspaceindustries.com/hc/en-us/articles/115013374428-Subscriber-Discount-Coupons'
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -68,13 +70,18 @@ const link = 'text-gold underline-offset-4 hover:underline'
 const FAQ: FaqItem[] = [
   {
     q: 'Is there a Star Citizen coupon code for 2026?',
-    a: "We know of no official one. RSI's referral program pages describe a signup bonus, not a coupon or a percent-off code. Treat any coupon site that promises money off as unconfirmed.",
+    a: "We know of no public one. RSI's referral program pages describe a signup bonus, not a coupon or a percent-off code. RSI does give one-time discount coupons to accounts that keep a paid subscription long enough, and those coupons stay on that account. Treat any coupon site that promises money off as unconfirmed.",
     node: (
       <>
-        We know of no official one. RSI&rsquo;s referral program pages describe a
-        signup bonus, not a coupon or a percent-off code. Treat any coupon site
-        that promises money off as unconfirmed.{' '}
-        <SourceLink href={REFERRAL_FAQ}>Official RSI support article</SourceLink>
+        We know of no public one. RSI&rsquo;s referral program pages describe a
+        signup bonus, not a coupon or a percent-off code.{' '}
+        <SourceLink href={REFERRAL_FAQ}>Official RSI support article</SourceLink>{' '}
+        RSI does give one-time discount coupons to accounts that keep a paid
+        subscription long enough, and those coupons stay on that account.{' '}
+        <SourceLink href={SUBSCRIBER_COUPONS}>
+          Official RSI support article
+        </SourceLink>{' '}
+        Treat any coupon site that promises money off as unconfirmed.
       </>
     ),
   },
@@ -200,8 +207,8 @@ export default function RedeemCodesPage() {
                 <tbody className="divide-y divide-white/5 align-top">
                   <tr>
                     <th scope="row" className="py-3 pr-4 font-semibold text-starwhite">Coupon or discount code</th>
-                    <td className="py-3 pr-4">None we know of</td>
-                    <td className="py-3">Check the RSI store for a sale instead</td>
+                    <td className="py-3 pr-4">No public code we know of</td>
+                    <td className="py-3">Check the RSI store for a sale, or see subscriber coupons below</td>
                   </tr>
                   <tr>
                     <th scope="row" className="py-3 pr-4 font-semibold text-starwhite">Gift code</th>
@@ -233,7 +240,8 @@ export default function RedeemCodesPage() {
               found no official source for them.
             </p>
             <p className="text-starwhite/80 mb-4 leading-relaxed">
-              There are two honest ways to spend less, and neither needs a coupon:
+              There are two honest ways for anyone to spend less, and neither
+              needs a coupon:
             </p>
             <ul className="list-disc pl-6 mb-8 space-y-2 text-starwhite/80">
               <li>
@@ -264,6 +272,42 @@ export default function RedeemCodesPage() {
                 .
               </li>
             </ul>
+
+            <h2 className="font-display text-2xl font-bold text-gold mt-10 mb-4">
+              Subscriber discount coupons
+            </h2>
+            <p className="text-starwhite/80 mb-4 leading-relaxed">
+              RSI does use the word coupon for one thing: a subscriber discount
+              coupon. It is a one-time coupon given to an account that has kept
+              one paid RSI subscription plan for a set time.{' '}
+              <SourceLink href={SUBSCRIBER_COUPONS}>
+                Official RSI support article
+              </SourceLink>
+            </p>
+            <ul className="list-disc pl-6 mb-4 space-y-2 text-starwhite/80">
+              <li>
+                Centurion subscribers get ten percent off, up to a maximum of
+                fifty dollars, after each twelve months of subscription time.
+              </li>
+              <li>
+                Imperator subscribers get twenty percent off, up to a maximum of
+                one hundred dollars, after each six months of subscription time.
+              </li>
+            </ul>
+            <p className="text-starwhite/80 mb-4 leading-relaxed">
+              The coupon belongs to the account that earned it. It is not a
+              public code that anyone can copy. To use it, add items to your
+              cart, then enter the coupon under Add a coupon before you start
+              entering payment details.{' '}
+              <SourceLink href={SUBSCRIBER_COUPONS}>
+                Official RSI support article
+              </SourceLink>
+            </p>
+            <p className="text-starwhite/80 mb-8 leading-relaxed">
+              Subscriber coupons cannot be used on merchandise, event tickets,
+              subscriptions, add-ons, or ship modules. A coupon does not stack
+              with a store sale, and only one coupon applies to an order.
+            </p>
 
             <h2 className="font-display text-2xl font-bold text-gold mt-10 mb-4">
               How to redeem a Star Citizen promo code
