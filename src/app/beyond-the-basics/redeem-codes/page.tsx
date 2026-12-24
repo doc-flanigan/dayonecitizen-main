@@ -1,23 +1,36 @@
 import { pageDates } from '@/lib/page-dates'
 import type { Metadata } from 'next'
+import type { ReactNode } from 'react'
 import Link from '@/components/Link'
 import { ArrowLeft } from 'lucide-react'
 import NavBar from '@/components/NavBar'
 import Footer from '@/components/Footer'
 import PageSources from '@/components/PageSources'
 import CTAButton from '@/components/CTAButton'
-import TrackedExternalLink from '@/components/TrackedExternalLink'
+import SourceLink from '@/components/SourceLink'
 import Term from '@/components/Term'
 import BreadcrumbsJsonLd from '@/components/BreadcrumbsJsonLd'
 import RelatedGuides from '@/components/RelatedGuides'
 import { SITE, PERSON_ID, ORG_ID } from '@/lib/site'
 
-// 2026-12-01: retitled around redeem codes and gift codes so it stops
-// competing with /referral-code for referral-code searches; referral mentions
-// link there instead. `absolute` skips the " | dayonecitizen.com" template.
-const TITLE = 'Star Citizen Redeem & Gift Codes (2026): Where to Enter Them'
+// This page owns coupon, promo, discount and redeem-code searches.
+// /referral-code owns referral-code searches: keep the referral code itself and
+// its how-to and troubleshooting answers there, and only link to it from here.
+// `absolute` skips the " | dayonecitizen.com" template.
+const TITLE = 'Star Citizen Coupon, Promo & Redeem Codes (2026): What Works'
 const DESCRIPTION =
-  'How Star Citizen redeem codes work: gift codes for packages someone bought you, rare event promo codes, where to enter each one, and why free code lists are fake.'
+  'We know of no official Star Citizen coupon or discount code in 2026. See which gift and promo codes are real, where to redeem them, and how to spot fakes.'
+
+const GIFTING_FAQ =
+  'https://support.robertsspaceindustries.com/hc/en-us/articles/115013325608-Gifting-FAQs'
+const GIFTING_CHANGE =
+  'https://robertsspaceindustries.com/spectrum/community/SC/forum/1/thread/updates-to-pledge-gifting-faq/9195468'
+const REFERRAL_FAQ =
+  'https://support.robertsspaceindustries.com/hc/en-us/articles/115013102847-Referral-Program-FAQ'
+const HARDWARE_CODES =
+  'https://support.robertsspaceindustries.com/hc/en-us/articles/42678242845591-Deprecation-of-Hardware-Promotional-Codes'
+const PIRATE_WEEK =
+  'https://robertsspaceindustries.com/en/comm-link/transmission/21285-Pirate-Week-2026'
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -46,46 +59,76 @@ const articleJsonLd = {
   ...pageDates('/beyond-the-basics/redeem-codes'),
 }
 
-// FAQPage structured data — mirrors the FAQ section below so this page can
-// earn rich results for "star citizen redeem codes" questions. Referral
-// questions point to /referral-code instead of answering in full there.
+// One source for the visible FAQ and the FAQPage JSON-LD, so they always match.
+// `a` is the plain-text answer; `node` (optional) is the same answer with links.
+type FaqItem = { q: string; a: string; node?: ReactNode }
+
+const link = 'text-gold underline-offset-4 hover:underline'
+
+const FAQ: FaqItem[] = [
+  {
+    q: 'Is there a Star Citizen coupon code for 2026?',
+    a: "We know of no official one. RSI's referral program pages describe a signup bonus, not a coupon or a percent-off code. Treat any coupon site that promises money off as unconfirmed.",
+    node: (
+      <>
+        We know of no official one. RSI&rsquo;s referral program pages describe a
+        signup bonus, not a coupon or a percent-off code. Treat any coupon site
+        that promises money off as unconfirmed.{' '}
+        <SourceLink href={REFERRAL_FAQ}>Official RSI support article</SourceLink>
+      </>
+    ),
+  },
+  {
+    q: 'Where do I enter a Star Citizen redeem code or promo code?',
+    a: 'Sign in on the RSI website, not inside the game. Open your account settings and choose Apply a Promotional Code. For a gift, follow the instructions in the email RSI sent you.',
+  },
+  {
+    q: 'Do free aUEC codes work?',
+    a: 'No. We know of no code that adds aUEC, the money you earn while playing. You earn it by flying missions, hauling cargo or selling salvage.',
+    node: (
+      <>
+        No. We know of no code that adds <Term name="aUEC">aUEC</Term>, the money
+        you earn while playing. You earn it by flying missions, hauling cargo or
+        selling salvage.
+      </>
+    ),
+  },
+  {
+    q: 'Are there Star Citizen codes for free ships?',
+    a: 'We know of none you can use today. Some older computer parts came with a ship code. RSI has ended those offers and no longer honors unclaimed or expired codes from them.',
+    node: (
+      <>
+        We know of none you can use today. Some older computer parts came with a
+        ship code. RSI has ended those offers and no longer honors unclaimed or
+        expired codes from them.{' '}
+        <SourceLink href={HARDWARE_CODES}>Official RSI support article</SourceLink>
+      </>
+    ),
+  },
+  {
+    q: 'Is a referral code the same as a coupon or redeem code?',
+    a: 'No. A referral code adds bonus in-game money to a new account. It does not lower the price of anything. Our Star Citizen referral code page covers it.',
+    node: (
+      <>
+        No. A referral code adds bonus in-game money to a new account. It does not
+        lower the price of anything. Our{' '}
+        <Link href="/referral-code" className={link}>
+          Star Citizen referral code page
+        </Link>{' '}
+        covers it.
+      </>
+    ),
+  },
+]
+
 const faqJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
-  mainEntity: [
-    {
-      '@type': 'Question',
-      name: 'Is a referral code the same as a redeem code?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'No. A referral code is entered once, at account signup, and ties a 50,000 UEC bonus to your account. See dayonecitizen.com/referral-code for the code and a step-by-step walkthrough with screenshots. Redeem codes on this page cover gifts and event promotions instead.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'My referral code is not working. What now?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: "Check that you typed it exactly as STAR-GCQJ-N6NC, with the dashes. If you already made your account without it, RSI's Referral Program page says you have a 24-hour grace period after account creation to add a code. See dayonecitizen.com/referral-code for the walkthrough.",
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Do free Star Citizen aUEC codes work?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'No. There is no in-game aUEC redemption code system. aUEC is earned by playing missions, hauling cargo, or selling salvage. Any list promising free aUEC codes is fake.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Are there Star Citizen codes for free ships?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Permanent free ships are only given out at live CIG events like Bar Citizen meetups or CitizenCon. There are no promo codes that grant a permanent free ship.',
-      },
-    },
-  ],
+  mainEntity: FAQ.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
 }
 
 export default function RedeemCodesPage() {
@@ -116,18 +159,21 @@ export default function RedeemCodesPage() {
               <ArrowLeft size={12} aria-hidden /> Beyond the Basics
             </Link>
             <h1 className="heading-display mt-2 text-3xl sm:text-5xl">
-              Star Citizen Redeem Codes and Gift Codes (2026)
+              Star Citizen Coupon, Promo and Redeem Codes (2026)
             </h1>
-            <p className="mt-4 max-w-2xl text-base text-muted">
-              A Star Citizen redeem code is either a gift from someone who
-              bought you a game package, or a rare promo code from an event.
-              Both are applied in your <Term name="RSI">RSI</Term> account
-              settings. Lists of free ship and money codes are fake.
+            <p className="mt-4 max-w-2xl text-base leading-relaxed text-starwhite/85">
+              <strong className="text-starwhite">
+                We know of no official Star Citizen coupon or discount code in 2026.
+              </strong>{' '}
+              Two kinds of redeem code are real: gift codes for something a person
+              bought you, and occasional event promo codes. You redeem both on the{' '}
+              <Term name="RSI">RSI</Term> website, the game&rsquo;s official site.
+              Be wary of lists offering free ships or money.
             </p>
             <p className="mt-3 max-w-2xl text-base text-muted">
-              Looking for the referral code you enter at signup? That is a
-              different code, covered on the{' '}
-              <Link href="/referral-code" className="text-gold underline-offset-4 hover:underline">
+              Creating a new account? The code you enter at signup is a different
+              thing. See the{' '}
+              <Link href="/referral-code" className={link}>
                 Star Citizen referral code page
               </Link>
               .
@@ -139,139 +185,142 @@ export default function RedeemCodesPage() {
         <section className="py-14">
           <div className="container-wide px-4 max-w-3xl">
 
-            <p className="text-starwhite/80 mb-6 leading-relaxed">
-              Star Citizen does not hand out redeem codes the way a free mobile game
-              does. The codes that actually unlock something fall into two buckets:
-              a gift code for a package someone bought you, or a promo code{' '}
-              <Term name="CIG">CIG</Term>, the company making the game, releases
-              around an event. Most &ldquo;working free Star Citizen codes&rdquo;
-              lists you find in search results are recycled or fake. Use this page
-              as your sanity check.
-            </p>
-
-            {/* Referral code callout */}
-            <div className="card-surface rounded-xl border border-gold/30 p-6 mb-8">
-              <p className="text-starwhite/90 mb-1">
-                <strong className="text-gold">Not a redeem code: the referral code</strong>
-              </p>
-              <p className="text-starwhite/80 mb-4 leading-relaxed">
-                A referral code is entered once, when you sign up for a new
-                account, and ties 50,000 <Term name="UEC">UEC</Term> to it. The
-                code and a step-by-step walkthrough with screenshots are on the{' '}
-                <Link href="/referral-code" className="text-gold underline-offset-4 hover:underline">
-                  Star Citizen referral code page
-                </Link>
-                .
-              </p>
-              <Link
-                href="/referral-code"
-                className="inline-flex items-center gap-1.5 text-gold underline-offset-4 hover:underline font-semibold"
-              >
-                Go to the referral code guide →
-              </Link>
-              <p className="mt-4 text-sm text-starwhite/70 leading-relaxed">
-                Already tried it and it did not take?{' '}
-                <Link href="/referral-code#not-working" className="text-gold hover:underline">
-                  Here is where to enter it and what to do if you forgot
-                </Link>
-                . The same code is also on{' '}
-                <TrackedExternalLink
-                  href="https://starcitizenhelp.com/enlist"
-                  trackingLabel="redeem-codes-sch-enlist"
-                  className="text-gold hover:underline"
-                >
-                  starcitizenhelp.com/enlist
-                </TrackedExternalLink>
-                .
-              </p>
+            <h2 className="font-display text-2xl font-bold text-gold mb-4">
+              Which Star Citizen codes are real?
+            </h2>
+            <div className="mb-10 overflow-x-auto">
+              <table className="w-full text-left text-sm text-starwhite/80">
+                <thead className="border-b border-white/10 text-starwhite">
+                  <tr>
+                    <th scope="col" className="py-3 pr-4">Type of code</th>
+                    <th scope="col" className="py-3 pr-4">Is it real?</th>
+                    <th scope="col" className="py-3">What to do</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-white/5 align-top">
+                  <tr>
+                    <th scope="row" className="py-3 pr-4 font-semibold text-starwhite">Coupon or discount code</th>
+                    <td className="py-3 pr-4">None we know of</td>
+                    <td className="py-3">Check the RSI store for a sale instead</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" className="py-3 pr-4 font-semibold text-starwhite">Gift code</th>
+                    <td className="py-3 pr-4">Yes</td>
+                    <td className="py-3">Follow the email RSI sends you</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" className="py-3 pr-4 font-semibold text-starwhite">Event promo code</th>
+                    <td className="py-3 pr-4">Yes, but occasional</td>
+                    <td className="py-3">Enter it in your RSI account settings</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" className="py-3 pr-4 font-semibold text-starwhite">Free ship or free money code</th>
+                    <td className="py-3 pr-4">None we know of</td>
+                    <td className="py-3">Skip it</td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
 
-            {/* Gift vs promo */}
             <h2 className="font-display text-2xl font-bold text-gold mt-10 mb-4">
-              Gift codes vs. promo codes
+              Are there RSI coupon codes or discount codes?
             </h2>
             <p className="text-starwhite/80 mb-4 leading-relaxed">
-              <strong className="text-starwhite">Gift codes</strong> come from a
-              game package someone else bought for you. RSI emails the code to the
-              recipient, who applies it to their own RSI account through their
-              account settings to add the package. From October 30, 2026, the
-              buyer has to choose{' '}
-              <strong className="text-starwhite">Buying as a gift?</strong> at
-              checkout. The buyer can&apos;t use a gift{' '}
-              <Term name="Pledge">pledge</Term> themselves. A package bought from
-              that date for your own account can&apos;t be passed on later.
+              Not that we can confirm. RSI&rsquo;s referral program pages describe
+              one signup bonus and no money-off code.{' '}
+              <SourceLink href={REFERRAL_FAQ}>Official RSI support article</SourceLink>{' '}
+              Coupon sites often list Star Citizen discount codes anyway. We have
+              found no official source for them.
             </p>
-            <p className="text-starwhite/80 mb-8 leading-relaxed">
-              <strong className="text-starwhite">Promo codes</strong> are
-              different. CIG issues these occasionally during events, entered
-              under{' '}
-              <strong className="text-starwhite">
-                RSI Account &rarr; Settings &rarr; Apply a Promotional Code
-              </strong>
-              . Watch the official RSI blog during an event for any code
-              it announces.
-            </p>
-
-            <p className="text-muted text-sm mb-8">
-              Looked for a Pirate Week 2026 code? The{' '}
-              <a
-                href="https://robertsspaceindustries.com/en/comm-link/transmission/21285-Pirate-Week-2026"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-gold underline-offset-4 hover:underline"
-              >
-                official RSI blog post
-              </a>{' '}
-              for Pirate Week, which began September 9, 2026 and has since ended,
-              listed themed starter packs, paint schemes and pirate gear. It did
-              not include a redeem code. Promo and event codes will be added here
-              as RSI announces them. Found
-              a code somewhere else? Paste it into RSI Account &rarr; Settings
-              &rarr; Apply a Promotional Code — the website tells you immediately
-              whether it is valid.
-            </p>
-
-            {/* Fake code lists */}
-            <h2 className="font-display text-2xl font-bold text-gold mt-10 mb-4">
-              &ldquo;Free code&rdquo; lists are usually fake
-            </h2>
             <p className="text-starwhite/80 mb-4 leading-relaxed">
-              Search results for &ldquo;star citizen redeem codes&rdquo; often
-              surface long lists of random letter-and-number strings. They claim to
-              grant free ships or millions of UEC. They do not work. Star Citizen
-              has never had a daily code giveaway like some online games run. The
-              two reliable ways to earn rewards are:
+              There are two honest ways to spend less, and neither needs a coupon:
             </p>
             <ul className="list-disc pl-6 mb-8 space-y-2 text-starwhite/80">
               <li>
-                <strong className="text-starwhite">The referral programme.</strong>{' '}
-                Enter a code at signup to tie 50,000 UEC to your new account, then
-                refer your own friends once you are in. See our{' '}
-                <Link href="/referral-code" className="text-gold hover:underline">
-                  referral code guide
+                <strong className="text-starwhite">Wait for a sale.</strong> The{' '}
+                <Term name="Game Package">game package</Term>, the purchase you need
+                to play, is sometimes discounted. Our{' '}
+                <Link href="/day-one-citizen/starter-package#sale" className={link}>
+                  starter package guide
                 </Link>{' '}
-                for the full walkthrough.
+                explains the sales.
               </li>
               <li>
-                <strong className="text-starwhite">
-                  <Term name="Free Fly">Free Fly</Term> events.
-                </strong>{' '}
-                CIG runs several free-play weeks per year, where promo codes unlock
-                the full game and a rotating set of ships to try. The{' '}
-                <a
-                  href="https://freeflyevent.com/iae-2956"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-gold hover:underline"
-                >
-                  IAE 2956 Free Fly
-                </a>{' '}
-                is announced for November 13 to 27, 2026. Earlier ones ran at the
-                May fleet event. Our{' '}
-                <Link href="/free-fly-events" className="text-gold hover:underline">
+                <strong className="text-starwhite">Try the game free first.</strong>{' '}
+                During a <Term name="Free Fly">Free Fly</Term> event, a free RSI
+                account is enough to play. Check our{' '}
+                <Link href="/free-fly-events" className={link}>
                   Free Fly events page
                 </Link>{' '}
-                tracks when the next one starts.
+                or{' '}
+                <a
+                  href="https://freeflyevent.com/next-free-fly"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={link}
+                >
+                  the next Free Fly date
+                </a>
+                .
+              </li>
+            </ul>
+
+            <h2 className="font-display text-2xl font-bold text-gold mt-10 mb-4">
+              How to redeem a Star Citizen promo code
+            </h2>
+            <p className="text-starwhite/80 mb-4 leading-relaxed">
+              <Term name="CIG">CIG</Term>, the company making the game, occasionally
+              gives out promo codes around an event. You enter them on the RSI
+              website, not inside the game.
+            </p>
+            <ol className="list-decimal pl-6 mb-4 space-y-2 text-starwhite/80">
+              <li>Sign in to your account on the RSI website.</li>
+              <li>
+                Open your account <strong className="text-starwhite">Settings</strong>.
+              </li>
+              <li>
+                Choose{' '}
+                <strong className="text-starwhite">Apply a Promotional Code</strong>{' '}
+                and enter the code.
+              </li>
+            </ol>
+            <p className="text-starwhite/80 mb-8 leading-relaxed">
+              Not every event has a code. Pirate Week, a pirate-themed event in
+              September 2026, was announced without one.{' '}
+              <SourceLink href={PIRATE_WEEK}>Official RSI blog post</SourceLink>{' '}
+              Check the official RSI blog before you trust a code from anywhere else.
+            </p>
+
+            <h2 className="font-display text-2xl font-bold text-gold mt-10 mb-4">
+              How Star Citizen gift codes work
+            </h2>
+            <p className="text-starwhite/80 mb-4 leading-relaxed">
+              Players can buy game packages and ships as gifts.{' '}
+              <SourceLink href={GIFTING_FAQ}>Official RSI support article</SourceLink>{' '}
+              RSI emails you the gift code, and you add the gift to your own RSI
+              account.
+            </p>
+            <p className="text-starwhite/80 mb-8 leading-relaxed">
+              The rules changed on October 30, 2026. The buyer must now choose{' '}
+              <strong className="text-starwhite">Buying as a gift?</strong> at
+              checkout, and cannot use that <Term name="Pledge">pledge</Term>{' '}
+              themselves. Gift codes made before the change still count.{' '}
+              <SourceLink href={GIFTING_CHANGE}>Official forum post</SourceLink>
+            </p>
+
+            <h2 className="font-display text-2xl font-bold text-gold mt-10 mb-4">
+              How to spot a fake code list
+            </h2>
+            <ul className="list-disc pl-6 mb-8 space-y-2 text-starwhite/80">
+              <li>It promises free ships or millions in game money.</li>
+              <li>It lists random letters and numbers with no link to an RSI post.</li>
+              <li>
+                It calls a referral code a coupon. A referral code does not lower
+                any price.
+              </li>
+              <li>
+                It asks for your RSI password. Only sign in on
+                robertsspaceindustries.com.
               </li>
             </ul>
 
@@ -279,54 +328,14 @@ export default function RedeemCodesPage() {
             <h2 className="font-display text-2xl font-bold text-gold mt-10 mb-4">
               Frequently asked questions
             </h2>
-
-            <h3 className="font-display text-lg font-bold text-starwhite mt-8 mb-3">
-              Is a referral code the same as a redeem code?
-            </h3>
-            <p className="text-starwhite/80 mb-6 leading-relaxed">
-              No. A referral code is entered once, at account signup, and ties a{' '}
-              50,000 UEC bonus to your account.{' '}
-              <Link href="/referral-code" className="text-gold hover:underline">
-                See the referral code guide
-              </Link>{' '}
-              for the code and a step-by-step walkthrough with screenshots.
-              Redeem codes on this page cover gifts and event promotions instead.
-            </p>
-
-            <h3 className="font-display text-lg font-bold text-starwhite mt-8 mb-3">
-              My referral code is not working. What now?
-            </h3>
-            <p className="text-starwhite/80 mb-6 leading-relaxed">
-              Check that you typed it exactly as STAR-GCQJ-N6NC, with the dashes.
-              If you already made your account without it, RSI&apos;s Referral
-              Program page says you have a 24-hour grace period after account
-              creation to add a code. The{' '}
-              <Link href="/referral-code#not-working" className="text-gold hover:underline">
-                code not working guide
-              </Link>{' '}
-              walks through it.
-            </p>
-
-            <h3 className="font-display text-lg font-bold text-starwhite mt-8 mb-3">
-              Do &ldquo;free aUEC codes&rdquo; actually work?
-            </h3>
-            <p className="text-starwhite/80 mb-6 leading-relaxed">
-              No. There is no code system for <Term name="aUEC">aUEC</Term>, the
-              temporary money you earn inside the current test universe. You earn
-              aUEC by flying missions, hauling cargo, or selling salvage. Any list
-              promising &ldquo;free aUEC codes&rdquo; is fake. The legitimate signup
-              credit is paid in UEC, not aUEC.
-            </p>
-
-            <h3 className="font-display text-lg font-bold text-starwhite mt-8 mb-3">
-              Are there codes for free ships?
-            </h3>
-            <p className="text-starwhite/80 mb-8 leading-relaxed">
-              Permanent free ships are only given out at live CIG events. Think Bar
-              Citizen — the community&apos;s name for an in-person meet-up — or
-              CitizenCon, the game&apos;s convention (not being held in 2026). There are no promo
-              codes that grant a permanent free ship.
-            </p>
+            {FAQ.map((f) => (
+              <div key={f.q}>
+                <h3 className="font-display text-lg font-bold text-starwhite mt-8 mb-3">
+                  {f.q}
+                </h3>
+                <p className="text-starwhite/80 mb-6 leading-relaxed">{f.node ?? f.a}</p>
+              </div>
+            ))}
 
             {/* Navigation */}
             <div className="mt-12 pt-8 border-t border-white/10">
@@ -354,8 +363,9 @@ export default function RedeemCodesPage() {
         <section className="py-14 bg-navyLight border-t border-white/5">
           <div className="container-wide px-4 text-center">
             <p className="text-muted mb-6 max-w-md mx-auto">
-              New here? Use the referral code and start with fifty thousand
-              bonus credits tied to your account.
+              New here? A referral code is not a coupon, but it does add
+              50,000 <Term name="UEC">UEC</Term>, the in-game money, to a new
+              account.
             </p>
             <CTAButton
               href="/referral-code"

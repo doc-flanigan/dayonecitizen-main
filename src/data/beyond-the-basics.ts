@@ -56,8 +56,8 @@ export const BEYOND_THE_BASICS_GUIDES: BeyondTheBasicsGuide[] = [
   },
   {
     slug: 'redeem-codes',
-    title: 'Redeem Codes & Referral Codes',
+    title: 'Coupon, Promo & Redeem Codes',
     description:
-      'The codes that actually work in Star Citizen — where to enter a referral code for 50,000 UEC, how promo codes work, and how to spot the fake code lists.',
+      'Which Star Citizen coupon, promo and gift codes are real, where to redeem them on the RSI website, and how to spot the fake code lists.',
   },
 ]
