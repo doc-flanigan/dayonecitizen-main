@@ -1,26 +1,29 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from '@/components/Link'
-import { Wrench, ExternalLink, Star } from 'lucide-react'
+import { Wrench, ExternalLink } from 'lucide-react'
 import Term from '@/components/Term'
+import SourceLink from '@/components/SourceLink'
 import NavBar from '@/components/NavBar'
 import Footer from '@/components/Footer'
 import CTAButton from '@/components/CTAButton'
 import BreadcrumbsJsonLd from '@/components/BreadcrumbsJsonLd'
 import { SITE } from '@/lib/site'
 
+const PAGE_TITLE = 'Star Citizen Fleet Viewer & Fan Tools'
+const PAGE_DESCRIPTION =
+  'Compare Star Citizen fleet viewers: StarJump for fleet pictures and myfleet.gg for 3D ships. Plus free tools for ship loadouts, trading, and upgrades.'
+
 export const metadata: Metadata = {
-  title: 'Star Citizen Tools — Fleet Viewer & More',
-  description:
-    'Star Citizen fleet viewer, DPS calculator, and trade route planner — the best fan-made tools for every player. StarJump, Erkul, and UEX Corp.',
+  title: PAGE_TITLE,
+  description: PAGE_DESCRIPTION,
   alternates: { canonical: '/tools' },
   openGraph: {
     type: 'website',
     siteName: SITE.name,
     images: ['/images/brand/og-image.png'],
-    title: 'Star Citizen Fleet Viewer & Tools — StarJump, Erkul & More',
-    description:
-      'Star Citizen fleet viewer, DPS calculator, trade routes, and more — the best fan-made tools including StarJump, Erkul, and UEX Corp.',
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
     url: '/tools',
   },
 }
@@ -36,7 +39,7 @@ const faqJsonLd = {
       name: 'What are the best Star Citizen tools?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Five community tools cover most needs: StarJump Fleetviewer (hangar.link) for comparing ship sizes in 3D, Erkul (erkul.games) for ship loadouts and damage-per-second math, SC Trade Tools for trade route planning, UEX Corp for live commodity prices, and CCU Game for finding the cheapest ship upgrade path. All are free, fan-made, and run in the browser.',
+        text: 'Five community tools cover most needs: StarJump Fleetviewer (hangar.link) for fleet pictures and ship sizes, Erkul (erkul.games) for ship loadouts and damage-per-second math, SC Trade Tools for trade route planning, UEX Corp for live commodity prices, and CCU Game for finding the cheapest ship upgrade path. All are free, fan-made, and run in the browser.',
       },
     },
     {
@@ -52,7 +55,15 @@ const faqJsonLd = {
       name: 'What is the best Star Citizen fleet viewer?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'StarJump Fleetviewer (hangar.link) is the community favourite. It renders every flyable and concept ship in high-resolution 3D so you can build a fleet, compare ship sizes side by side, and share the result with other players.',
+        text: 'It depends on the view you want. StarJump Fleetviewer (hangar.link) makes flat pictures of your fleet from the top, side, front, or an angle. For ships you can turn around in 3D, use myfleet.gg. It is free and needs no account.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Is StarJump Fleetviewer 3D?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'No. StarJump uses flat ship pictures, including an angled view that can look 3D. You cannot turn the ships around. For 3D models, use myfleet.gg.',
       },
     },
     {
@@ -79,17 +90,36 @@ type Tool = {
   description: string
   url: string
   category: string
-  badge?: string
 }
 
-const FEATURED: Tool = {
-  name: 'StarJump Fleetviewer',
-  description:
-    'The definitive Star Citizen fleet visualizer. Build your fleet, compare ship sizes side by side in stunning 3D, and share your loadout with other players. Uses high-resolution pre-rendered assets to show every flyable and concept ship in the game. Best-in-class for understanding the true scale of ships before you pledge.',
-  url: 'https://hangar.link/',
-  category: 'Ships',
-  badge: 'Community Favourite',
-}
+// Checked against each tool's live page text and app code on 2026-12-24. StarJump draws flat ship
+// pictures (top, side, front, angled); it is not a 3D model viewer.
+const FLEET_VIEWERS = [
+  {
+    name: 'StarJump Fleetviewer',
+    url: 'https://hangar.link/',
+    bestFor: 'Best for fleet pictures',
+    points: [
+      'Place ships on a blank canvas and arrange them how you like.',
+      'Switch between top, side, front, and angled views.',
+      'Add ships by hand, or import the ones you own.',
+      'Save the finished layout as a picture.',
+    ],
+    note: 'StarJump lives at hangar.link, which also hosts an Advanced version.',
+  },
+  {
+    name: 'myfleet.gg',
+    url: 'https://myfleet.gg/',
+    bestFor: 'Best for 3D ships',
+    points: [
+      'Turn ships around as 3D models in your browser.',
+      'Choose from more than 290 ships.',
+      'Share your fleet with one link.',
+      'Use it free, with no account.',
+    ],
+    note: 'Its maker built it to replace StarShip42, an older 3D viewer that went offline.',
+  },
+]
 
 const TOOLS: Tool[] = [
   // Ships & Combat
@@ -182,13 +212,12 @@ const CATEGORIES = ['Ships & Combat', 'Trading & Economy', 'Exploration & Mining
 const collectionJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
-  name: 'Star Citizen Tools — Fleet Viewer & More',
-  description:
-    'Star Citizen fleet viewer, DPS calculator, trade routes, and more — the best fan-made tools including StarJump, Erkul, and UEX Corp.',
+  name: PAGE_TITLE,
+  description: PAGE_DESCRIPTION,
   url: `${SITE.url}/tools`,
   mainEntity: {
     '@type': 'ItemList',
-    itemListElement: [FEATURED, ...TOOLS].map((tool, i) => ({
+    itemListElement: [...FLEET_VIEWERS, ...TOOLS].map((tool, i) => ({
       '@type': 'ListItem',
       position: i + 1,
       url: tool.url,
@@ -220,14 +249,17 @@ export default function ToolsPage() {
               <Wrench size={14} aria-hidden /> Tools
             </p>
             <h1 className="heading-display text-4xl sm:text-5xl">
-              Community-built tools for{' '}
-              <span className="text-gold-gradient">the &lsquo;Verse.</span>
+              Star Citizen <span className="text-gold-gradient">fleet viewers</span>{' '}
+              and community tools
             </h1>
             <p className="mt-5 max-w-3xl text-base text-muted">
-              Star Citizen has a rich ecosystem of fan-made tools. These are the
-              ones worth bookmarking — from fleet visualisers and DPS calculators
-              to trade route planners and live commodity prices. All free, all
-              community-built.
+              A fleet viewer shows Star Citizen ships together, so you can compare
+              sizes or picture your own collection. Start with{' '}
+              <a href="#fleet-viewers" className="text-gold underline underline-offset-2 hover:text-goldDark">
+                StarJump and a 3D fleet viewer
+              </a>
+              . Below them are fan-made tools for ship setups, trade routes, and
+              live prices across <Term name="the 'Verse">the &lsquo;Verse</Term>.
             </p>
           </div>
         </header>
@@ -238,12 +270,64 @@ export default function ToolsPage() {
             <p className="max-w-3xl text-base leading-relaxed text-starwhite/85">
               <strong className="text-starwhite">Five tools cover most of what a
               new player needs.</strong>{' '}
-              StarJump Fleetviewer compares ship sizes in 3D. Erkul calculates
-              ship loadouts and damage per second. SC Trade Tools plans trade
+              StarJump Fleetviewer makes pictures of your fleet. Erkul calculates
+              ship <Term name="Loadout">loadouts</Term> and damage per second. SC Trade Tools plans trade
               routes. UEX Corp tracks live commodity prices. Once you already
               own a ship, CCU Game finds the cheapest upgrade path to another
               using <Term name="CCU">CCUs</Term>. Every tool on this page is
               free, browser-based, and built by the community.
+            </p>
+          </section>
+
+          {/* Fleet viewers */}
+          <section id="fleet-viewers" className="scroll-mt-28">
+            <h2 className="heading-display text-2xl sm:text-3xl">
+              Star Citizen fleet viewers: StarJump and 3D options
+            </h2>
+            <p className="mt-4 max-w-3xl text-base leading-relaxed text-starwhite/85">
+              <strong className="text-starwhite">Want a picture of your fleet? Use
+              StarJump Fleetviewer.</strong>{' '}
+              Want a 3D ship viewer you can turn and zoom? Use myfleet.gg. Both let
+              you try ships you do not own, so you can judge size before
+              you <Term name="Pledge">pledge</Term>.
+            </p>
+            <div className="mt-6 grid gap-4 lg:grid-cols-2">
+              {FLEET_VIEWERS.map((viewer) => (
+                <div
+                  key={viewer.name}
+                  className="flex flex-col rounded-2xl border border-gold/30 bg-gradient-to-br from-gold/10 to-navyLight/40 p-6 sm:p-8"
+                >
+                  <p className="text-xs font-semibold uppercase tracking-[0.15em] text-gold">
+                    {viewer.bestFor}
+                  </p>
+                  <h3 className="heading-display mt-2 text-xl text-starwhite sm:text-2xl">
+                    {viewer.name}
+                  </h3>
+                  <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-relaxed text-starwhite/85">
+                    {viewer.points.map((point) => (
+                      <li key={point}>{point}</li>
+                    ))}
+                  </ul>
+                  <p className="mt-4 flex-1 text-sm leading-relaxed text-muted">{viewer.note}</p>
+                  <a
+                    href={viewer.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-5 inline-flex items-center gap-2 self-start text-sm font-semibold text-gold hover:text-goldDark"
+                  >
+                    Open {viewer.name} <ExternalLink size={14} aria-hidden />
+                  </a>
+                </div>
+              ))}
+            </div>
+            <p className="mt-4 max-w-3xl text-sm leading-relaxed text-muted">
+              Details checked December 24, 2026. Sources:{' '}
+              <SourceLink href="https://hangar.link/">StarJump at hangar.link</SourceLink>,{' '}
+              <SourceLink href="https://myfleet.gg/">myfleet.gg</SourceLink>, and{' '}
+              <SourceLink href="https://robertsspaceindustries.com/community-hub/post/myfleet-gg-3-d-fleet-management-new-star-ship42-qaLavN6vxJ1g2">
+                the myfleet.gg maker&apos;s post on the official Star Citizen site
+              </SourceLink>
+              .
             </p>
           </section>
 
@@ -445,44 +529,6 @@ export default function ToolsPage() {
             )
           })}
 
-          {/* Essential tool: StarJump */}
-          <section>
-            <p className="mb-5 text-xs font-semibold uppercase tracking-[0.2em] text-gold">
-              Essential Tool
-            </p>
-            <a
-              href={FEATURED.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group block rounded-2xl border border-gold/30 bg-gradient-to-br from-gold/10 to-navyLight/40 p-8 transition-colors hover:border-gold/60 hover:bg-gold/10 sm:p-10"
-            >
-              <div className="flex flex-wrap items-start justify-between gap-4">
-                <div className="flex-1 min-w-0">
-                  <div className="flex flex-wrap items-center gap-3 mb-3">
-                    <Star size={18} className="text-gold flex-shrink-0" aria-hidden />
-                    <span className="rounded-full border border-gold/40 bg-gold/10 px-3 py-0.5 text-xs font-semibold text-gold">
-                      {FEATURED.badge}
-                    </span>
-                  </div>
-                  <h2 className="heading-display text-2xl sm:text-3xl text-starwhite group-hover:text-gold transition-colors">
-                    {FEATURED.name}
-                    <ExternalLink
-                      size={18}
-                      className="ml-2 inline-block opacity-50 group-hover:opacity-100 transition-opacity"
-                      aria-hidden
-                    />
-                  </h2>
-                  <p className="mt-4 max-w-3xl text-base leading-relaxed text-starwhite/85">
-                    {FEATURED.description}
-                  </p>
-                </div>
-              </div>
-              <p className="mt-5 text-sm font-semibold text-gold group-hover:text-goldDark">
-                Open StarJump Fleetviewer →
-              </p>
-            </a>
-          </section>
-
           {/* Common questions */}
           <section>
             <h2 className="heading-display text-2xl sm:text-3xl">Common questions</h2>
@@ -492,7 +538,7 @@ export default function ToolsPage() {
                   What are the best Star Citizen tools?
                 </h3>
                 <p className="text-starwhite/70 text-sm leading-relaxed">
-                  Five cover most needs: StarJump Fleetviewer for ship sizes,
+                  Five cover most needs: StarJump Fleetviewer for fleet pictures,
                   Erkul for loadouts, SC Trade Tools for trade routes, UEX Corp
                   for commodity prices, and CCU Game for upgrade paths. All
                   free, all browser-based.
@@ -511,12 +557,23 @@ export default function ToolsPage() {
               </div>
               <div className="card-surface rounded-lg p-5 border border-white/5">
                 <h3 className="font-semibold text-starwhite mb-2">
-                  What is the best fleet viewer?
+                  What is the best Star Citizen fleet viewer?
                 </h3>
                 <p className="text-starwhite/70 text-sm leading-relaxed">
-                  StarJump Fleetviewer at hangar.link. It renders every flyable
-                  and concept ship in 3D so you can compare sizes side by side
-                  and share your fleet with other players.
+                  It depends on the view you want. StarJump Fleetviewer at
+                  hangar.link makes flat pictures of your fleet from the top,
+                  side, front, or an angle. For ships you can turn around in 3D,
+                  use myfleet.gg. It is free and needs no account.
+                </p>
+              </div>
+              <div className="card-surface rounded-lg p-5 border border-white/5">
+                <h3 className="font-semibold text-starwhite mb-2">
+                  Is StarJump Fleetviewer 3D?
+                </h3>
+                <p className="text-starwhite/70 text-sm leading-relaxed">
+                  No. StarJump uses flat ship pictures, including an angled view
+                  that can look 3D. You cannot turn the ships around. For 3D
+                  models, use myfleet.gg.
                 </p>
               </div>
               <div className="card-surface rounded-lg p-5 border border-white/5">
