@@ -146,10 +146,11 @@
     "/day-one-citizen/buying-the-game": [
       {
         "id": "current-alpha-version-5-0-0",
-        "claim": "The current live Star Citizen build is Alpha 5.0, released December 18, 2026 as build 5.0.0-LIVE.13459838; its release notes list Long Term Persistence as preserved, with new accounts starting on 20,000 aUEC.",
+        "claim": "The current live Star Citizen build is Alpha 5.0, released December 18, 2026 as build 5.0.0-LIVE.13459838 and updated on December 19 (UTC) to build 5.0.0-LIVE.13468618; its release notes list Long Term Persistence as preserved, with new accounts starting on 20,000 aUEC.",
         "status": "verified",
         "sources": [
-          "https://robertsspaceindustries.com/en/comm-link/Patch-Notes/21486-Star-Citizen-Alpha-50"
+          "https://robertsspaceindustries.com/en/comm-link/Patch-Notes/21486-Star-Citizen-Alpha-50",
+          "https://status.robertsspaceindustries.com/issues/2026-12-19_live-deployment/index.html"
         ]
       },
       {
@@ -386,10 +387,11 @@
     "/day-one-citizen/first-launch": [
       {
         "id": "current-alpha-version-5-0-0",
-        "claim": "The current live Star Citizen build is Alpha 5.0, released December 18, 2026 as build 5.0.0-LIVE.13459838; its release notes list Long Term Persistence as preserved, with new accounts starting on 20,000 aUEC.",
+        "claim": "The current live Star Citizen build is Alpha 5.0, released December 18, 2026 as build 5.0.0-LIVE.13459838 and updated on December 19 (UTC) to build 5.0.0-LIVE.13468618; its release notes list Long Term Persistence as preserved, with new accounts starting on 20,000 aUEC.",
         "status": "verified",
         "sources": [
-          "https://robertsspaceindustries.com/en/comm-link/Patch-Notes/21486-Star-Citizen-Alpha-50"
+          "https://robertsspaceindustries.com/en/comm-link/Patch-Notes/21486-Star-Citizen-Alpha-50",
+          "https://status.robertsspaceindustries.com/issues/2026-12-19_live-deployment/index.html"
         ]
       },
       {
@@ -621,10 +623,11 @@
       },
       {
         "id": "current-alpha-version-5-0-0",
-        "claim": "The current live Star Citizen build is Alpha 5.0, released December 18, 2026 as build 5.0.0-LIVE.13459838; its release notes list Long Term Persistence as preserved, with new accounts starting on 20,000 aUEC.",
+        "claim": "The current live Star Citizen build is Alpha 5.0, released December 18, 2026 as build 5.0.0-LIVE.13459838 and updated on December 19 (UTC) to build 5.0.0-LIVE.13468618; its release notes list Long Term Persistence as preserved, with new accounts starting on 20,000 aUEC.",
         "status": "verified",
         "sources": [
-          "https://robertsspaceindustries.com/en/comm-link/Patch-Notes/21486-Star-Citizen-Alpha-50"
+          "https://robertsspaceindustries.com/en/comm-link/Patch-Notes/21486-Star-Citizen-Alpha-50",
+          "https://status.robertsspaceindustries.com/issues/2026-12-19_live-deployment/index.html"
         ]
       }
     ],
@@ -1041,10 +1044,11 @@
       },
       {
         "id": "current-alpha-version-5-0-0",
-        "claim": "The current live Star Citizen build is Alpha 5.0, released December 18, 2026 as build 5.0.0-LIVE.13459838; its release notes list Long Term Persistence as preserved, with new accounts starting on 20,000 aUEC.",
+        "claim": "The current live Star Citizen build is Alpha 5.0, released December 18, 2026 as build 5.0.0-LIVE.13459838 and updated on December 19 (UTC) to build 5.0.0-LIVE.13468618; its release notes list Long Term Persistence as preserved, with new accounts starting on 20,000 aUEC.",
         "status": "verified",
         "sources": [
-          "https://robertsspaceindustries.com/en/comm-link/Patch-Notes/21486-Star-Citizen-Alpha-50"
+          "https://robertsspaceindustries.com/en/comm-link/Patch-Notes/21486-Star-Citizen-Alpha-50",
+          "https://status.robertsspaceindustries.com/issues/2026-12-19_live-deployment/index.html"
         ]
       },
       {
