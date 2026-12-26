@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-24",
+  "generated": "2026-12-26",
   "claims": [
     {
       "id": "100i-10-year-pledge-50-usd",
@@ -143,6 +143,15 @@
       "status": "verified",
       "sources": [
         "https://robertsspaceindustries.com/pledge/Paint/Archimedes-IceBreak-Paint"
+      ],
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "id": "archimedes-p72-standalone-ship-35-usd",
+      "claim": "The Kruger P-72 Archimedes is sold as a standalone ship pledge in the RSI store for $35 USD.",
+      "status": "verified",
+      "sources": [
+        "https://robertsspaceindustries.com/pledge/Standalone-Ships/P-72-Archimedes"
       ],
       "lastVerified": "2026-12-24"
     },
@@ -649,10 +658,11 @@
     },
     {
       "id": "current-alpha-version-5-0-0",
-      "claim": "The current live Star Citizen build is Alpha 5.0, released December 18, 2026 as build 5.0.0-LIVE.13459838; its release notes list Long Term Persistence as preserved, with new accounts starting on 20,000 aUEC.",
+      "claim": "The current live Star Citizen build is Alpha 5.0, released December 18, 2026 as build 5.0.0-LIVE.13459838 and updated on December 19 (UTC) to build 5.0.0-LIVE.13468618; its release notes list Long Term Persistence as preserved, with new accounts starting on 20,000 aUEC.",
       "status": "verified",
       "sources": [
-        "https://robertsspaceindustries.com/en/comm-link/Patch-Notes/21486-Star-Citizen-Alpha-50"
+        "https://robertsspaceindustries.com/en/comm-link/Patch-Notes/21486-Star-Citizen-Alpha-50",
+        "https://status.robertsspaceindustries.com/issues/2026-12-19_live-deployment/index.html"
       ],
       "lastVerified": "2026-12-22"
     },
@@ -1484,6 +1494,78 @@
       "lastVerified": "2026-11-04"
     },
     {
+      "id": "hm6-arbor-camo-paint-7-usd",
+      "claim": "The HM6 Arbor Camo paint for the Anvil HM6 series is sold as a standalone pledge in the RSI store for 7 USD.",
+      "status": "verified",
+      "sources": [
+        "https://robertsspaceindustries.com/pledge/Paint/HM6-Arbor-Camo-Paint"
+      ],
+      "lastVerified": "2026-12-26"
+    },
+    {
+      "id": "hm6-ballista-carries-ten-guided-missiles",
+      "claim": "The HM6 Ballista self-propelled air defense vehicle accommodates ten guided missiles.",
+      "status": "verified",
+      "sources": [
+        "https://robertsspaceindustries.com/pledge/Standalone-Ships/HM6-Ballista"
+      ],
+      "lastVerified": "2026-12-25"
+    },
+    {
+      "id": "hm6-centurion-standalone-110-usd",
+      "claim": "The HM6 Centurion short-range anti-aircraft ship is sold as a standalone pledge in the RSI store for 110 USD.",
+      "status": "verified",
+      "sources": [
+        "https://robertsspaceindustries.com/pledge/Standalone-Ships/HM6-Centurion"
+      ],
+      "lastVerified": "2026-12-25"
+    },
+    {
+      "id": "hm6-firefront-paint-4-50-usd",
+      "claim": "The HM6 Firefront paint for the Anvil HM6 series is sold as a standalone pledge in the RSI store for 4.50 USD.",
+      "status": "verified",
+      "sources": [
+        "https://robertsspaceindustries.com/pledge/Paint/HM6-Firefront-Paint"
+      ],
+      "lastVerified": "2026-12-26"
+    },
+    {
+      "id": "hm6-ice-storm-paint-7-usd",
+      "claim": "The HM6 Ice Storm paint for the Anvil HM6 series is sold as a standalone pledge in the RSI store for 7 USD.",
+      "status": "verified",
+      "sources": [
+        "https://robertsspaceindustries.com/pledge/Paint/HM6-Ice-Storm-Paint"
+      ],
+      "lastVerified": "2026-12-25"
+    },
+    {
+      "id": "hm6-polar-paint-7-usd",
+      "claim": "The HM6 Polar paint for the Anvil HM6 series is sold as a standalone pledge in the RSI store for 7 USD.",
+      "status": "verified",
+      "sources": [
+        "https://robertsspaceindustries.com/pledge/Paint/HM6-Polar-Paint"
+      ],
+      "lastVerified": "2026-12-25"
+    },
+    {
+      "id": "hm6-sandstorm-paint-7-usd",
+      "claim": "The HM6 Sandstorm paint for the Anvil HM6 series is sold as a standalone pledge in the RSI store for 7 USD.",
+      "status": "verified",
+      "sources": [
+        "https://robertsspaceindustries.com/pledge/Paint/HM6-Sandstorm-Paint"
+      ],
+      "lastVerified": "2026-12-25"
+    },
+    {
+      "id": "hm6-sidewinder-paint-4-50-usd",
+      "claim": "The HM6 Sidewinder paint for the Anvil HM6 series is sold as a standalone pledge in the RSI store for 4.50 USD.",
+      "status": "verified",
+      "sources": [
+        "https://robertsspaceindustries.com/pledge/Paint/HM6-Sidewinder-Paint"
+      ],
+      "lastVerified": "2026-12-25"
+    },
+    {
       "id": "hurricane-10-year-pledge-210-usd",
       "claim": "The Hurricane 10-Year standalone ship pledge costs 210 USD.",
       "status": "verified",
@@ -1845,7 +1927,7 @@
       "sources": [
         "https://support.robertsspaceindustries.com/hc/en-us/articles/360003093114-Loaner-Ship-Matrix"
       ],
-      "lastVerified": "2026-11-12"
+      "lastVerified": "2026-12-26"
     },
     {
       "id": "loaner-vessels-do-not-stack",
@@ -1855,7 +1937,7 @@
         "https://support.robertsspaceindustries.com/hc/en-us/articles/4408770370455-Included-Vessels-Snub-Fighters-and-Rovers",
         "https://support.robertsspaceindustries.com/hc/en-us/articles/360003093114-Loaner-Ship-Matrix"
       ],
-      "lastVerified": "2026-11-12"
+      "lastVerified": "2026-12-26"
     },
     {
       "id": "loaners-not-permanent-except-included-vessels",
@@ -1864,7 +1946,7 @@
       "sources": [
         "https://support.robertsspaceindustries.com/hc/en-us/articles/360003093114-Loaner-Ship-Matrix"
       ],
-      "lastVerified": "2026-11-12"
+      "lastVerified": "2026-12-26"
     },
     {
       "id": "lore-odin-coil-debris-field",
@@ -1949,6 +2031,42 @@
         "https://robertsspaceindustries.com/pledge/Standalone-Ships/M50-10-Year"
       ],
       "lastVerified": "2026-11-19"
+    },
+    {
+      "id": "m60-agent-noir-paint-7-usd",
+      "claim": "The M60 Agent Noir paint is sold as a standalone pledge in the RSI store for 7 USD.",
+      "status": "verified",
+      "sources": [
+        "https://robertsspaceindustries.com/pledge/Paint/M60-Agent-Noir-Paint"
+      ],
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "id": "m60-sunblur-paint-4-50-usd",
+      "claim": "The M60 Sunblur paint is sold as a standalone pledge in the RSI store for 4.50 USD.",
+      "status": "verified",
+      "sources": [
+        "https://robertsspaceindustries.com/pledge/Paint/M60-Sunblur-Paint"
+      ],
+      "lastVerified": "2026-12-25"
+    },
+    {
+      "id": "m60-vireo-camo-paint-7-usd",
+      "claim": "The M60 Vireo Camo paint is sold as a standalone pledge in the RSI store for 7 USD.",
+      "status": "verified",
+      "sources": [
+        "https://robertsspaceindustries.com/pledge/Paint/M60-Vireo-Camo-Paint"
+      ],
+      "lastVerified": "2026-12-25"
+    },
+    {
+      "id": "m60-warbond-95-usd",
+      "claim": "The Origin M60 Warbond pledge costs 95 USD in the RSI store.",
+      "status": "verified",
+      "sources": [
+        "https://robertsspaceindustries.com/pledge/Standalone-Ships/M60-Warbond"
+      ],
+      "lastVerified": "2026-12-25"
     },
     {
       "id": "m80-10-year-pledge-300-usd",
@@ -2372,6 +2490,15 @@
       "lastVerified": "2026-12-24"
     },
     {
+      "id": "origin-400i-standalone-pledge-250-usd",
+      "claim": "The Origin 400i standalone pledge is sold in the RSI store for 250 USD.",
+      "status": "verified",
+      "sources": [
+        "https://robertsspaceindustries.com/pledge/Standalone-Ships/400i"
+      ],
+      "lastVerified": "2026-12-24"
+    },
+    {
       "id": "origin-85x-10-year-pledge-50-usd",
       "claim": "The Origin 85x 10-Year standalone pledge costs 50 USD.",
       "status": "verified",
@@ -2398,6 +2525,15 @@
         "https://robertsspaceindustries.com/pledge/Standalone-Ships/890-Jump-10-Year-Warbond"
       ],
       "lastVerified": "2026-11-17"
+    },
+    {
+      "id": "origin-m60-standalone-ship-110-usd",
+      "claim": "The Origin M60 is sold as a standalone ship pledge in the RSI store for 110 USD.",
+      "status": "verified",
+      "sources": [
+        "https://robertsspaceindustries.com/pledge/Standalone-Ships/M60"
+      ],
+      "lastVerified": "2026-12-25"
     },
     {
       "id": "orion-10-year-pledge-650-usd",
@@ -2587,7 +2723,7 @@
       "sources": [
         "https://support.robertsspaceindustries.com/hc/en-us/articles/115013195927-Public-Test-Universe-PTU-FAQ"
       ],
-      "lastVerified": "2026-12-24"
+      "lastVerified": "2026-12-26"
     },
     {
       "id": "pyro-lawless-no-uee-law-enforcement",
@@ -2922,7 +3058,7 @@
       "sources": [
         "https://support.robertsspaceindustries.com/hc/en-us/articles/360003093114-Loaner-Ship-Matrix"
       ],
-      "lastVerified": "2026-11-12"
+      "lastVerified": "2026-12-26"
     },
     {
       "id": "rsi-vat-billing-address",
@@ -3681,6 +3817,15 @@
         "https://robertsspaceindustries.com/en/pledge/Standalone-Ships/Pulse"
       ],
       "lastVerified": "2026-12-03"
+    },
+    {
+      "id": "star-citizen-telemetry-api-stardeck",
+      "claim": "Star Citizen’s Telemetry API, planned for patch 5.0, lets third-party tools such as the StarDeck Stream Deck plugin receive game data when the Game Telemetry options are turned on.",
+      "status": "verified",
+      "sources": [
+        "https://support.robertsspaceindustries.com/hc/en-us/articles/45890973872663-StarDeck-Using-Stream-Deck-With-Star-Citizen"
+      ],
+      "lastVerified": "2026-12-26"
     },
     {
       "id": "starengine-cryengine-lumberyard-lineage",
