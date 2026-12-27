@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-24",
+  "generated": "2026-12-27",
   "claims": [
     {
       "id": "100i-10-year-pledge-50-usd",
@@ -84,6 +84,15 @@
       "lastVerified": "2026-07-05"
     },
     {
+      "id": "anvil-dropship-pack-warbond-385-usd",
+      "claim": "The Anvil Dropship Pack Warbond pledge costs 385 USD in the RSI store.",
+      "status": "verified",
+      "sources": [
+        "https://robertsspaceindustries.com/pledge/Packs/Anvil-Dropship-Pack-Warbond"
+      ],
+      "lastVerified": "2026-12-27"
+    },
+    {
       "id": "anvil-odin-founders-club-sale-may-2026",
       "claim": "The Anvil Odin battlecruiser concept sold May 24-25, 2026 (DefenseCon 2956) in six timed waves restricted to 'Odin Founders Club' members only, one per account; the specific warbond/store-credit price figures circulating on fan sites and social media are not confirmed in any CIG comm-link or reachable via the JS-rendered RSI store page.",
       "status": "verified",
@@ -143,6 +152,15 @@
       "status": "verified",
       "sources": [
         "https://robertsspaceindustries.com/pledge/Paint/Archimedes-IceBreak-Paint"
+      ],
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "id": "archimedes-p72-standalone-ship-35-usd",
+      "claim": "The Kruger P-72 Archimedes is sold as a standalone ship pledge in the RSI store for $35 USD.",
+      "status": "verified",
+      "sources": [
+        "https://robertsspaceindustries.com/pledge/Standalone-Ships/P-72-Archimedes"
       ],
       "lastVerified": "2026-12-24"
     },
@@ -649,10 +667,11 @@
     },
     {
       "id": "current-alpha-version-5-0-0",
-      "claim": "The current live Star Citizen build is Alpha 5.0, released December 18, 2026 as build 5.0.0-LIVE.13459838; its release notes list Long Term Persistence as preserved, with new accounts starting on 20,000 aUEC.",
+      "claim": "The current live Star Citizen build is Alpha 5.0, released December 18, 2026 as build 5.0.0-LIVE.13459838 and updated on December 19 (UTC) to build 5.0.0-LIVE.13468618; its release notes list Long Term Persistence as preserved, with new accounts starting on 20,000 aUEC.",
       "status": "verified",
       "sources": [
-        "https://robertsspaceindustries.com/en/comm-link/Patch-Notes/21486-Star-Citizen-Alpha-50"
+        "https://robertsspaceindustries.com/en/comm-link/Patch-Notes/21486-Star-Citizen-Alpha-50",
+        "https://status.robertsspaceindustries.com/issues/2026-12-19_live-deployment/index.html"
       ],
       "lastVerified": "2026-12-22"
     },
@@ -1372,6 +1391,35 @@
       "lastVerified": "2026-11-26"
     },
     {
+      "id": "greycat-mfc-standalone-pledge-45-usd",
+      "claim": "The Greycat MFC mobile crafter is sold as a standalone pledge in the RSI store for 45 USD.",
+      "status": "refuted",
+      "correction": "The Greycat MFC is sold as a standalone pledge in the RSI store for 50 USD; the 45 USD price belongs to the MFC Warbond pledge.",
+      "sources": [
+        "https://robertsspaceindustries.com/pledge/Standalone-Ships/MFC",
+        "https://robertsspaceindustries.com/pledge/Standalone-Ships/MFC-Warbond"
+      ],
+      "lastVerified": "2026-12-27"
+    },
+    {
+      "id": "greycat-mfc-standalone-pledge-50-usd",
+      "claim": "The Greycat MFC is sold as a standalone pledge in the RSI store for 50 USD.",
+      "status": "verified",
+      "sources": [
+        "https://robertsspaceindustries.com/pledge/Standalone-Ships/MFC"
+      ],
+      "lastVerified": "2026-12-27"
+    },
+    {
+      "id": "greycat-mfc-warbond-45-usd",
+      "claim": "The Greycat MFC Warbond pledge is sold in the RSI store for 45 USD.",
+      "status": "verified",
+      "sources": [
+        "https://robertsspaceindustries.com/pledge/Standalone-Ships/MFC-Warbond"
+      ],
+      "lastVerified": "2026-12-27"
+    },
+    {
       "id": "guardian-stormburst-paint-7-50-usd",
       "claim": "The Mirai Guardian Stormburst paint is sold as a standalone pledge in the RSI store for 7.50 USD.",
       "status": "verified",
@@ -1482,6 +1530,116 @@
         "https://support.robertsspaceindustries.com/hc/en-us/articles/115013325608-Gifting-FAQs"
       ],
       "lastVerified": "2026-11-04"
+    },
+    {
+      "id": "hm6-arbor-camo-paint-7-usd",
+      "claim": "The HM6 Arbor Camo paint for the Anvil HM6 series is sold as a standalone pledge in the RSI store for 7 USD.",
+      "status": "verified",
+      "sources": [
+        "https://robertsspaceindustries.com/pledge/Paint/HM6-Arbor-Camo-Paint"
+      ],
+      "lastVerified": "2026-12-26"
+    },
+    {
+      "id": "hm6-auxilia-mfc-pack-warbond-125-usd",
+      "claim": "The HM6 Auxilia and MFC Pack Warbond is sold on the RSI store for 125 USD and bundles the Greycat MFC mobile crafter with the Anvil HM6 Auxilia.",
+      "status": "verified",
+      "sources": [
+        "https://robertsspaceindustries.com/pledge/Packs/HM6-Auxilia-MFC-Pack-Warbond"
+      ],
+      "lastVerified": "2026-12-27"
+    },
+    {
+      "id": "hm6-auxilia-rsi-describes-tier-2-medical-support",
+      "claim": "RSI’s store describes the Anvil HM6 Auxilia as a ground-operations base offering crafting and tier 2 medical support.",
+      "status": "verified",
+      "sources": [
+        "https://robertsspaceindustries.com/pledge/Packs/HM6-Auxilia-MFC-Pack-Warbond",
+        "https://robertsspaceindustries.com/pledge/Standalone-Ships/HM6-Auxilia-Warbond",
+        "https://robertsspaceindustries.com/pledge/Standalone-Ships/HM6-Auxilia"
+      ],
+      "lastVerified": "2026-12-27"
+    },
+    {
+      "id": "hm6-auxilia-standalone-warbond-90-usd",
+      "claim": "The Anvil HM6 Auxilia standalone Warbond pledge costs 90 USD on the RSI store.",
+      "status": "verified",
+      "sources": [
+        "https://robertsspaceindustries.com/pledge/Standalone-Ships/HM6-Auxilia-Warbond"
+      ],
+      "lastVerified": "2026-12-27"
+    },
+    {
+      "id": "hm6-ballista-carries-ten-guided-missiles",
+      "claim": "The HM6 Ballista self-propelled air defense vehicle accommodates ten guided missiles.",
+      "status": "verified",
+      "sources": [
+        "https://robertsspaceindustries.com/pledge/Standalone-Ships/HM6-Ballista"
+      ],
+      "lastVerified": "2026-12-25"
+    },
+    {
+      "id": "hm6-centurion-standalone-110-usd",
+      "claim": "The HM6 Centurion short-range anti-aircraft ship is sold as a standalone pledge in the RSI store for 110 USD.",
+      "status": "verified",
+      "sources": [
+        "https://robertsspaceindustries.com/pledge/Standalone-Ships/HM6-Centurion"
+      ],
+      "lastVerified": "2026-12-25"
+    },
+    {
+      "id": "hm6-firefront-paint-4-50-usd",
+      "claim": "The HM6 Firefront paint for the Anvil HM6 series is sold as a standalone pledge in the RSI store for 4.50 USD.",
+      "status": "verified",
+      "sources": [
+        "https://robertsspaceindustries.com/pledge/Paint/HM6-Firefront-Paint"
+      ],
+      "lastVerified": "2026-12-26"
+    },
+    {
+      "id": "hm6-ice-storm-paint-7-usd",
+      "claim": "The HM6 Ice Storm paint for the Anvil HM6 series is sold as a standalone pledge in the RSI store for 7 USD.",
+      "status": "verified",
+      "sources": [
+        "https://robertsspaceindustries.com/pledge/Paint/HM6-Ice-Storm-Paint"
+      ],
+      "lastVerified": "2026-12-25"
+    },
+    {
+      "id": "hm6-polar-paint-7-usd",
+      "claim": "The HM6 Polar paint for the Anvil HM6 series is sold as a standalone pledge in the RSI store for 7 USD.",
+      "status": "verified",
+      "sources": [
+        "https://robertsspaceindustries.com/pledge/Paint/HM6-Polar-Paint"
+      ],
+      "lastVerified": "2026-12-25"
+    },
+    {
+      "id": "hm6-sandstorm-paint-7-usd",
+      "claim": "The HM6 Sandstorm paint for the Anvil HM6 series is sold as a standalone pledge in the RSI store for 7 USD.",
+      "status": "verified",
+      "sources": [
+        "https://robertsspaceindustries.com/pledge/Paint/HM6-Sandstorm-Paint"
+      ],
+      "lastVerified": "2026-12-25"
+    },
+    {
+      "id": "hm6-sidewinder-paint-4-50-usd",
+      "claim": "The HM6 Sidewinder paint for the Anvil HM6 series is sold as a standalone pledge in the RSI store for 4.50 USD.",
+      "status": "verified",
+      "sources": [
+        "https://robertsspaceindustries.com/pledge/Paint/HM6-Sidewinder-Paint"
+      ],
+      "lastVerified": "2026-12-25"
+    },
+    {
+      "id": "hm6-stonefall-paint-4-50-usd",
+      "claim": "The HM6 Stonefall paint for the Anvil HM6 series is sold as a standalone pledge in the RSI store for 4.50 USD.",
+      "status": "verified",
+      "sources": [
+        "https://robertsspaceindustries.com/pledge/Paint/HM6-Stonefall-Paint"
+      ],
+      "lastVerified": "2026-12-26"
     },
     {
       "id": "hurricane-10-year-pledge-210-usd",
@@ -1845,7 +2003,7 @@
       "sources": [
         "https://support.robertsspaceindustries.com/hc/en-us/articles/360003093114-Loaner-Ship-Matrix"
       ],
-      "lastVerified": "2026-11-12"
+      "lastVerified": "2026-12-26"
     },
     {
       "id": "loaner-vessels-do-not-stack",
@@ -1855,7 +2013,7 @@
         "https://support.robertsspaceindustries.com/hc/en-us/articles/4408770370455-Included-Vessels-Snub-Fighters-and-Rovers",
         "https://support.robertsspaceindustries.com/hc/en-us/articles/360003093114-Loaner-Ship-Matrix"
       ],
-      "lastVerified": "2026-11-12"
+      "lastVerified": "2026-12-26"
     },
     {
       "id": "loaners-not-permanent-except-included-vessels",
@@ -1864,7 +2022,7 @@
       "sources": [
         "https://support.robertsspaceindustries.com/hc/en-us/articles/360003093114-Loaner-Ship-Matrix"
       ],
-      "lastVerified": "2026-11-12"
+      "lastVerified": "2026-12-26"
     },
     {
       "id": "lore-odin-coil-debris-field",
@@ -1949,6 +2107,42 @@
         "https://robertsspaceindustries.com/pledge/Standalone-Ships/M50-10-Year"
       ],
       "lastVerified": "2026-11-19"
+    },
+    {
+      "id": "m60-agent-noir-paint-7-usd",
+      "claim": "The M60 Agent Noir paint is sold as a standalone pledge in the RSI store for 7 USD.",
+      "status": "verified",
+      "sources": [
+        "https://robertsspaceindustries.com/pledge/Paint/M60-Agent-Noir-Paint"
+      ],
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "id": "m60-sunblur-paint-4-50-usd",
+      "claim": "The M60 Sunblur paint is sold as a standalone pledge in the RSI store for 4.50 USD.",
+      "status": "verified",
+      "sources": [
+        "https://robertsspaceindustries.com/pledge/Paint/M60-Sunblur-Paint"
+      ],
+      "lastVerified": "2026-12-25"
+    },
+    {
+      "id": "m60-vireo-camo-paint-7-usd",
+      "claim": "The M60 Vireo Camo paint is sold as a standalone pledge in the RSI store for 7 USD.",
+      "status": "verified",
+      "sources": [
+        "https://robertsspaceindustries.com/pledge/Paint/M60-Vireo-Camo-Paint"
+      ],
+      "lastVerified": "2026-12-25"
+    },
+    {
+      "id": "m60-warbond-95-usd",
+      "claim": "The Origin M60 Warbond pledge costs 95 USD in the RSI store.",
+      "status": "verified",
+      "sources": [
+        "https://robertsspaceindustries.com/pledge/Standalone-Ships/M60-Warbond"
+      ],
+      "lastVerified": "2026-12-25"
     },
     {
       "id": "m80-10-year-pledge-300-usd",
@@ -2164,6 +2358,15 @@
       "lastVerified": "2026-11-26"
     },
     {
+      "id": "mxc-backwoods-camo-paint-3-usd",
+      "claim": "The Greycat MXC Backwoods Camo paint is sold as a standalone pledge in the RSI store for 3 USD.",
+      "status": "verified",
+      "sources": [
+        "https://robertsspaceindustries.com/pledge/Paint/MXC-Backwoods-Camo-Paint"
+      ],
+      "lastVerified": "2026-12-26"
+    },
+    {
       "id": "mxc-filament-paint-3-usd",
       "claim": "The Greycat MXC Filament paint is sold as a standalone pledge in the RSI store for 3 USD.",
       "status": "verified",
@@ -2171,6 +2374,33 @@
         "https://robertsspaceindustries.com/pledge/Paint/MXC-Filament-Paint"
       ],
       "lastVerified": "2026-12-20"
+    },
+    {
+      "id": "mxc-purslane-paint-3-usd",
+      "claim": "The Greycat MXC Purslane paint is sold as a standalone pledge in the RSI store for 3 USD.",
+      "status": "verified",
+      "sources": [
+        "https://robertsspaceindustries.com/pledge/Paint/MXC-Purslane-Paint"
+      ],
+      "lastVerified": "2026-12-26"
+    },
+    {
+      "id": "mxc-steelheart-paint-5-usd",
+      "claim": "The Greycat MXC Steelheart paint is sold as a standalone pledge in the RSI store for 5 USD.",
+      "status": "verified",
+      "sources": [
+        "https://robertsspaceindustries.com/pledge/Paint/MXC-Steelheart-Paint"
+      ],
+      "lastVerified": "2026-12-26"
+    },
+    {
+      "id": "mxc-trio-pack-warbond-125-usd",
+      "claim": "The Greycat MXC Trio Pack Warbond is sold on the RSI store for 125 USD and bundles the MFC mobile crafter, MDC anti-air platform, and MTC tactical transporter.",
+      "status": "verified",
+      "sources": [
+        "https://robertsspaceindustries.com/pledge/Packs/MXC-Trio-Pack-Warbond"
+      ],
+      "lastVerified": "2026-12-27"
     },
     {
       "id": "new-character-starting-auec-20000",
@@ -2372,6 +2602,15 @@
       "lastVerified": "2026-12-24"
     },
     {
+      "id": "origin-400i-standalone-pledge-250-usd",
+      "claim": "The Origin 400i standalone pledge is sold in the RSI store for 250 USD.",
+      "status": "verified",
+      "sources": [
+        "https://robertsspaceindustries.com/pledge/Standalone-Ships/400i"
+      ],
+      "lastVerified": "2026-12-24"
+    },
+    {
       "id": "origin-85x-10-year-pledge-50-usd",
       "claim": "The Origin 85x 10-Year standalone pledge costs 50 USD.",
       "status": "verified",
@@ -2398,6 +2637,15 @@
         "https://robertsspaceindustries.com/pledge/Standalone-Ships/890-Jump-10-Year-Warbond"
       ],
       "lastVerified": "2026-11-17"
+    },
+    {
+      "id": "origin-m60-standalone-ship-110-usd",
+      "claim": "The Origin M60 is sold as a standalone ship pledge in the RSI store for 110 USD.",
+      "status": "verified",
+      "sources": [
+        "https://robertsspaceindustries.com/pledge/Standalone-Ships/M60"
+      ],
+      "lastVerified": "2026-12-25"
     },
     {
       "id": "orion-10-year-pledge-650-usd",
@@ -2587,7 +2835,7 @@
       "sources": [
         "https://support.robertsspaceindustries.com/hc/en-us/articles/115013195927-Public-Test-Universe-PTU-FAQ"
       ],
-      "lastVerified": "2026-12-24"
+      "lastVerified": "2026-12-26"
     },
     {
       "id": "pyro-lawless-no-uee-law-enforcement",
@@ -2922,7 +3170,7 @@
       "sources": [
         "https://support.robertsspaceindustries.com/hc/en-us/articles/360003093114-Loaner-Ship-Matrix"
       ],
-      "lastVerified": "2026-11-12"
+      "lastVerified": "2026-12-26"
     },
     {
       "id": "rsi-vat-billing-address",
@@ -3683,6 +3931,15 @@
       "lastVerified": "2026-12-03"
     },
     {
+      "id": "star-citizen-telemetry-api-stardeck",
+      "claim": "Star Citizen’s Telemetry API, planned for patch 5.0, lets third-party tools such as the StarDeck Stream Deck plugin receive game data when the Game Telemetry options are turned on.",
+      "status": "verified",
+      "sources": [
+        "https://support.robertsspaceindustries.com/hc/en-us/articles/45890973872663-StarDeck-Using-Stream-Deck-With-Star-Citizen"
+      ],
+      "lastVerified": "2026-12-26"
+    },
+    {
       "id": "starengine-cryengine-lumberyard-lineage",
       "claim": "Star Citizen runs on StarEngine, CIG's current name for its heavily modified engine, descended from CryEngine (licensed 2012-2016) via Amazon Lumberyard (adopted 2016).",
       "status": "verified",
@@ -3962,9 +4219,10 @@
       "claim": "The Zeus Mk II CL 10-Year standalone pledge costs 175 USD.",
       "status": "verified",
       "sources": [
-        "https://robertsspaceindustries.com/pledge/Standalone-Ships/Zeus-Mk-II-CL-10-Year"
+        "https://robertsspaceindustries.com/pledge/Standalone-Ships/Zeus-Mk-II-CL-10-Year",
+        "https://robertsspaceindustries.com/pledge/Standalone-Ships/Zeus-Mk-II-CL"
       ],
-      "lastVerified": "2026-11-15"
+      "lastVerified": "2026-12-27"
     },
     {
       "id": "zeus-mk-ii-es-10-year-pledge-175-usd",
