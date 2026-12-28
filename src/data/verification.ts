@@ -12,7 +12,9 @@
 export const VERIFIED_ON = '2026-12-27'
 
 // Derived from VERIFIED_ON so the verified date is set in exactly one place
-// (the page title's "(Month Year)", the visible line, JSON-LD and the API).
+// (the page title's "(Month Year)", the visible lines and the API). It does not
+// drive Article JSON-LD dateModified: that follows page content only, from
+// lib/page-dates.ts, so a daily check never looks like a content change.
 const MONTHS = [
   'January', 'February', 'March', 'April', 'May', 'June',
   'July', 'August', 'September', 'October', 'November', 'December',
@@ -30,17 +32,6 @@ export const VERIFIED_MONTH_SHORT = `${MONTHS[VERIFIED_M - 1].slice(0, 3)} ${VER
  * workflow) prepends a log entry, so the log is the full record.
  */
 export const DAILY_CHECKS_SINCE_DISPLAY = 'December 1, 2026'
-
-/**
- * Article JSON-LD dateModified for pages about the code: the later of the
- * page's git-history date and the last verified date, so the schema date
- * moves with the "Code last verified" line.
- */
-export function withVerifiedDate<T extends { dateModified: string }>(dates: T): T {
-  return dates.dateModified.slice(0, 10) >= VERIFIED_ON
-    ? dates
-    : { ...dates, dateModified: VERIFIED_ON }
-}
 
 export type VerificationEntry = {
   display: string
