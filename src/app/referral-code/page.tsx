@@ -26,7 +26,6 @@ import {
   VERIFIED_MONTH_SHORT,
   VERIFICATION_LOG,
   DAILY_CHECKS_SINCE_DISPLAY,
-  withVerifiedDate,
 } from '@/data/verification'
 
 // Re-render hourly so the promo section, any expired bonus and the Free Fly
@@ -52,6 +51,11 @@ const PROGRAM_RELAUNCH =
   'https://robertsspaceindustries.com/en/comm-link/transmission/20643-Introducing-The-New-Referral-Program'
 const PROGRAM_LIVE_POST =
   'https://robertsspaceindustries.com/en/comm-link/transmission/20657-This-Week-In-Star-Citizen'
+// "We officially announced that our single-player adventure is launching on
+// June 30, 2027". The post asks players to wishlist the game and does not
+// mention pre-orders (text read 2026-12-28).
+const SQ42_DATE_POST =
+  'https://robertsspaceindustries.com/en/comm-link/transmission/21503-This-Week-In-Star-Citizen'
 
 // "(Mon Year)" comes from src/data/verification.ts — VERIFIED_MONTH_SHORT is
 // derived from VERIFIED_ON, which the daily check advances after a real check
@@ -100,7 +104,8 @@ const articleJsonLd = {
   author: { '@type': 'Person', '@id': PERSON_ID, name: SITE.author, url: `${SITE.url}/about` },
   publisher: { '@type': 'Organization', '@id': ORG_ID, name: SITE.name, url: SITE.url },
   mainEntityOfPage: `${SITE.url}/referral-code`,
-  ...withVerifiedDate(pageDates('/referral-code')),
+  // Content date only. The daily code check must not move dateModified.
+  ...pageDates('/referral-code'),
 }
 
 // HowTo structured data — mirrors the visible walkthrough below so this page
@@ -168,6 +173,19 @@ const link = 'text-gold underline-offset-4 hover:underline'
 
 const TROUBLESHOOTING_FAQ: FaqItem[] = [
   {
+    q: 'Can I add a referral code after creating my account?',
+    a: 'Yes, but only within twenty-four hours of creating the account; after that, RSI support cannot add it either. Sign in on the RSI website, click your account icon, and use the box at the bottom of the account summary panel.',
+    node: (
+      <>
+        Yes, but only within twenty-four hours of creating the account; after
+        that, RSI support cannot add it either. Sign in on the RSI website, click
+        your account icon, and use the box at the bottom of the account summary
+        panel.{' '}
+        <SourceLink href={REFERRAL_FAQ}>Official RSI Referral Program FAQ</SourceLink>
+      </>
+    ),
+  },
+  {
     q: 'Where do I enter a Star Citizen referral code?',
     a: 'In the Referral Code box on the RSI signup page. It sits in its own box, separate from your account details. The referral link on this page fills it in for you, and the box then shows "Referral code successfully applied!" Do not type the code into the Account Name box. That box is your public name.',
   },
@@ -180,20 +198,6 @@ const TROUBLESHOOTING_FAQ: FaqItem[] = [
         code. RSI calls it a referral code. Enter it when you create your account,
         or within twenty-four hours after. The code on this page is{' '}
         <strong className="text-starwhite">STAR-GCQJ-N6NC</strong>.{' '}
-        <SourceLink href={REFERRAL_FAQ}>Official RSI Referral Program FAQ</SourceLink>
-      </>
-    ),
-  },
-  {
-    q: 'Can I add a referral code after signing up?',
-    a: 'Yes, but only within twenty-four hours of creating the account. Sign in on the RSI website and click your account icon at the top right. Enter the code in the box at the bottom of the account summary panel. After those twenty-four hours nobody can add it, and RSI support cannot add it for you either.',
-    node: (
-      <>
-        Yes, but only within twenty-four hours of creating the account. Sign in
-        on the RSI website and click your account icon at the top right. Enter
-        the code in the box at the bottom of the account summary panel. After
-        those twenty-four hours nobody can add it, and RSI support cannot add it
-        for you either.{' '}
         <SourceLink href={REFERRAL_FAQ}>Official RSI Referral Program FAQ</SourceLink>
       </>
     ),
@@ -236,6 +240,18 @@ function buildCommonFaq(bonusActive: boolean): FaqItem[] {
     : `No. RSI has not announced one. Event bonuses add extra rewards, and they need a game package bought during the event. The last one ran during ${lastBonus.event} and ended ${lastBonus.endedLabel}. The standard 50,000 UEC is always available at signup.`
 
   return [
+    {
+      q: 'What is an RSI referral code?',
+      a: "It is the same thing as a Star Citizen referral code: a player's personal code from the game's official site, Roberts Space Industries (RSI). A new account that uses one gets 50,000 UEC.",
+      node: (
+        <>
+          It is the same thing as a Star Citizen referral code: a player&rsquo;s
+          personal code from the game&rsquo;s official site, Roberts Space
+          Industries (RSI). A new account that uses one gets 50,000 UEC.{' '}
+          <SourceLink href={REFERRAL_FAQ}>Official RSI Referral Program FAQ</SourceLink>
+        </>
+      ),
+    },
     {
       q: 'What is the Star Citizen referral (enlistment) code?',
       a: 'The Star Citizen referral code is STAR-GCQJ-N6NC. Enter it in the Referral Code box when you create your RSI account to tie a 50,000 UEC bonus to that account.',
@@ -327,13 +343,18 @@ function buildCommonFaq(bonusActive: boolean): FaqItem[] {
     },
     {
       q: 'Does the referral bonus apply to Squadron 42?',
-      a: 'The referral code is applied to your RSI account, and the 50,000 UEC bonus is spent inside Star Citizen. Squadron 42 is a separate single-player game on the same account, so the bonus does not change the campaign itself.',
+      a: 'No, and we know of no separate Squadron 42 referral code. The referral code is applied to your RSI account, and the 50,000 UEC bonus is spent inside Star Citizen. Squadron 42 is a separate single-player game on the same account, so the bonus does not change the campaign itself. RSI says Squadron 42 releases on June 30, 2027. Its announcement post asks players to wishlist the game and does not mention pre-orders.',
       node: (
         <>
-          The referral code is applied to your RSI account, and the 50,000 UEC
-          bonus is spent inside Star Citizen.{' '}
-          <Term name="Squadron 42">Squadron 42</Term> is a separate single-player
-          game on the same account, so the bonus does not change the campaign.
+          No, and we know of no separate{' '}
+          <Term name="Squadron 42">Squadron 42</Term> referral code. The referral
+          code is applied to your RSI account, and the 50,000 UEC bonus is spent
+          inside Star Citizen. Squadron 42 is a separate single-player game on the
+          same account, so the bonus does not change the campaign itself. RSI says
+          Squadron 42 releases on June 30, 2027.{' '}
+          <SourceLink href={SQ42_DATE_POST}>Official RSI blog post</SourceLink>{' '}
+          Its announcement post asks players to wishlist the game and does not
+          mention pre-orders.
         </>
       ),
     },
@@ -928,7 +949,7 @@ export default function ReferralCodePage() {
                 Referral bonus history
               </h3>
               <p>
-                These are the 2026 referral bonuses RSI announced, newest first.
+                These are recent referral bonuses RSI announced, newest first.
                 Each one gave the referrer and the new player an extra item, on
                 top of the usual 50,000 UEC. The extra items needed a purchase:
                 the new player had to buy a game package or spend at least $40

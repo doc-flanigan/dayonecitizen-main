@@ -6,16 +6,18 @@ import { ArrowLeft } from 'lucide-react'
 import NavBar from '@/components/NavBar'
 import Footer from '@/components/Footer'
 import PageSources from '@/components/PageSources'
-import CTAButton from '@/components/CTAButton'
 import SourceLink from '@/components/SourceLink'
 import Term from '@/components/Term'
 import BreadcrumbsJsonLd from '@/components/BreadcrumbsJsonLd'
 import RelatedGuides from '@/components/RelatedGuides'
 import { SITE, PERSON_ID, ORG_ID } from '@/lib/site'
+import { VERIFIED_DISPLAY } from '@/data/verification'
 
 // This page owns coupon, promo, discount and redeem-code searches.
 // /referral-code owns referral-code searches: keep the referral code itself and
-// its how-to and troubleshooting answers there, and only link to it from here.
+// its how-to and troubleshooting answers there. This page's content links to it
+// once (the "referral code guide" line in the header) and has no referral
+// headings or FAQ items.
 // `absolute` skips the " | dayonecitizen.com" template.
 const TITLE = 'Star Citizen Coupon, Promo & Redeem Codes (2026): What Works'
 const DESCRIPTION =
@@ -58,6 +60,7 @@ const articleJsonLd = {
   author: { '@type': 'Person', '@id': PERSON_ID, name: SITE.author, url: `${SITE.url}/about` },
   publisher: { '@type': 'Organization', '@id': ORG_ID, name: SITE.name, url: SITE.url },
   mainEntityOfPage: `${SITE.url}/beyond-the-basics/redeem-codes`,
+  // Content date only. The daily code check must not move dateModified.
   ...pageDates('/beyond-the-basics/redeem-codes'),
 }
 
@@ -69,12 +72,12 @@ const link = 'text-gold underline-offset-4 hover:underline'
 
 const FAQ: FaqItem[] = [
   {
-    q: 'Is there a Star Citizen coupon code for 2026?',
-    a: "We know of no public one. RSI's referral program pages describe a signup bonus, not a coupon or a percent-off code. RSI does give one-time discount coupons to accounts that keep a paid subscription long enough, and those coupons stay on that account. Treat any coupon site that promises money off as unconfirmed.",
+    q: 'Is there a Star Citizen coupon code right now?',
+    a: "We know of no public one. RSI's signup bonus is in-game money, not a coupon or a percent-off code. RSI does give one-time discount coupons to accounts that keep a paid subscription long enough, and those coupons stay on that account. Treat any coupon site that promises money off as unconfirmed.",
     node: (
       <>
-        We know of no public one. RSI&rsquo;s referral program pages describe a
-        signup bonus, not a coupon or a percent-off code.{' '}
+        We know of no public one. RSI&rsquo;s signup bonus is in-game money, not
+        a coupon or a percent-off code.{' '}
         <SourceLink href={REFERRAL_FAQ}>Official RSI support article</SourceLink>{' '}
         RSI does give one-time discount coupons to accounts that keep a paid
         subscription long enough, and those coupons stay on that account.{' '}
@@ -109,20 +112,6 @@ const FAQ: FaqItem[] = [
         ship code. RSI has ended those offers and no longer honors unclaimed or
         expired codes from them.{' '}
         <SourceLink href={HARDWARE_CODES}>Official RSI support article</SourceLink>
-      </>
-    ),
-  },
-  {
-    q: 'Is a referral code the same as a coupon or redeem code?',
-    a: 'No. A referral code adds bonus in-game money to a new account. It does not lower the price of anything. Our Star Citizen referral code page covers it.',
-    node: (
-      <>
-        No. A referral code adds bonus in-game money to a new account. It does not
-        lower the price of anything. Our{' '}
-        <Link href="/referral-code" className={link}>
-          Star Citizen referral code page
-        </Link>{' '}
-        covers it.
       </>
     ),
   },
@@ -166,22 +155,27 @@ export default function RedeemCodesPage() {
               <ArrowLeft size={12} aria-hidden /> Beyond the Basics
             </Link>
             <h1 className="heading-display mt-2 text-3xl sm:text-5xl">
-              Star Citizen Coupon, Promo and Redeem Codes (2026)
+              Star Citizen Coupon, Promo and Redeem Codes
             </h1>
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-starwhite/85">
               <strong className="text-starwhite">
-                We know of no official Star Citizen coupon or discount code in 2026.
+                We know of no official Star Citizen coupon or discount code right now.
               </strong>{' '}
               Two kinds of redeem code are real: gift codes for something a person
               bought you, and occasional event promo codes. You redeem both on the{' '}
               <Term name="RSI">RSI</Term> website, the game&rsquo;s official site.
               Be wary of lists offering free ships or money.
             </p>
+            {/* The daily check covers the signup code only (verification.ts).
+                Never reword this line to say coupons were checked that day. */}
+            <p className="mt-3 max-w-2xl text-sm text-gold">
+              Signup code last verified: {VERIFIED_DISPLAY}. Checked daily. It adds
+              in-game money, not a discount.
+            </p>
             <p className="mt-3 max-w-2xl text-base text-muted">
-              Creating a new account? The code you enter at signup is a different
-              thing. See the{' '}
+              Creating a new account? See the{' '}
               <Link href="/referral-code" className={link}>
-                Star Citizen referral code page
+                referral code guide
               </Link>
               .
             </p>
@@ -233,8 +227,8 @@ export default function RedeemCodesPage() {
               Are there RSI coupon codes or discount codes?
             </h2>
             <p className="text-starwhite/80 mb-4 leading-relaxed">
-              Not that we can confirm. RSI&rsquo;s referral program pages describe
-              one signup bonus and no money-off code.{' '}
+              Not that we can confirm. RSI&rsquo;s signup bonus is in-game money,
+              not a money-off code.{' '}
               <SourceLink href={REFERRAL_FAQ}>Official RSI support article</SourceLink>{' '}
               Coupon sites often list Star Citizen discount codes anyway. We have
               found no official source for them.
@@ -359,7 +353,7 @@ export default function RedeemCodesPage() {
               <li>It promises free ships or millions in game money.</li>
               <li>It lists random letters and numbers with no link to an RSI post.</li>
               <li>
-                It calls a referral code a coupon. A referral code does not lower
+                It calls a signup bonus code a coupon. That code does not lower
                 any price.
               </li>
               <li>
@@ -402,24 +396,6 @@ export default function RedeemCodesPage() {
         </section>
 
         <RelatedGuides current="redeem-codes" />
-
-        {/* CTA */}
-        <section className="py-14 bg-navyLight border-t border-white/5">
-          <div className="container-wide px-4 text-center">
-            <p className="text-muted mb-6 max-w-md mx-auto">
-              New here? A referral code is not a coupon, but it does add
-              50,000 <Term name="UEC">UEC</Term>, the in-game money, to a new
-              account.
-            </p>
-            <CTAButton
-              href="/referral-code"
-              trackingLabel="beyond-basics-redeem-codes-bottom"
-              size="lg"
-            >
-              Get the referral code
-            </CTAButton>
-          </div>
-        </section>
       </main>
       <PageSources route="/beyond-the-basics/redeem-codes" />
       <Footer />
