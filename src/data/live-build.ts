@@ -2,7 +2,8 @@
 // update is…" or "in Alpha X the starting amount is…" read it from here instead
 // of typing the version in, so a release pass is one edit plus a copy check.
 //
-// Update it during the release pass, from the official release notes ONLY.
+// Update it during the release pass, from the official release notes ONLY
+// (a later build of the same version may come from the RSI status page).
 // Every field mirrors the claims-ledger claim named in `claimId`
 // (docs/claims/<claimId>.md), so flip that claim in the same pass.
 //
@@ -14,7 +15,7 @@
 export interface LiveBuild {
   /** Marketing version, e.g. "5.0". */
   version: string
-  /** Launcher build string exactly as printed in the notes. */
+  /** Latest live build, from the release notes or the RSI status page. */
   build: string
   /** Release date, English page style. */
   released: string
@@ -33,7 +34,7 @@ export interface LiveBuild {
 
 export const LIVE_BUILD: LiveBuild = {
   version: '5.0',
-  build: '5.0.0-LIVE.13459838',
+  build: '5.0.0-LIVE.13468618',
   released: 'December 18, 2026',
   releasedDe: '18. Dezember 2026',
   ltp: 'preserved',
