@@ -8,7 +8,7 @@ export type Video = {
   id: string
   title: string
   description: string
-  uploadDate: string // ISO date
+  uploadDate: string // full ISO 8601 datetime with a timezone offset
   durationIso: string // ISO 8601
   poster: string // local poster image (served from this site, so nothing loads from YouTube until play)
   chapters: VideoChapter[]
@@ -19,7 +19,7 @@ export const AREA18_TUTORIAL: Video = {
   title: 'Your First Day in Star Citizen: Area 18 Tutorial, Explained',
   description:
     "The game's own new-player tutorial, start to finish, in Area 18: character creation, choosing your home, the mobiGlas, your first shop, the Metro, your first ship, takeoff, flight controls, quantum travel and landing.",
-  uploadDate: '2026-11-12',
+  uploadDate: '2026-11-12T18:13:45-08:00',
   durationIso: 'PT11M43S',
   poster: '/images/videos/area18-tutorial-thumb.webp',
   chapters: [
@@ -48,6 +48,14 @@ export const videoUrl = (v: Video) => `https://www.youtube.com/watch?v=${v.id}`
 /** Link to a moment in the video, e.g. from a guide section. */
 export const videoAt = (v: Video, seconds: number) => `https://youtu.be/${v.id}?t=${seconds}`
 
+/** Seconds in an ISO 8601 time duration, e.g. 'PT11M43S' = 703. */
+function durationSeconds(iso: string): number {
+  const m = /^PT(?=\d)(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$/.exec(iso)
+  if (!m) throw new Error(`Unsupported video duration: ${iso}`)
+  const [h, min, s] = m.slice(1).map((n) => Number(n ?? 0))
+  return h * 3600 + min * 60 + s
+}
+
 /** schema.org VideoObject with chapters as Clip key moments. */
 export function videoJsonLd(v: Video, siteUrl: string) {
   return {
@@ -64,7 +72,7 @@ export function videoJsonLd(v: Video, siteUrl: string) {
       '@type': 'Clip',
       name: c.name,
       startOffset: c.t,
-      ...(v.chapters[i + 1] ? { endOffset: v.chapters[i + 1].t } : {}),
+      endOffset: v.chapters[i + 1]?.t ?? durationSeconds(v.durationIso),
       url: `${videoUrl(v)}&t=${c.t}`,
     })),
   }
