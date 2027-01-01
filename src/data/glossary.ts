@@ -431,6 +431,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     definition:
       "A starter ship from Consolidated Outland. Slightly nimbler than the Aurora, popular with new pilots who want to dogfight early.",
     also: 'Mustang Alpha, Mustang Beta, Mustang Delta, Mustang Gamma',
+    lastVerified: '2026-12-28',
   },
   {
     term: 'Hornet',
@@ -587,6 +588,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     definition:
       "Tumbril Nova — heavy ground tank with treads, a main gun, and a coaxial. Slow, brutal, used for bunker assaults and ground PvP. Community calls it the 'Tonk.'",
     also: 'Tonk, the Tank',
+    lastVerified: '2026-12-28',
   },
   {
     term: 'Tonk',
@@ -605,8 +607,9 @@ export const GLOSSARY: GlossaryTerm[] = [
     term: 'Pisces',
     category: 'Ships',
     definition:
-      "The Anvil C8 — a small parasite snub stored in the Carrack and Carrack-class ships. Variants: standard, Expedition, X1 racing. Used for short-range scouting.",
+      "The Anvil C8 — a small parasite snub stored in the Carrack and Carrack-class ships. Variants: standard, Expedition. Used for short-range scouting.",
     also: 'C8',
+    lastVerified: '2026-12-28',
   },
   {
     term: 'Merlin',
@@ -620,6 +623,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     category: 'Ships',
     definition:
       "Aopoa Nox — a Xi'an-design hover bike. Quick, exposed, a popular racing and recon vehicle.",
+    lastVerified: '2026-12-28',
   },
   {
     term: 'Ursa Rover',
@@ -699,6 +703,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     category: 'Ships',
     definition:
       "Anvil gunship designed for sustained combat with a small crew. Sits between a fighter and a capital ship — lots of guns, solid armor, and crew stations for a tight team.",
+    lastVerified: '2026-12-28',
   },
   {
     term: 'Terrapin',
@@ -758,6 +763,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     category: 'Ships',
     definition:
       "Consolidated Outland small multi-role ship — can haul a little cargo, do light exploration, and hold its own in a fight. A good step up from the starter ships.",
+    lastVerified: '2026-12-28',
   },
 
   // ─────────────── Ships — Crusader Industries ───────────────
@@ -1353,6 +1359,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     category: 'Locations',
     definition:
       "Stanton IV — a frozen tundra planet owned by the microTech corporation. Home of New Babbage. Three moons: Calliope, Clio, Euterpe.",
+    lastVerified: '2026-12-28',
   },
   {
     term: 'Lorville',
@@ -1374,12 +1381,14 @@ export const GLOSSARY: GlossaryTerm[] = [
     category: 'Locations',
     definition:
       "The capital city of microTech — Apple-store-clean, glass and white walls. Home of microTech HQ and the Reach observatory. The most polished landing zone.",
+    lastVerified: '2026-12-28',
   },
   {
     term: 'Orison',
     category: 'Locations',
     definition:
       "Crusader Industries' floating city in the gas-giant atmosphere of Crusader. A series of platforms connected by skybridges. Stunning sunsets, weak structural integrity.",
+    lastVerified: '2026-12-28',
   },
   {
     term: 'GrimHEX',
@@ -1420,6 +1429,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     category: 'Locations',
     definition:
       "ArcCorp's icy moon — frozen tundra surface, scattered outposts. Mining sites for gemstone-rich rocks.",
+    lastVerified: '2026-12-28',
   },
   {
     term: 'Wala',
