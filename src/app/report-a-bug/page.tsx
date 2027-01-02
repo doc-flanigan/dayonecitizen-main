@@ -263,7 +263,7 @@ export default function ReportABugPage() {
                 Got kicked out with an error code instead? Look the code up first.
                 Our sister site lists{' '}
                 <a
-                  href="https://starcitizenhelp.com/game-guides/error-codes"
+                  href="https://help.dayonecitizen.com/game-guides/error-codes"
                   className="text-gold underline decoration-dotted hover:text-goldDark"
                 >
                   every Star Citizen error code with the game&rsquo;s own wording

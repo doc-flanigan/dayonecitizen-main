@@ -751,11 +751,11 @@ export default function ReferralCodePage() {
                 </a>{' '}
                 The fixes are below. The same code is also on{' '}
                 <TrackedExternalLink
-                  href="https://starcitizenhelp.com/enlist"
+                  href="https://help.dayonecitizen.com/enlist"
                   trackingLabel="ReferralCode-sch-enlist"
                   className="text-gold underline-offset-4 hover:underline"
                 >
-                  starcitizenhelp.com/enlist
+                  help.dayonecitizen.com/enlist
                 </TrackedExternalLink>
                 .
               </p>

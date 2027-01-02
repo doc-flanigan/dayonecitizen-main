@@ -509,9 +509,9 @@ export default function FirstFlightPage() {
                 game server, often because the server crashed. Close the game and fully close the RSI
                 Launcher (the app that starts the game), then start both again. Still stuck? In the Launcher, open Settings from the RSI
                 drop-down, choose Games, and click Verify. Then check our sister site&rsquo;s{' '}
-                <a href="https://starcitizenhelp.com/game-guides/error-codes" className="text-gold underline decoration-dotted hover:text-goldDark">error-code reference</a>{' '}
+                <a href="https://help.dayonecitizen.com/game-guides/error-codes" className="text-gold underline decoration-dotted hover:text-goldDark">error-code reference</a>{' '}
                 or run your log file through the{' '}
-                <a href="https://starcitizenhelp.com/tools/game-log-checker" className="text-gold underline decoration-dotted hover:text-goldDark">Game.log Checker</a>.
+                <a href="https://help.dayonecitizen.com/tools/game-log-checker" className="text-gold underline decoration-dotted hover:text-goldDark">Game.log Checker</a>.
               </p>
               <p className="rounded-lg border border-white/10 bg-navyLight/60 px-4 py-3 text-sm text-starwhite/80">
                 <strong className="text-starwhite">If this goes wrong:</strong> if 30k repeats at every
