@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   // page for this topic (90d to 2026-09-28: 347 clicks vs 13 here). The two
   // pages split the query on Google page 2, so this one defers. It stays live
   // for the day-one chain and is left out of the sitemap.
-  alternates: { canonical: 'https://starcitizenhelp.com/game-guides/keybinds' },
+  alternates: { canonical: 'https://help.dayonecitizen.com/game-guides/keybinds' },
   openGraph: {
     images: ['/images/brand/og-image.png'],
     title: 'Star Citizen Keybinds for New Players',
@@ -346,7 +346,7 @@ export default function KeybindsPage() {
               <p>
                 Want every default binding on one page? Our sister site keeps the{' '}
                 <a
-                  href="https://starcitizenhelp.com/game-guides/keybinds"
+                  href="https://help.dayonecitizen.com/game-guides/keybinds"
                   className="text-gold underline decoration-dotted hover:text-goldDark"
                 >
                   full Star Citizen keybind list
